@@ -1,0 +1,6 @@
+# Derived files, tracked because the build needs them and can't make them
+# (they need Chromium). Never edit one by hand: change its source, rerun its
+# generator.
+
+# packaging/render_icons.py, from src/app-icon.svg
+packaging/icons/*.png linguist-generated

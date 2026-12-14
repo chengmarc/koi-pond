@@ -1,0 +1,20 @@
+:root {
+  color-scheme: light dark;
+  --water: light-dark(#eef4f4, #14292e);
+  --ink: light-dark(#16323a, #e4eeee);
+  --quiet: light-dark(#55707a, #93aeb4);
+  --key: light-dark(#ffffff, #21404a);
+  --line: light-dark(#c9d9db, #34565f);
+  --koi: #cf3f1b;
+}
+body { width: 208px; margin: 0; padding: 14px; background: var(--water); color: var(--ink); font: 14px/1.3 system-ui, sans-serif; }
+.row { display: grid; grid-template-columns: 1fr 32px 52px 32px; align-items: center; margin-bottom: 8px; }
+output { text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+button { height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--key); color: inherit; font: inherit; cursor: pointer; }
+.row button { font-size: 18px; line-height: 1; }
+button:hover:enabled { border-color: var(--quiet); }
+button:focus-visible { outline: 2px solid var(--koi); outline-offset: 2px; }
+button:disabled { opacity: 0.45; cursor: default; }
+#toggle { width: 100%; height: 36px; margin-top: 6px; border-color: transparent; background: var(--koi); color: #fff; font-weight: 600; }
+#note { margin: 10px 0 0; color: var(--quiet); font-size: 12px; }
+#note:empty { display: none; }

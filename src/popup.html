@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Koi</title>
+<link rel="stylesheet" href="popup.css">
+<body>
+  <div class="row" role="group" aria-label="Number of fish">
+    <span>Fish</span>
+    <button id="fewer" aria-label="Fewer fish">−</button>
+    <output id="count">–</output>
+    <button id="more" aria-label="More fish">+</button>
+  </div>
+  <div class="row" role="group" aria-label="Size of the fish">
+    <span>Size</span>
+    <button id="smaller" aria-label="Smaller fish">−</button>
+    <output id="size">–</output>
+    <button id="bigger" aria-label="Bigger fish">+</button>
+  </div>
+  <button id="toggle" disabled>Release the koi</button>
+  <p id="note"></p>
+  <script src="popup.js"></script>
+</body>
+</html>

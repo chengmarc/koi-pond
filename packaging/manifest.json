@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Koi",
+  "short_name": "Koi",
+  "version": "0.3.0",
+  "description": "Koi swim over your pages and follow you from tab to tab. Click to feed them; rest your cursor on a word and one will eat it.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "optional_host_permissions": [
+    "*://*/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "Koi (Alt+Shift+K)",
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "commands": {
+    "toggle": {
+      "suggested_key": {
+        "default": "Alt+Shift+K"
+      },
+      "description": "Release or call back the koi"
+    }
+  }
+}
