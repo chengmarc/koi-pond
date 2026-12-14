@@ -14,10 +14,14 @@ const ponds = new Map();
 // Chosen in the popup, for every window. No count: as many as suit the window.
 const tuning = { count: null, size: 1 };
 
+// The pictures of the fish, as koi.js asks for them: name -> base64.
+const pictures = new Map();
+
 // Chrome stops an idle worker, e.g. while a chrome:// tab is in front: keep a copy.
 const ready = Promise.all([chrome.storage.session.get('ponds'), chrome.storage.local.get('tuning')]).then(([session, local]) => {
   for (const [windowId, pond] of session.ponds || []) ponds.set(windowId, pond);
   Object.assign(tuning, local.tuning);
+  if (tuning.count) tuning.count = Math.min(20, Math.max(3, tuning.count));   // the limits were wider before 0.4.0
 });
 const save = () => chrome.storage.session.set({ ponds: [...ponds] });
 
@@ -150,6 +154,24 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     if (msg.toggle) await toggle(msg.tab);
     if (msg.tune) await tune(msg.tune);
   }).then(() => status(msg.tab)).then(reply);
+  return true;
+});
+
+// koi.js can't read the extension's files itself, and opening them to pages would let any site see that Koi Pond is
+// installed.
+async function readPicture(name) {
+  if (!pictures.has(name)) {
+    const bytes = new Uint8Array(await (await fetch(chrome.runtime.getURL(`src/fish/${name}.webp`))).arrayBuffer());
+    let text = '';
+    for (let i = 0; i < bytes.length; i += 8192) text += String.fromCharCode(...bytes.subarray(i, i + 8192));
+    pictures.set(name, btoa(text));
+  }
+  return pictures.get(name);
+}
+
+chrome.runtime.onMessage.addListener((msg, sender, reply) => {
+  if (msg.type !== 'pictures') return;
+  Promise.all(msg.names.map(async (name) => [name, await readPicture(name)])).then((files) => reply(Object.fromEntries(files)), () => reply(null));
   return true;
 });
 

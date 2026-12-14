@@ -7,3 +7,6 @@ packaging/icons/*.png linguist-generated
 
 # promo/generator/render.py: the README's screenshots
 docs/screenshots/*.png linguist-generated
+
+# packaging/paint_fish.py, with paint_fish.js
+src/fish/*.webp linguist-generated

@@ -24,7 +24,7 @@ const SHOTS = {
   pond:  ['Koi fish on your webpages', 'They swim over the page you have open and steer around the text and pictures.', win('pond', 0)],
   eat:   ['They eat the words you point at', 'Leave your cursor on a word. It comes back when you call the fish back.', win('eat', 0)],
   tabs:  ['The same fish in every tab', 'Switch tabs or open a link and they carry on where they were.', win('tab1', 0) + win('tab2', 1)],
-  tune:  ['Choose how many and how big', 'From 1 fish to 30, and from half size to three times as big.', win('tune', 2) + '<img class="popup" data-capture="popup">'],
+  tune:  ['Choose how many and how big', 'From 3 fish to 20, and from half size to three times as big.', win('tune', 2) + '<img class="popup" data-capture="popup">'],
 };
 const name = location.search.slice(1) || 'pond', [title, line, stage] = SHOTS[name];
 document.body.className = name === 'tabs' ? 'pair' : '';

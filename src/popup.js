@@ -1,7 +1,7 @@
 // The toolbar popup: release or call back the koi, and choose how many and how big.
 // background.js does the work; this shows its answer.
 const SITES = { origins: ['*://*/*'] };
-const COUNT = { min: 1, max: 30, step: 1 };
+const COUNT = { min: 3, max: 20, step: 1 };
 const SIZE = { min: 0.5, max: 3, step: 0.25 };
 
 const $ = (id) => document.getElementById(id);

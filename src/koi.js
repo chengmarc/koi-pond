@@ -9,16 +9,16 @@
 (() => {
   if (window.__koi) return;
 
-  const VARIETIES = [
-    { base: '#fbf6ee', patches: ['#e2461f', '#d43a16'], spots: null },            // kohaku
-    { base: '#fbf6ee', patches: ['#e5501f'], spots: '#1e1b1b' },                  // sanke
-    { base: '#232020', patches: ['#e2461f', '#f6f1e8'], spots: null },            // showa
-    { base: '#f0b437', patches: ['#f7cf63'], spots: null },                       // ogon
-    { base: '#f7f1e6', patches: ['#ef7f22'], spots: null },                       // orenji
-    { base: '#dfe6ec', patches: ['#d8542a'], spots: '#2b3644' },                  // asagi
-    { base: '#fbf6ee', patches: [], spots: '#1e1b1b', crown: '#e0371a' },         // tancho
-  ];
-  const PROFILE = [0.5, 0.82, 1, 0.98, 0.9, 0.76, 0.6, 0.43, 0.27, 0.14];
+  // The pictures in src/fish/ (packaging/paint_fish.py), and their sizes: 24 koi, and the parts they share.
+  const KOI = 24;
+  const SHARED = ['tail', 'fin', 'gloss'];
+  const PICTURE = { tail: [260, 300], fin: [220, 200], gloss: [720, 160], koi: [720, 160] };
+  const BODY = 720;           // a body's length in its picture
+  const JOINTS = 10;          // points along the spine
+  // Half the body's width along its length, as a share of the length.
+  const WIDTH = [0, 0.053, 0.083, 0.1, 0.108, 0.108, 0.102, 0.088, 0.07, 0.049, 0.031, 0.024];
+  const LIGHT = -2.2;         // where the light comes from, as an angle on the page
+
   const OBSTACLES = 'p,h1,h2,h3,h4,h5,h6,li,img,video,picture,svg,pre,table,blockquote,figure,button,input,textarea,select,dd,dt,label,iframe,canvas';
   const INTERACTIVE = 'a,button,input,textarea,select,label,summary,[role="button"],[contenteditable=""],[contenteditable="true"]';
 
@@ -31,26 +31,21 @@
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
-  function makeFish(W, H, i) {
-    const v = VARIETIES[i % VARIETIES.length];
-    const base = rand(62, 96);   // its length at 100%
+  function makeFish(W, H) {
+    // One that isn't in the pond yet: there are more pictures than fish.
+    const taken = new Set(st.fish.map((f) => f.koi));
+    const koi = pick(Array.from({ length: KOI }, (_, k) => k + 1).filter((k) => !taken.has(k)));
+    const base = rand(93, 144);   // its length at 100%
     const len = base * st.size;
     const side = Math.floor(rand(0, 4));
     const x = side === 0 ? -60 : side === 1 ? W + 60 : rand(0, W);
     const y = side === 2 ? -60 : side === 3 ? H + 60 : rand(0, H);
     const heading = Math.atan2(H / 2 - y, W / 2 - x) + rand(-0.4, 0.4);
-    const seg = len / (PROFILE.length - 1);
-    const spine = PROFILE.map((_, k) => ({ x: x - Math.cos(heading) * seg * k, y: y - Math.sin(heading) * seg * k }));
-    const marks = [];
-    for (const color of v.patches) {
-      const n = Math.floor(rand(2, 4));
-      for (let k = 0; k < n; k++) marks.push({ i: rand(0.6, 7.5), off: rand(-0.6, 0.6), r: rand(0.35, 0.7), color });
-    }
-    if (v.spots) for (let k = 0; k < 6; k++) marks.push({ i: rand(1, 7), off: rand(-0.7, 0.7), r: rand(0.08, 0.16), color: v.spots });
-    if (v.crown) marks.push({ i: 0.9, off: 0, r: 0.42, color: v.crown });
+    const seg = len / (JOINTS - 1);
+    const spine = Array.from({ length: JOINTS }, (_, k) => ({ x: x - Math.cos(heading) * seg * k, y: y - Math.sin(heading) * seg * k }));
     return {
-      v, base, len, seg, spine, marks, heading, speed: rand(45, 70), cruise: rand(45, 70),
-      width: len * 0.2, phase: rand(0, 6), wander: rand(0, 6), target: null, busy: null, exit: null,
+      koi, base, len, seg, spine, heading, speed: rand(45, 70), cruise: rand(45, 70),
+      phase: rand(0, 6), wander: rand(0, 6), target: null, busy: null, exit: null,
     };
   }
 
@@ -105,10 +100,9 @@
     // Grow or shrink into the chosen size. Bigger fish swim faster and turn wider, so
     // they bend the way small ones do.
     f.len += (f.base * st.size - f.len) * Math.min(1, dt * 4);
-    f.seg = f.len / (PROFILE.length - 1);
-    f.width = f.len * 0.2;
-    const pace = Math.sqrt(f.len / f.base);
-    const reach = Math.max(1, f.len / f.base);
+    f.seg = f.len / (JOINTS - 1);
+    const pace = Math.sqrt(f.len / 79);       // the speeds and distances below suit a fish this long
+    const reach = Math.max(1, f.len / 79);
 
     let ax = 0, ay = 0;
 
@@ -206,26 +200,36 @@
   }
 
   // ---------- drawing ----------
-  function bodyPath(ctx, f, pts) {
-    const L = [], R = [];
-    for (let k = 0; k < pts.length; k++) {
-      const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)];
-      const ang = Math.atan2(b.y - a.y, b.x - a.x);
-      const w = f.width * PROFILE[k];
-      L.push({ x: pts[k].x + Math.cos(ang + Math.PI / 2) * w, y: pts[k].y + Math.sin(ang + Math.PI / 2) * w });
-      R.push({ x: pts[k].x + Math.cos(ang - Math.PI / 2) * w, y: pts[k].y + Math.sin(ang - Math.PI / 2) * w });
+  // The pictures come from background.js, as the page can't read the extension's files, and are kept at the size
+  // they're drawn, so the canvas isn't shrinking large ones every frame.
+  const pictures = new Map();   // name -> { blob, bitmap, level: its size as a share of the original, busy }
+  let fetching = Promise.resolve();
+
+  function fetchPictures() {
+    const names = [...SHARED, ...st.fish.map((f) => String(f.koi))].filter((n) => !pictures.has(n));
+    if (!names.length) return;
+    for (const n of names) pictures.set(n, {});
+    fetching = Promise.resolve(send({ type: 'pictures', names })).then((files) => {
+      for (const n of names) {
+        if (!files || !files[n]) { pictures.delete(n); continue; }
+        pictures.get(n).blob = new Blob([Uint8Array.from(atob(files[n]), (c) => c.charCodeAt(0))], { type: 'image/webp' });
+      }
+    });
+  }
+
+  // A picture for a fish this long, or null while it's on its way.
+  function picture(name, len) {
+    const p = pictures.get(String(name));
+    if (!p || !p.blob) return null;
+    const px = len * (window.devicePixelRatio || 1) / st.zoom;
+    const level = px > BODY / 2 ? 1 : px > BODY / 4 ? 1 / 2 : 1 / 4;
+    if (p.level !== level && !p.busy) {
+      const [w, h] = PICTURE[name] || PICTURE.koi;
+      p.busy = createImageBitmap(p.blob, { resizeWidth: w * level, resizeHeight: h * level, resizeQuality: 'high' })
+        .then((bitmap) => { if (p.bitmap) p.bitmap.close(); p.bitmap = bitmap; p.level = level; }, () => {})
+        .then(() => { p.busy = null; });
     }
-    const ring = [...L, ...R.reverse()];
-    const nose = pts[0], back = pts[1];
-    const na = Math.atan2(nose.y - back.y, nose.x - back.x);
-    ctx.beginPath();
-    ctx.moveTo(ring[0].x, ring[0].y);
-    for (let k = 1; k < ring.length; k++) {
-      const p = ring[k], q = ring[(k + 1) % ring.length];
-      ctx.quadraticCurveTo(p.x, p.y, (p.x + q.x) / 2, (p.y + q.y) / 2);
-    }
-    ctx.quadraticCurveTo(nose.x + Math.cos(na) * f.width * 0.9, nose.y + Math.sin(na) * f.width * 0.9, ring[0].x, ring[0].y);
-    ctx.closePath();
+    return p.bitmap || null;
   }
 
   function swimPoints(f) {
@@ -233,90 +237,98 @@
     return f.spine.map((p, k) => {
       const a = f.spine[Math.max(0, k - 1)], b = f.spine[Math.min(f.spine.length - 1, k + 1)];
       const ang = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2;
-      const amp = f.width * 0.55 * (k / (f.spine.length - 1)) ** 1.4;
+      const amp = f.len * 0.085 * (k / (f.spine.length - 1)) ** 1.4;
       const o = Math.sin(f.phase - k * 0.75) * amp;
       return { x: p.x + Math.cos(ang) * o, y: p.y + Math.sin(ang) * o };
     });
   }
 
+  // The point a share s of the way from mouth to tail, and the direction of the body there: a smooth curve through pts.
+  function along(pts, s) {
+    const n = pts.length - 1, i = Math.min(n - 1, Math.floor(s * n)), t = s * n - i;
+    const a = pts[Math.max(0, i - 1)], b = pts[i], c = pts[i + 1], d = pts[Math.min(n, i + 2)];
+    const at = (k) => b[k] + 0.5 * t * (c[k] - a[k] + t * (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k] + t * (3 * b[k] - a[k] - 3 * c[k] + d[k])));
+    const by = (k) => c[k] - a[k] + 2 * t * (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) + 3 * t * t * (3 * b[k] - a[k] - 3 * c[k] + d[k]);
+    return { x: at('x'), y: at('y'), a: Math.atan2(by('y'), by('x')) };
+  }
+
+  function widthAt(s) {
+    const k = s * (WIDTH.length - 1), i = Math.min(WIDTH.length - 2, Math.floor(k));
+    return WIDTH[i] + (WIDTH[i + 1] - WIDTH[i]) * (k - i);
+  }
+
+  // From here on, draw at p, along its direction, in the units of the pictures.
+  function place(ctx, base, p, a, sx, sy) {
+    const c = Math.cos(a), s = Math.sin(a);
+    ctx.setTransform(base * c * sx, base * s * sx, -base * s * sy, base * c * sy, base * p.x, base * p.y);
+  }
+
   function drawFish(ctx, f) {
-    const pts = swimPoints(f);
-    const n = pts.length;
-    const tail = pts[n - 1], pre = pts[n - 2];
-    const ta = Math.atan2(tail.y - pre.y, tail.x - pre.x);
-    const flick = Math.sin(f.phase - n * 0.75) * 0.5;
-
-    // Shadow on the page below the water.
+    const body = picture(f.koi, f.len), big = 144 * st.size;   // one size of the shared pictures for all the fish
+    const tail = picture('tail', big), fin = picture('fin', big), gloss = picture('gloss', big);
+    if (!body || !tail || !fin || !gloss) return;
+    const pts = swimPoints(f), k = f.len / BODY;
+    const base = (window.devicePixelRatio || 1) / st.zoom;
+    const slices = Math.round(Math.max(16, Math.min(56, f.len / 5)));
+    const joints = Array.from({ length: slices }, (_, i) => along(pts, (i + 0.5) / slices));
     ctx.save();
-    ctx.translate(7, 11);
-    ctx.fillStyle = 'rgba(20,30,40,0.13)';
-    bodyPath(ctx, f, pts);
-    ctx.fill();
-    ctx.restore();
 
-    // Tail and fins, translucent like real koi fins.
-    ctx.save();
-    ctx.globalAlpha = 0.55;
-    ctx.fillStyle = f.v.base === '#232020' ? '#3a3535' : f.v.base;
-    for (const s of [-1, 1]) {
+    // Shadow on the page below the water: outlines inside one another, for a soft edge.
+    ctx.translate(f.len * 0.045, f.len * 0.08);
+    ctx.fillStyle = 'rgba(12,36,48,0.052)';
+    for (let ring = 0; ring < 7; ring++) {
+      const grow = f.len * (0.016 - ring * 0.0065);
       ctx.beginPath();
-      ctx.moveTo(tail.x, tail.y);
-      const tx = tail.x + Math.cos(ta + s * 0.55 + flick) * f.len * 0.32;
-      const ty = tail.y + Math.sin(ta + s * 0.55 + flick) * f.len * 0.32;
-      ctx.quadraticCurveTo(tail.x + Math.cos(ta + flick) * f.len * 0.2, tail.y + Math.sin(ta + flick) * f.len * 0.2, tx, ty);
-      ctx.lineTo(tail.x + Math.cos(ta + flick) * f.len * 0.12, tail.y + Math.sin(ta + flick) * f.len * 0.12);
-      ctx.closePath();
+      for (const side of [1, -1]) {
+        for (let i = 0; i <= 14; i++) {
+          const s = side > 0 ? i / 14 : 1 - i / 14, p = along(pts, s), w = side * Math.max(0, f.len * widthAt(s) + grow);
+          const end = s === 0 ? -grow : s === 1 ? grow : 0;
+          ctx.lineTo(p.x - Math.sin(p.a) * w + Math.cos(p.a) * end, p.y + Math.cos(p.a) * w + Math.sin(p.a) * end);
+        }
+      }
       ctx.fill();
     }
-    const fin = pts[2], finA = Math.atan2(pts[1].y - pts[3].y, pts[1].x - pts[3].x);
-    for (const s of [-1, 1]) {
-      const flap = 0.9 + Math.sin(f.phase * 0.7 + s) * 0.35;
-      ctx.beginPath();
-      ctx.ellipse(
-        fin.x + Math.cos(finA + s * Math.PI / 2) * f.width * 0.9,
-        fin.y + Math.sin(finA + s * Math.PI / 2) * f.width * 0.9,
-        f.width * 0.95, f.width * 0.42, finA + s * flap + Math.PI, 0, Math.PI * 2);
-      ctx.fill();
+
+    // Tail fin: slices too, swinging a beat behind the body.
+    const root = along(pts, 0.965), before = along(pts, 0.87);
+    const bend = Math.atan2(Math.sin(root.a - before.a), Math.cos(root.a - before.a));
+    const curl = Math.sin(f.phase - JOINTS * 0.75) * 0.55 + bend * 1.5;
+    const n = 14, long = 238 / n, p = { x: root.x - Math.cos(root.a) * 12 * k, y: root.y - Math.sin(root.a) * 12 * k };
+    for (let i = 0, a = root.a; i < n; i++) {
+      a += curl / n;
+      place(ctx, base, p, a, k, k);
+      const w = tail.width / n;
+      ctx.drawImage(tail, i * w, 0, w, tail.height, 0, -93, long + 0.6, 186);
+      p.x += Math.cos(a) * long * k; p.y += Math.sin(a) * long * k;
+    }
+
+    // Two pairs of fins, sculling.
+    for (const [s, size, open] of [[0.225, 0.82, 0.95], [0.56, 0.43, 0.62]]) {
+      const q = along(pts, s), w = f.len * widthAt(s) * 0.8;
+      for (const side of [-1, 1]) {
+        const at = { x: q.x - Math.sin(q.a) * w * side, y: q.y + Math.cos(q.a) * w * side };
+        place(ctx, base, at, q.a + side * (open + 0.16 * Math.sin(f.phase * 0.5 + side)), k * size, k * size * side);
+        ctx.drawImage(fin, -14, -100, 220, 200);
+      }
+    }
+
+    // The body, tail first, each slice lapping over the next so no gap opens on the outside of a bend.
+    const step = BODY / slices, lap = step * 0.35, u = body.width / BODY;
+    for (let i = slices - 1; i >= 0; i--) {
+      const from = Math.max(0, i * step - lap), to = Math.min(BODY, (i + 1) * step + lap);
+      place(ctx, base, joints[i], joints[i].a, k, k);
+      ctx.drawImage(body, from * u, 0, (to - from) * u, body.height, from - (i + 0.5) * step, -80, to - from, 160);
+    }
+    // Shine, on the side that faces the light.
+    const v = gloss.width / BODY;
+    for (let i = 0; i < slices; i++) {
+      const lit = -Math.sin(joints[i].a - LIGHT);   // which flank, and how squarely
+      if (Math.abs(lit) < 0.03) continue;
+      place(ctx, base, joints[i], joints[i].a, k, k * Math.sign(lit));
+      ctx.globalAlpha = Math.abs(lit) * 0.95;
+      ctx.drawImage(gloss, i * step * v, 0, step * v, gloss.height, -step / 2, -80, step + 0.5, 160);
     }
     ctx.restore();
-
-    // Body, then its pattern clipped to the body.
-    ctx.save();
-    bodyPath(ctx, f, pts);
-    ctx.fillStyle = f.v.base;
-    ctx.fill();
-    ctx.clip();
-    for (const m of f.marks) {
-      const k = Math.min(n - 1, Math.floor(m.i)), p = pts[k];
-      const a = pts[Math.max(0, k - 1)], b = pts[Math.min(n - 1, k + 1)];
-      const ang = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2;
-      ctx.fillStyle = m.color;
-      ctx.beginPath();
-      ctx.ellipse(p.x + Math.cos(ang) * m.off * f.width, p.y + Math.sin(ang) * m.off * f.width,
-        m.r * f.width * 1.6, m.r * f.width, ang - Math.PI / 2, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    // Light along the back.
-    const g = ctx.createLinearGradient(pts[0].x, pts[0].y, tail.x, tail.y);
-    g.addColorStop(0, 'rgba(255,255,255,0.28)');
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.strokeStyle = g;
-    ctx.lineWidth = f.width * 0.35;
-    ctx.beginPath();
-    ctx.moveTo(pts[0].x, pts[0].y);
-    for (let k = 1; k < n - 2; k++) ctx.lineTo(pts[k].x, pts[k].y);
-    ctx.stroke();
-    ctx.restore();
-
-    // Eyes.
-    const ha = Math.atan2(pts[0].y - pts[1].y, pts[0].x - pts[1].x);
-    ctx.fillStyle = '#141212';
-    for (const s of [-1, 1]) {
-      ctx.beginPath();
-      ctx.arc(pts[0].x + Math.cos(ha + s * 1.25) * f.width * 0.48, pts[0].y + Math.sin(ha + s * 1.25) * f.width * 0.48,
-        Math.max(1.2, f.width * 0.09), 0, Math.PI * 2);
-      ctx.fill();
-    }
   }
 
   function draw(now) {
@@ -436,7 +448,7 @@
 
   // Previews run this file without the extension around it; an updated extension orphans it.
   function send(msg) {
-    try { chrome.runtime.sendMessage(msg).catch(() => {}); } catch { /* nobody to tell */ }
+    try { return chrome.runtime.sendMessage(msg).catch(() => {}); } catch { /* nobody to tell */ }
   }
 
   function report(now = performance.now()) {
@@ -471,7 +483,8 @@
   function setCount(count) {
     for (const f of staying().slice(count)) sendOff(f);
     for (const f of st.fish) if (f.exit && staying().length < count) f.exit = null;
-    while (staying().length < count) st.fish.push(makeFish(st.W, st.H, st.fish.length));
+    while (staying().length < count) st.fish.push(makeFish(st.W, st.H));
+    fetchPictures();
   }
 
   // count, size: either may be missing, to leave it as it is.
@@ -514,6 +527,7 @@
     if (opts.state) unpack(opts.state);
     const count = opts.count || (!opts.state && Math.round(Math.min(9, Math.max(4, (st.W * st.H) / 180000))));
     if (count) setCount(count);
+    fetchPictures();
 
     st.onMove = (e) => {
       const now = performance.now();
@@ -551,6 +565,7 @@
     window.removeEventListener('click', st.onClick, true);
     window.removeEventListener('resize', st.onResize);
     st.host.remove();
+    st.canvas.width = st.canvas.height = 0;   // give its memory back now, not at the next clean-up
     st = null;
   }
 
@@ -593,7 +608,13 @@
     tune,
     count: () => (st ? staying().length : 0),
     setZoom: (zoom) => { if (st) { st.zoom = zoom; resize(); } },
-    // for previews: feed at a point, offer a word at a point
+    // for previews: wait for every picture, feed at a point, offer a word at a point
+    ready: async () => {
+      await fetching;
+      draw(performance.now());
+      await Promise.all([...pictures.values()].map((p) => p.busy));
+      draw(performance.now());
+    },
     feed: (x, y) => st && st.onClick({ target: document.body, clientX: x, clientY: y }),
     offer: (x, y) => { if (!st) return; const w = wordAt(x, y); const f = st.fish[0]; if (w && f) f.busy = w; },
   };

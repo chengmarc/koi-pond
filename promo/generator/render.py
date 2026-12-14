@@ -23,6 +23,7 @@ src/popup.html, with the extension's answers stubbed.
 Run from anywhere. Set CHROMIUM_PATH to use a Chromium other than Playwright's.
 """
 import base64
+import json
 import os
 from pathlib import Path
 
@@ -35,13 +36,13 @@ README_SHOTS = ROOT / 'docs' / 'screenshots'
 
 # (layout of page.html, its size, how many fish, how big, seed, seconds they have swum)
 SCENES = {
-    'pond':   ('article', (1280, 580), 7, 1.75, 21, 13),
-    'eat':    ('article', (920, 417), 4, 1.5, 58, 10),
-    'tab1':   ('article', (1280, 800), 6, 2, 38, 22),
-    'tune':   ('notes', (1280, 580), 12, 1.5, 22, 11),
-    'tile':   ('article', (880, 560), 4, 2.25, 20, 20),
-    'promo':  ('article', (1280, 800), 6, 2.25, 35, 10),
-    'square': ('article', (1280, 800), 5, 2.5, 12, 7),
+    'pond':   ('article', (1280, 580), 7, 1.25, 21, 13),
+    'eat':    ('article', (920, 417), 4, 1, 58, 10),
+    'tab1':   ('article', (1280, 800), 6, 1.5, 38, 22),
+    'tune':   ('notes', (1280, 580), 12, 1.25, 22, 11),
+    'tile':   ('article', (880, 560), 4, 1.75, 20, 20),
+    'promo':  ('article', (1280, 800), 6, 1.75, 35, 10),
+    'square': ('article', (1280, 800), 5, 2, 12, 7),
 }
 EATEN = [7, 11, 2]   # 'eat': the words eaten, by their place on the page; the last is caught mid-bite
 
@@ -74,6 +75,10 @@ EAT = """(nth) => {
 CURSOR = """([x, y]) => document.body.insertAdjacentHTML('beforeend',
     `<svg style="position:fixed;z-index:2147483647;left:${x}px;top:${y}px;width:38px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))" viewBox="0 0 24 34"><path d="M1.5 1.5v25l6-5.6 4 9.6 4.6-2-4-9.3h8.4z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>`)"""
 
+# The extension's answer when koi.js asks for the pictures of the fish.
+PICTURES = "window.chrome = { runtime: { sendMessage: async m => m.type === 'pictures' ? %s : undefined } };" % json.dumps(
+    {f.stem: base64.b64encode(f.read_bytes()).decode() for f in (ROOT / 'src' / 'fish').glob('*.webp')})
+
 POPUP = """window.chrome = {
     tabs: { query: async () => [{ id: 1 }] },
     runtime: { sendMessage: async () => ({ here: 'on', waiting: false, count: %d, size: %s }) },
@@ -88,6 +93,7 @@ def open_page(browser, layout, size, seed):
     page = browser.new_page(viewport={'width': size[0], 'height': size[1]}, device_scale_factor=2)
     page.goto((GENERATOR / 'page.html').as_uri() + '?' + layout)
     page.evaluate(SETUP, seed)
+    page.evaluate(PICTURES)
     page.evaluate(KOI)
     return page
 
@@ -105,6 +111,7 @@ def captures(browser):
     shots = {}
     for name in ('pond', 'tune', 'tile', 'promo', 'square'):
         page = scene(browser, name)
+        page.evaluate('__koi.ready()')
         shots[name] = page.screenshot()
         page.close()
 
@@ -116,16 +123,19 @@ def captures(browser):
             raise SystemExit(f'no fish reached word {nth}: try another seed')
     page.evaluate('swim(0.08)')   # the first bite of three
     page.evaluate(CURSOR, [word[0] + 22, word[1] + 10])
+    page.evaluate('__koi.ready()')
     shots['eat'] = page.screenshot()
     page.close()
 
     # The fish of tab 1, handed to tab 2 as background.js does it.
     page = scene(browser, 'tab1')
+    page.evaluate('__koi.ready()')
     shots['tab1'] = page.screenshot()
     state = page.evaluate("__koi.leave('promo')")
     page.close()
     page = open_page(browser, 'shop', (1280, 800), 1)
     page.evaluate("state => { state.at = Date.now(); __koi.enter('promo', state, 1, {}); swim(1 / 60); }", state)
+    page.evaluate('__koi.ready()')
     shots['tab2'] = page.screenshot()
     page.close()
 

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Koi Pond: Fish on Your Webpages",
   "short_name": "Koi Pond",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Koi fish that swim over the webpage you're on. Feed them, choose how many and how big, and take them with you from tab to tab.",
   "homepage_url": "https://github.com/chengmarc/koi-pond",
   "icons": {

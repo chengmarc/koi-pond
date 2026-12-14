@@ -11,7 +11,7 @@ The name and summary aren't fields here: the store takes them from `name` and `d
 • Koi fish swim over the page you have open. They steer around the text and pictures.
 • Click an empty spot to feed them. Leave your cursor on a word and a fish comes over and eats it. The words come back when you call the fish back.
 • Switch tabs or open a link and the same fish come with you.
-• Choose how many fish, from 1 to 30, and how big. If you have a cat, try 300%.
+• Choose how many fish, from 3 to 20, and how big. If you have a cat, try 300%.
 • No account, no ads. Nothing about the pages you visit leaves your browser.
 
 ### Category
@@ -111,7 +111,7 @@ https://github.com/chengmarc/koi-pond/blob/main/promo/listing/PRIVACY.md
 • Koi fish swim over the page you have open. They steer around the text and pictures.
 • Click an empty spot to feed them. Leave your cursor on a word and a fish comes over and eats it. The words come back when you call the fish back.
 • Switch tabs or open a link and the same fish come with you.
-• Choose how many fish, from 1 to 30, and how big. If you have a cat, try 300%.
+• Choose how many fish, from 3 to 20, and how big. If you have a cat, try 300%.
 • No account, no ads. Nothing about the pages you visit leaves your browser.
 
 ### Extension logo (300x300)

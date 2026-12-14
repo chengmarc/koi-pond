@@ -16,7 +16,7 @@ Koi fish that swim over the webpage you're on and steer around its text and imag
 - **Click** empty space to drop food; the nearest fish come for it.
 - **Rest your cursor** on a word for a moment and a fish swims over and eats it, a bite at a time.
 - **Move the mouse fast** near them and they scatter.
-- **Click the toolbar icon** to choose how many fish (1 to 30) and how big (50% to 300%). Changes show at once and are remembered.
+- **Click the toolbar icon** to choose how many fish (3 to 20) and how big (50% to 300%). Changes show at once and are remembered.
 - Call them back and they swim away; every eaten word comes back.
 
 Press **Alt+Shift+K**, or click the toolbar icon and then **Release the koi**. The first time, Chrome asks to let Koi Pond read and change data on all websites: that is what lets the fish follow you. Say no and they still swim, in that one tab.
