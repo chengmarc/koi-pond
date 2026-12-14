@@ -8,13 +8,17 @@ packaging/
   render_icons.py   renders icons/ and Edge's store logo from src/app-icon.svg
   icons/            16/32/48/128 px
 promo/
-  generator/        render.py films the koi on a real page
+  generator/        render.py renders every image below: the real koi.js on
+                    page.html, a page of placeholder shapes, laid out by
+                    shots.html, promo.html and portfolio.html
   listing/
     LISTING.md      every store dashboard field, per store
     PRIVACY.md      privacy policy (to be linked from the store listings)
   out/              generated images; not in git
-    store/          Edge's logo-300x300.png; the screenshots and promo tiles will go here
-    preview/        render.py's frames
+    store/          the screenshots, the promo tiles and Edge's logo-300x300.png
+    social-preview.png  uploaded in the repo's Settings
+    portfolio.png   a square tile for a job profile's portfolio
+docs/screenshots/   the screenshots again, for the README
 ```
 
 ## Build
@@ -34,12 +38,13 @@ Produces `dist/koi-pond-chrome-<version>.zip` (Chrome Web Store and Edge Add-ons
 
 Open `chrome://extensions` (or `edge://extensions`), turn on Developer mode, click **Load unpacked** and pick `build/chrome/`. After a change, run `build.py` again and reload the extension there.
 
+After a change to how the koi look, refresh the images with `python promo/generator/render.py` and check them.
+
 Try the toolbar popup, Alt+Shift+K, Chrome's permission prompt and switching tabs: `render.py` shows none of them.
 
 ## To fill in
 
 - [ ] Store listing: the links to this repository, once it is on GitHub, and the translations
 - [ ] Privacy policy: the link to the source code
-- [ ] Screenshots and promo tiles, from `promo/generator/`
-- [ ] README header: store badges in `docs/badges/`, screenshots in `docs/screenshots/`
+- [ ] README header: store badges in `docs/badges/`, once it is in the stores
 - [ ] Firefox build

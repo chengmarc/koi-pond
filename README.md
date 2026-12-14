@@ -4,6 +4,11 @@
 
   <h1>Koi Pond: Fish on Your Webpages</h1>
 
+  <img src="docs/screenshots/screenshot-1-pond.png">
+  <img src="docs/screenshots/screenshot-2-eat.png">
+  <img src="docs/screenshots/screenshot-3-tabs.png">
+  <img src="docs/screenshots/screenshot-4-tune.png">
+
 </div>
 
 Koi fish that swim over the webpage you're on and steer around its text and images. Switch tabs or follow a link and the same fish carry on where they were.

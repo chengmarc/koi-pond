@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- A portfolio tile for a job profile (Boss 直聘, 猎聘, 脉脉): render.py loads this page at 1080 x 1080 into
+     promo/out/portfolio.png. Mostly seen as a thumbnail, so only the name has to read at that size. The same layout on
+     every repo's tile, so they read as a set. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<style>
+  .label { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 30px; padding: 52px 56px 0; }
+  .label img { width: 156px; height: 156px; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .5)); }
+  .label b { display: block; white-space: nowrap; font-size: 124px; line-height: .95; font-weight: 700; letter-spacing: -.035em; }
+  .label small { display: block; margin-top: 14px; font-size: 40px; font-weight: 600; color: rgba(255, 255, 255, .8); }
+  .window { --w: 1272px; left: 40px; top: 290px; }
+</style>
+</head>
+<body>
+  <div class="window"><div class="tabs"><span class="on" style="--dot:#1b8a8d"></span><span style="--dot:#c98a1e"></span><span style="--dot:#4668b4"></span></div>
+    <div class="bar"><i></i><i></i><b></b></div><img class="page" data-capture="square"></div>
+  <div class="label"><img src="../../src/app-icon.svg"><span><b>Koi <span class="brand">Pond</span></b><small>Browser extension</small></span></div>
+</body>
+</html>

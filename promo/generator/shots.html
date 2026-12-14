@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- The stores' screenshots: render.py loads this page at 1280 x 800, once per shot, named by the query string, and puts
+     its captures of page.html (and popup.html) into the <img>s by their data-capture. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<style>
+  .caption { position: absolute; left: 64px; right: 64px; top: 50px; }
+  h1 { font-size: 54px; }
+  p { margin-top: 12px; font-size: 23px; }
+  .window { --w: 1152px; left: 64px; top: 190px; }
+  /* Two tabs of one window, side by side. */
+  .pair .window { --w: 720px; top: 214px; }
+  .pair .window + .window { left: 496px; top: 296px; }
+  .popup { position: absolute; right: 78px; top: 282px; width: 372px; border-radius: 16px; box-shadow: 0 0 0 1px rgba(3, 32, 44, .16), 0 18px 48px rgba(2, 24, 34, .42); }
+</style>
+</head>
+<body>
+<script>
+const win = (capture, tab) => `<div class="window"><div class="tabs">${['#1b8a8d', '#c98a1e', '#4668b4'].map((c, i) => `<span style="--dot:${c}"${i === tab ? ' class="on"' : ''}></span>`).join('')}</div>
+  <div class="bar"><i></i><i></i><b></b><img src="../../src/app-icon.svg"></div><img class="page" data-capture="${capture}"></div>`;
+const SHOTS = {
+  pond:  ['Koi fish on your webpages', 'They swim over the page you have open and steer around the text and pictures.', win('pond', 0)],
+  eat:   ['They eat the words you point at', 'Leave your cursor on a word. It comes back when you call the fish back.', win('eat', 0)],
+  tabs:  ['The same fish in every tab', 'Switch tabs or open a link and they carry on where they were.', win('tab1', 0) + win('tab2', 1)],
+  tune:  ['Choose how many and how big', 'From 1 fish to 30, and from half size to three times as big.', win('tune', 2) + '<img class="popup" data-capture="popup">'],
+};
+const name = location.search.slice(1) || 'pond', [title, line, stage] = SHOTS[name];
+document.body.className = name === 'tabs' ? 'pair' : '';
+document.body.insertAdjacentHTML('afterbegin', `${stage}<div class="caption"><h1>${title}</h1><p>${line}</p></div>`);
+</script>
+</body>
+</html>

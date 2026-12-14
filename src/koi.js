@@ -332,7 +332,7 @@
       if (y + h < 0 || y > H) continue;
       ctx.fillStyle = e.bg;
       ctx.beginPath();
-      ctx.rect(x - 1, y - 1, (w + 2) * bites, h + 2);
+      ctx.rect(x - 1, y - 1, (w + 2) * bites + 1, h + 2);   // 1 more, so no seam shows before the arc
       ctx.fill();
       if (bites < 1) {
         ctx.beginPath();

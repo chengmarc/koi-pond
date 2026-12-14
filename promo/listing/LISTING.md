@@ -30,9 +30,18 @@ packaging/icons/icon-128.png
 
 ### Screenshots (1280x800)
 
+promo/out/store/screenshot-1-pond.png
+promo/out/store/screenshot-2-eat.png
+promo/out/store/screenshot-3-tabs.png
+promo/out/store/screenshot-4-tune.png
+
 ### Small promo tile (440x280)
 
+promo/out/store/promo-440x280.png
+
 ### Marquee promo tile (1400x560)
+
+promo/out/store/promo-1400x560.png
 
 ## Additional fields
 
@@ -101,9 +110,18 @@ promo/out/store/logo-300x300.png
 
 ### Small promotional tile (440x280)
 
+promo/out/store/promo-440x280.png
+
 ### Screenshots (1280x800)
 
+promo/out/store/screenshot-1-pond.png
+promo/out/store/screenshot-2-eat.png
+promo/out/store/screenshot-3-tabs.png
+promo/out/store/screenshot-4-tune.png
+
 ### Large promotional tile (1400x560)
+
+promo/out/store/promo-1400x560.png
 
 ### Search terms
 
