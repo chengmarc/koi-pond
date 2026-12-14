@@ -5,6 +5,7 @@ src/                the extension's own files, and app-icon.svg
 packaging/
   manifest.json     MV3 manifest (Chrome/Edge)
   build.py          stages the package in build/ and zips it into dist/
+  paint_fish.py     paints src/fish/, the koi and their food, with paint_fish.js
   render_icons.py   renders icons/ and Edge's store logo from src/app-icon.svg
   icons/            16/32/48/128 px
 promo/
@@ -39,6 +40,8 @@ Produces `dist/koi-pond-chrome-<version>.zip` (Chrome Web Store and Edge Add-ons
 Open `chrome://extensions` (or `edge://extensions`), turn on Developer mode, click **Load unpacked** and pick `build/chrome/`. After a change, run `build.py` again and reload the extension there.
 
 After a change to how the koi look, refresh the images with `python promo/generator/render.py` and check them.
+
+The dragon koi lives on 1 computer in 20 and shows itself on 1 release in 5 there. The chime and the banner come only the first time a computer meets it. To see all of it every time, open the service worker's console from `chrome://extensions` and run `chrome.storage.local.set({ dragon: 'always' })`; `chrome.storage.local.remove('dragon')` puts the luck back.
 
 Try the toolbar popup, Alt+Shift+K, Chrome's permission prompt and switching tabs: `render.py` shows none of them.
 

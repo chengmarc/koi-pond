@@ -4,7 +4,9 @@
     python packaging/paint_fish.py
 
 Writes src/fish/1.webp to 24.webp (8 kohaku, 8 sanke, 8 showa), the bodies at
-720x160, and tail.webp, fin.webp and gloss.webp, shared by all of them.
+720x160; tail.webp, fin.webp and gloss.webp, shared by all of them; 
+pellets.webp, their food; and dragon.webp, dragon-tail.webp and
+dragon-fin.webp, the rare one.
 paint_fish.js, beside this file, does the painting.
 
 Run from anywhere. Set CHROMIUM_PATH to use a Chromium other than Playwright's.

@@ -36,13 +36,13 @@ README_SHOTS = ROOT / 'docs' / 'screenshots'
 
 # (layout of page.html, its size, how many fish, how big, seed, seconds they have swum)
 SCENES = {
-    'pond':   ('article', (1280, 580), 7, 1.25, 21, 13),
-    'eat':    ('article', (920, 417), 4, 1, 58, 10),
-    'tab1':   ('article', (1280, 800), 6, 1.5, 38, 22),
-    'tune':   ('notes', (1280, 580), 12, 1.25, 22, 11),
-    'tile':   ('article', (880, 560), 4, 1.75, 20, 20),
+    'pond':   ('article', (1280, 580), 7, 1.25, 23, 13),
+    'eat':    ('article', (920, 417), 4, 1, 59, 10),
+    'tab1':   ('article', (1280, 800), 6, 1.5, 31, 7),
+    'tune':   ('notes', (1280, 580), 12, 1.5, 39, 8),
+    'tile':   ('article', (880, 560), 4, 1.75, 7, 19),
     'promo':  ('article', (1280, 800), 6, 1.75, 35, 10),
-    'square': ('article', (1280, 800), 5, 2, 12, 7),
+    'square': ('article', (1280, 800), 5, 2, 6, 8),
 }
 EATEN = [7, 11, 2]   # 'eat': the words eaten, by their place on the page; the last is caught mid-bite
 
@@ -139,7 +139,7 @@ def captures(browser):
     shots['tab2'] = page.screenshot()
     page.close()
 
-    page = browser.new_page(viewport={'width': 236, 'height': 150}, device_scale_factor=3)
+    page = browser.new_page(viewport={'width': 260, 'height': 150}, device_scale_factor=3)
     page.add_init_script(POPUP % (SCENES['tune'][2], SCENES['tune'][3]))
     page.goto((ROOT / 'src' / 'popup.html').as_uri())
     page.wait_for_function("document.getElementById('count').value !== '–'")

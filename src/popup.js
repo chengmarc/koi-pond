@@ -1,21 +1,23 @@
 // The toolbar popup: release or call back the koi, and choose how many and how big.
 // background.js does the work; this shows its answer.
 const SITES = { origins: ['*://*/*'] };
-const COUNT = { min: 3, max: 20, step: 1 };
-const SIZE = { min: 0.5, max: 3, step: 0.25 };
+const COUNT = { min: 3, max: 20 };
+const SIZES = [[0.5, 'Very small'], [1, 'Small'], [1.5, 'Medium'], [2, 'Big'], [3, 'Very big']];
 
 const $ = (id) => document.getElementById(id);
 let tab, now;
 
+const sizeNow = () => SIZES.findIndex(([size]) => size === now.size);
+
 function show(status) {
   now = status;
-  const { here, waiting, count, size } = now;
+  const { here, waiting, count } = now;
   $('count').value = count;
-  $('size').value = `${Math.round(size * 100)}%`;
+  $('size').value = SIZES[sizeNow()][1];
   $('fewer').disabled = count <= COUNT.min;
   $('more').disabled = count >= COUNT.max;
-  $('smaller').disabled = size <= SIZE.min;
-  $('bigger').disabled = size >= SIZE.max;
+  $('smaller').disabled = sizeNow() === 0;
+  $('bigger').disabled = sizeNow() === SIZES.length - 1;
   $('toggle').textContent = here === 'on' || waiting ? 'Call them back' : 'Release the koi';
   $('toggle').disabled = here === null && !waiting;
   $('note').textContent = waiting ? 'Chrome keeps extensions off this page. The koi return on the next ordinary one.'
@@ -25,19 +27,18 @@ function show(status) {
 const ask = (request) => chrome.runtime.sendMessage({ type: 'popup', tab, ...request });
 
 // Show the change at once: quick clicks shouldn't wait for an answer.
-function step(key, { min, max, step }, way) {
-  const value = Math.min(max, Math.max(min, now[key] + way * step));
-  show({ ...now, [key]: value });
-  ask({ tune: { [key]: value } });
+function change(tune) {
+  show({ ...now, ...tune });
+  ask({ tune });
 }
 
 async function open() {
   [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   show(await ask({}));
-  $('fewer').onclick = () => step('count', COUNT, -1);
-  $('more').onclick = () => step('count', COUNT, 1);
-  $('smaller').onclick = () => step('size', SIZE, -1);
-  $('bigger').onclick = () => step('size', SIZE, 1);
+  $('fewer').onclick = () => change({ count: Math.max(COUNT.min, now.count - 1) });
+  $('more').onclick = () => change({ count: Math.min(COUNT.max, now.count + 1) });
+  $('smaller').onclick = () => change({ size: SIZES[sizeNow() - 1][0] });
+  $('bigger').onclick = () => change({ size: SIZES[sizeNow() + 1][0] });
   $('toggle').onclick = () => {
     const releasing = now.here !== 'on' && !now.waiting;
     ask({ toggle: true }).then(show);

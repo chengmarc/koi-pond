@@ -12,7 +12,7 @@ const SITES = { origins: ['*://*/*'] };
 const ponds = new Map();
 
 // Chosen in the popup, for every window. No count: as many as suit the window.
-const tuning = { count: null, size: 1 };
+const tuning = { count: null, size: 1.5 };
 
 // The pictures of the fish, as koi.js asks for them: name -> base64.
 const pictures = new Map();
@@ -22,6 +22,7 @@ const ready = Promise.all([chrome.storage.session.get('ponds'), chrome.storage.l
   for (const [windowId, pond] of session.ponds || []) ponds.set(windowId, pond);
   Object.assign(tuning, local.tuning);
   if (tuning.count) tuning.count = Math.min(20, Math.max(3, tuning.count));   // the limits were wider before 0.4.0
+  tuning.size = [0.5, 1, 1.5, 2, 3].reduce((a, b) => (Math.abs(b - tuning.size) < Math.abs(a - tuning.size) ? b : a));   // as in popup.js; it was any quarter
 });
 const save = () => chrome.storage.session.set({ ponds: [...ponds] });
 
@@ -49,11 +50,12 @@ async function collect(pond) {
 
 async function release(pond, tabId) {
   const zoom = await chrome.tabs.getZoom(tabId);
+  const extra = { ...tuning, dragon: !pond.state && pond.dragon };
   const enter = () => run(tabId, (id, state, zoom, tuning) => {
     if (!window.__koi) return false;
     window.__koi.enter(id, state, zoom, tuning);
     return true;
-  }, pond.id, pond.state, zoom, tuning);
+  }, pond.id, pond.state, zoom, extra);
   if (!(await enter())) {
     await chrome.scripting.executeScript({ target: { tabId }, files: [FILE], injectImmediately: true });
     await enter();
@@ -88,6 +90,42 @@ async function watchNewPages() {
   }
 }
 
+// The dragon koi lives on 1 computer in 20, and there it comes along 1 time in 5 that the koi are released.
+// Which computers is settled by a random number made on the first release and kept: the same computer always gets the
+// same answer, until Koi Pond is removed. It says nothing about the computer, and stays on it.
+const DRAGON_COMPUTERS = 0.05;
+const DRAGON_RELEASES = 0.2;
+
+// A text's place between 0 and 1: FNV-1a, stirred.
+function share(text) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+
+async function dragonComes() {
+  let { luck, dragon } = await chrome.storage.local.get(['luck', 'dragon']);
+  if (dragon === 'always') return true;   // for filming: see docs/RELEASING.md
+  if (!luck) await chrome.storage.local.set({ luck: (luck = crypto.randomUUID()) });
+  return share(`dragon ${luck}`) < DRAGON_COMPUTERS && Math.random() < DRAGON_RELEASES;
+}
+
+// The chime and the banner are for the first meeting only. When filming, every meeting is the first.
+async function firstMeeting() {
+  const { met, dragon } = await chrome.storage.local.get(['met', 'dragon']);
+  if (dragon === 'always') return true;
+  if (!met) await chrome.storage.local.set({ met: true });
+  return !met;
+}
+
+// A page may not play sound before it's clicked, and a worker can't at all: a hidden page of our own does.
+async function playFound() {
+  await chrome.offscreen.createDocument({ url: 'src/sound.html', reasons: ['AUDIO_PLAYBACK'], justification: 'Plays a short chime when the rare koi appears.' });
+  setTimeout(() => chrome.offscreen.closeDocument().catch(() => {}), 5000);
+}
+
 // What the popup shows for a tab. here: 'on', 'leaving', 'off', or null where Chrome allows no extension.
 async function status(tab) {
   const [here, swimming] = await run(tab.id, () => (window.__koi ? [window.__koi.state(), window.__koi.count()] : ['off', 0])).catch(() => [null, 0]);
@@ -109,7 +147,7 @@ async function toggle(tab) {
   } else {
     let pond = ponds.get(tab.windowId);
     if (pond) await collect(pond);
-    else pond = { id: crypto.randomUUID(), tabId: null, state: null };
+    else pond = { id: crypto.randomUUID(), tabId: null, state: null, dragon: await dragonComes() };
     await release(pond, tab.id);
     ponds.set(tab.windowId, pond);
   }
@@ -176,9 +214,17 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
 });
 
 // From koi.js.
-chrome.runtime.onMessage.addListener((msg, { tab }) => {
+chrome.runtime.onMessage.addListener((msg, { tab }, reply) => {
   if (!tab) return;
   if (msg.type === 'hello') enqueue(() => follow(tab.id));
+  if (msg.type === 'found') {
+    enqueue(async () => {
+      const first = await firstMeeting();
+      reply(first);
+      if (first) playFound().catch((err) => console.warn('Koi:', err));   // or one is already playing
+    });
+    return true;
+  }
   if (msg.type === 'report') {
     // Not queued: follow() needs the newest report when the tab itself is gone.
     ready.then(() => {

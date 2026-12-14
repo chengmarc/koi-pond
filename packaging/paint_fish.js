@@ -73,6 +73,17 @@ function paint(kind, seed) {
     // dorsal fin, folded along the back
     if (u > 0.36 && u < 0.70) { const t = (u - 0.36) / 0.34, half = 0.030 * Math.sin(Math.PI * Math.pow(t, 0.6)) + 0.004, dd = Math.abs(y - 0.012 * Math.sin(t * 5)) / half;
       if (dd < 1.9) { const inside = 1 - smooth(0.75, 1.1, dd), rays = 0.5 + 0.5 * Math.sin(i * 0.9 + y * 60); col = mix3(col, mix3([238, 230, 216], col, 0.55), inside * 0.55); L *= 1 + inside * (0.06 + 0.10 * rays - 0.05) - 0.16 * smooth(0.8, 1.2, dd) * (1 - smooth(1.15, 1.9, dd)); } }
+    if (K.gold) {
+      // Metal: the light runs up a ramp from dark bronze to near white, and every scale catches it.
+      const shine = clamp(L * 0.60 + (head < 1 ? lift * 0.40 - rim * 0.34 : 0.10) * (1 - head * 0.4) + (N.fbm(u * 16, around * 4, 3) - 0.5) * 0.18);
+      const ramp = [[58, 22, 8], [140, 66, 12], [218, 138, 22], [255, 200, 66], [255, 244, 186]], k = shine * 3.999, q = Math.floor(k);
+      col = mix3(ramp[q], ramp[q + 1], k - q);
+      // a red mane down the back, ragged at the sides
+      const rag = 0.075 + 0.055 * N.fbm(u * 34, y > 0 ? 3 : 9, 3) + 0.035 * Math.abs(Math.sin(u * 62)), mane = (1 - smooth(rag * 0.72, rag, Math.abs(y))) * smooth(0.10, 0.19, u) * (1 - smooth(0.90, 0.98, u));
+      const hair = 0.72 + 0.45 * N.fbm(u * 26 - Math.abs(y) * 22, y * 40, 3) + 0.35 * (1 - smooth(0, 0.03, Math.abs(y)));
+      col = mix3(col, [206 * hair, 34 * hair, 16 * hair], mane * 0.95);
+      L = 0.80 + 0.24 * Math.pow(z, 0.5);
+    }
     const grain = (N.h(i, j) - 0.5) * 5;
     const cool = (1 - z) * 10;
     D[o] = col[0] * L + grain - cool * 0.5; D[o + 1] = col[1] * L + grain; D[o + 2] = col[2] * L + grain + cool; D[o + 3] = 255 * edge;
@@ -87,9 +98,9 @@ function paint(kind, seed) {
   return c;
 }
 // Fins: thin skin over rays. Painted per pixel too.
-function fan(what) {
+function fan(what, gold) {
   const N = noiser(1), W = what === 'tail' ? 260 : 220, H = what === 'tail' ? 300 : 200, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), im = x.createImageData(W, H), D = im.data;
-  const base = [248, 242, 232];
+  let base = [248, 242, 232];
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
     const dx = i / W, dy = (j - H / 2) / (H / 2); let a = 0, r, th, t;
     if (what === 'tail') {    // two lobes
@@ -100,7 +111,8 @@ function fan(what) {
     if (a <= 0) continue;
     const n = what === 'tail' ? 34 : 30, ray = Math.pow(0.5 + 0.5 * Math.cos(th * n * 2.2 + N.v(t * 4, th * 8) * 0.8), 2.2), split = Math.pow(0.5 + 0.5 * Math.cos(th * n * 4.4), 3) * smooth(0.45, 0.8, t);
     const root = what === 'tail' ? 1 - smooth(0.0, 0.32, t) : 0; const bands = N.fbm(t * 5, th * 6 + 12, 3), dens = mix(0.80, 0.34, smooth(0.05, 0.95, t)) + 0.30 * Math.max(ray, split * 0.8) - 0.10 + (bands - 0.5) * 0.22, L = 0.80 + 0.24 * Math.max(ray, split * 0.7) - 0.10 * smooth(0.88, 1, t), o = (j * W + i) * 4;
-    D[o] = base[0] * L; D[o + 1] = base[1] * L; D[o + 2] = base[2] * L; D[o + 3] = 255 * a * clamp(dens + root * 0.6);
+    if (gold) base = mix3(mix3([255, 206, 92], [244, 128, 30], smooth(0.1, 0.6, t)), [206, 26, 18], smooth(0.5, 1, t));
+    D[o] = base[0] * L; D[o + 1] = base[1] * L; D[o + 2] = base[2] * L; D[o + 3] = 255 * a * clamp(dens + root * 0.6 + (gold ? 0.16 : 0));
   }
   x.putImageData(im, 0, 0); return c;
 }
@@ -110,10 +122,38 @@ function gloss() { const s = 1, c = document.createElement('canvas'); c.width = 
     const d = (v - s * 0.40) / 0.15, scale = u > 0.2 ? 0.62 + 0.38 * Math.sin(i * 0.81 + (Math.round(Math.asin(v) / 0.205) & 1) * 3.14) : 1, g = Math.exp(-d * d) * smooth(0.03, 0.12, u) * (1 - smooth(0.72, 0.96, u)) * (0.45 + 0.75 * N.fbm(u * 12, v * 2, 3)) * scale; const o = (j * TW + i) * 4; im.data[o] = im.data[o + 1] = im.data[o + 2] = 255; im.data[o + 3] = 175 * clamp(g); }
   x.putImageData(im, 0, 0); return c; }
 
+// Six pellets of koi food in a row: rough little balls, lit from the top left like the fish. Each row below shows them
+// further dissolved: eaten away in crumbs, the outside and the soft spots first.
+const STAGES = 8;
+function pellets() {
+  const c = document.createElement('canvas'), R = 29; c.width = 384; c.height = 64 * STAGES;
+  const x = c.getContext('2d'), im = x.createImageData(384, 64 * STAGES), D = im.data;
+  const tones = [[142, 92, 50], [160, 108, 60], [122, 74, 42], [152, 84, 48], [134, 98, 56], [168, 118, 70]];
+  for (let stage = 0; stage < STAGES; stage++) for (let n = 0; n < 6; n++) { const N = noiser(90 + n), gone = stage / STAGES;
+    for (let j = 0; j < 64; j++) for (let i = 0; i < 64; i++) {
+      const px = (i - 31.5) / R, py = (j - 31.5) / R, th = Math.atan2(py, px);
+      const r = Math.hypot(px, py) / (0.95 + 0.10 * (N.fbm(Math.cos(th) * 1.6 + 5, Math.sin(th) * 1.6 + 5, 3) - 0.5)); if (r > 1) continue;
+      const z = Math.sqrt(1 - r * r), bump = (a, b) => N.fbm(a * 7 + 20, b * 7 + 20, 4), e = 0.03, b0 = bump(px, py);
+      const nx = px - (bump(px + e, py) - b0) / e * 0.10, ny = py - (bump(px, py + e) - b0) / e * 0.10, l = Math.hypot(nx, ny, z);
+      const lit = Math.max(0, (nx * -0.47 + ny * -0.60 + z * 0.65) / l), pit = smooth(0.30, 0.44, b0), L = (0.34 + 0.86 * lit) * mix(0.66, 1, pit);
+      const wet = Math.pow(Math.max(0, (nx * -0.28 + ny * -0.36 + z * 0.89) / l), 26) * 70, o = ((j + stage * 64) * 384 + n * 64 + i) * 4, t = tones[n];
+      const holds = 0.62 * N.fbm(px * 5 + 60, py * 5 + 60, 4) + 0.50 * z * z - 0.06, left = holds - gone * 1.02;   // below 0: crumbled away
+      const raw = stage ? 1 - smooth(0.02, 0.16, left) : 0;                     // the fresh edge is paler and soggy
+      for (let k = 0; k < 3; k++) D[o + k] = mix(t[k] * L + wet * (1 - gone), [196, 158, 108][k] * (0.6 + 0.4 * lit), raw * 0.7 + gone * 0.2);
+      D[o + 3] = 255 * clamp((1 - r) * R / 1.5) * (stage ? smooth(0, 0.07, left) : 1);
+    } }
+  x.putImageData(im, 0, 0); return c;
+}
+
 // The body's part of a canvas: what is shipped.
 function crop(c) { const o = document.createElement('canvas'); o.width = 720; o.height = 160; o.getContext('2d').drawImage(c, 0, -70); return o; }
 
+// The rare one. Its whiskers and glints are drawn by koi.js.
+const DRAGON = { white: [230, 160, 40], hi: 0, sumi: 0, gold: 1 };
+
 // Every picture koi.js uses, by name. The seeds were picked by eye.
-const PICTURES = { tail: () => fan('tail'), fin: () => fan('fin'), gloss: () => crop(gloss()) };
+const PICTURES = { tail: () => fan('tail'), fin: () => fan('fin'), gloss: () => crop(gloss()), pellets };
 Object.keys(KINDS).forEach((kind, k) => { for (let n = 1; n <= 8; n++) PICTURES[k * 8 + n] = () => crop(paint(kind, n * 7 + k)); });
+KINDS.dragon = DRAGON;
+Object.assign(PICTURES, { dragon: () => crop(paint('dragon', 88)), 'dragon-tail': () => fan('tail', true), 'dragon-fin': () => fan('fin', true) });
 const picture = (name) => PICTURES[name]().toDataURL('image/webp', 0.86).split(',')[1];

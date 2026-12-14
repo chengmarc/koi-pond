@@ -6,7 +6,7 @@ Koi Pond draws fish over the webpage you're on. It has no account, no analytics,
 
 ## What stays on your device
 
-How many fish you chose and how big they are is saved in your browser's local storage for this extension. While the fish are out, their positions are also kept in the browser's memory, so they can move from one tab to the next. The browser clears those when it closes.
+How many fish you chose and how big they are is saved in your browser's local storage for this extension. So is a random number, made the first time you release the fish, which decides whether a rare koi can appear on your computer. It isn't based on anything about you or your computer. Once the rare koi has appeared, that is saved too, so you're only congratulated the first time. While the fish are out, their positions are also kept in the browser's memory, so they can move from one tab to the next. The browser clears those when it closes.
 
 To swim around things, the fish need to know where the text, pictures and buttons on the page are. To eat a word, they need its position and colours. Both are worked out inside the page. The text of the page, its address and your browsing history are never saved or sent anywhere.
 
@@ -20,6 +20,7 @@ Nothing. It makes no network requests.
 |---|---|
 | `activeTab` | Puts the fish on the page where you release them |
 | `scripting` | Adds the script that draws the fish to the page |
+| `offscreen` | Plays a short sound when a rare koi appears |
 | `storage` | Remembers the number and size of the fish, and where they are between tabs |
 | Access to all websites (optional) | Lets the same fish follow you to other tabs and pages |
 

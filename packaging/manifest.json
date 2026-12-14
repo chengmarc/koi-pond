@@ -13,6 +13,7 @@
   },
   "permissions": [
     "activeTab",
+    "offscreen",
     "scripting",
     "storage"
   ],
