@@ -8,7 +8,15 @@ The name and summary aren't fields here: the store takes them from `name` and `d
 
 #### English
 
+• Koi fish swim over the page you have open. They steer around the text and pictures.
+• Click an empty spot to feed them. Leave your cursor on a word and a fish comes over and eats it. The words come back when you call the fish back.
+• Switch tabs or open a link and the same fish come with you.
+• Choose how many fish, from 1 to 30, and how big. If you have a cat, try 300%.
+• No account, no ads. Nothing about the pages you visit leaves your browser.
+
 ### Category
+
+Just for Fun
 
 ### Language
 
@@ -29,6 +37,8 @@ packaging/icons/icon-128.png
 ## Additional fields
 
 ### Official URL
+
+chengmarc.com
 
 ### Home Page URL
 
@@ -57,7 +67,11 @@ The name and summary aren't fields here: the store takes them from `name` and `d
 
 ### Category
 
+Entertainment
+
 ### Website
+
+https://chengmarc.com/
 
 ### Support contact detail
 
@@ -75,6 +89,12 @@ Shows animated koi swimming over the web pages the user visits.
 
 #### English
 
+• Koi fish swim over the page you have open. They steer around the text and pictures.
+• Click an empty spot to feed them. Leave your cursor on a word and a fish comes over and eats it. The words come back when you call the fish back.
+• Switch tabs or open a link and the same fish come with you.
+• Choose how many fish, from 1 to 30, and how big. If you have a cat, try 300%.
+• No account, no ads. Nothing about the pages you visit leaves your browser.
+
 ### Extension logo (300x300)
 
 promo/out/store/logo-300x300.png
@@ -86,3 +106,5 @@ promo/out/store/logo-300x300.png
 ### Large promotional tile (1400x560)
 
 ### Search terms
+
+fish · koi · koi pond · aquarium · virtual pet · fish for cats · desktop pet

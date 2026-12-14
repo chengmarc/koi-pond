@@ -1,6 +1,6 @@
 """Package src/ as a browser extension: add the manifest and icons, then zip.
 
-    dist/koi-chrome-<ver>.zip      Chrome Web Store + Edge Add-ons
+    dist/koi-pond-chrome-<ver>.zip      Chrome Web Store + Edge Add-ons
 
 The package is staged unpacked in build/chrome/ and kept there for "Load
 unpacked" testing.
@@ -46,7 +46,7 @@ def main() -> None:
     targets = {'chrome': base}
     for target, manifest in targets.items():
         folder = stage(target, manifest)
-        zip_path = DIST / f'koi-{target}-{version}.zip'
+        zip_path = DIST / f'koi-pond-{target}-{version}.zip'
         pack(folder, zip_path)
         files = sum(1 for f in folder.rglob('*') if f.is_file())
         print(f'{zip_path.relative_to(ROOT)}  {files} files, {zip_path.stat().st_size / 1024:.0f} KB')

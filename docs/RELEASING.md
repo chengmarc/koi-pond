@@ -28,7 +28,7 @@ git status packaging/icons
 python packaging/build.py
 ```
 
-Produces `dist/koi-chrome-<version>.zip` (Chrome Web Store and Edge Add-ons). Bump `version` in `packaging/manifest.json` before each store upload.
+Produces `dist/koi-pond-chrome-<version>.zip` (Chrome Web Store and Edge Add-ons). Bump `version` in `packaging/manifest.json` before each store upload.
 
 ## Test locally
 
@@ -38,8 +38,8 @@ Try the toolbar popup, Alt+Shift+K, Chrome's permission prompt and switching tab
 
 ## To fill in
 
-- [ ] Store text: `promo/listing/LISTING.md`
-- [ ] Privacy policy: `promo/listing/PRIVACY.md`
+- [ ] Store listing: the links to this repository, once it is on GitHub, and the translations
+- [ ] Privacy policy: the link to the source code
 - [ ] Screenshots and promo tiles, from `promo/generator/`
 - [ ] README header: store badges in `docs/badges/`, screenshots in `docs/screenshots/`
 - [ ] Firefox build

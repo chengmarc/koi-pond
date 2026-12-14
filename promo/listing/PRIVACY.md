@@ -1,11 +1,30 @@
-# Koi — Privacy Policy
+# Koi Pond — Privacy Policy
 
-_Draft: not yet written._
+_Last updated: 2026-12-14_
+
+Koi Pond draws fish over the webpage you're on. It has no account, no analytics, no ads, and no server. The developer never receives any of your data.
 
 ## What stays on your device
 
-## What Koi requests from other services
+How many fish you chose and how big they are is saved in your browser's local storage for this extension. While the fish are out, their positions are also kept in the browser's memory, so they can move from one tab to the next. The browser clears those when it closes.
+
+To swim around things, the fish need to know where the text, pictures and buttons on the page are. To eat a word, they need its position and colours. Both are worked out inside the page. The text of the page, its address and your browsing history are never saved or sent anywhere.
+
+## What Koi Pond requests from other services
+
+Nothing. It makes no network requests.
 
 ## Permissions
 
+| Permission | Why |
+|---|---|
+| `activeTab` | Puts the fish on the page where you release them |
+| `scripting` | Adds the script that draws the fish to the page |
+| `storage` | Remembers the number and size of the fish, and where they are between tabs |
+| Access to all websites (optional) | Lets the same fish follow you to other tabs and pages |
+
+The browser asks for access to all websites the first time you release the fish. If you say no, they swim only in that tab. You can take the access back at any time in your browser's extension settings.
+
 ## Contact
+
+Questions: marccheng@outlook.com
