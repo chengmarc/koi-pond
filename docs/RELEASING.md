@@ -13,7 +13,7 @@ promo/
                     shots.html, promo.html and portfolio.html
   listing/
     LISTING.md      every store dashboard field, per store
-    PRIVACY.md      privacy policy (to be linked from the store listings)
+    PRIVACY.md      privacy policy (linked from the store listings)
   out/              generated images; not in git
     store/          the screenshots, the promo tiles and Edge's logo-300x300.png
     social-preview.png  uploaded in the repo's Settings
@@ -44,7 +44,6 @@ Try the toolbar popup, Alt+Shift+K, Chrome's permission prompt and switching tab
 
 ## To fill in
 
-- [ ] Store listing: the links to this repository, once it is on GitHub, and the translations
-- [ ] Privacy policy: the link to the source code
+- [ ] Store listing: the translations
 - [ ] README header: store badges in `docs/badges/`, once it is in the stores
 - [ ] Firefox build

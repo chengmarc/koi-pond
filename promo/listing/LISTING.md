@@ -51,7 +51,11 @@ chengmarc.com
 
 ### Home Page URL
 
+https://github.com/chengmarc/koi-pond
+
 ### Support URL
+
+https://github.com/chengmarc/koi-pond/issues
 
 ## Privacy
 
@@ -67,6 +71,8 @@ Shows animated koi swimming over the web pages the user visits.
 Access to all sites — optional, requested at runtime when the user releases the koi, so the same fish can follow them to other tabs and pages. If refused, the koi stay in that tab.
 
 ### Privacy policy URL
+
+https://github.com/chengmarc/koi-pond/blob/main/promo/listing/PRIVACY.md
 
 # Edge Add-ons
 
@@ -84,6 +90,8 @@ https://chengmarc.com/
 
 ### Support contact detail
 
+https://github.com/chengmarc/koi-pond/issues
+
 ## Privacy
 
 ### Single purpose description
@@ -91,6 +99,8 @@ https://chengmarc.com/
 Shows animated koi swimming over the web pages the user visits.
 
 ### Privacy policy URL
+
+https://github.com/chengmarc/koi-pond/blob/main/promo/listing/PRIVACY.md
 
 ## Store listings
 
