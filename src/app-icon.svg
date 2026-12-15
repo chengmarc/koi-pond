@@ -21,7 +21,7 @@
   <g clip-path="url(#tile)">
     <rect width="1024" height="1024" fill="url(#water)"/>
     <!-- ripples, from where the koi surfaced -->
-    <g fill="none" stroke="#d8fff4"><circle cx="743" cy="287" r="300" stroke-width="16" opacity=".26"/><circle cx="743" cy="287" r="450" stroke-width="13" opacity=".17"/><circle cx="743" cy="287" r="620" stroke-width="10" opacity=".11"/></g>
+    <g fill="none" stroke="#d8fff4"><circle cx="680" cy="350" r="300" stroke-width="16" opacity=".26"/><circle cx="680" cy="350" r="450" stroke-width="13" opacity=".17"/><circle cx="680" cy="350" r="620" stroke-width="10" opacity=".11"/></g>
     <rect width="1024" height="1024" fill="url(#sheen)"/>
     <!-- the koi, seen from above as in koi.js: its shadow on the bottom, fins, body, red patches -->
     <g transform="translate(34 58)" fill="#042a38" opacity=".42" filter="url(#deep)"><use href="#body"/><use href="#fins"/></g>

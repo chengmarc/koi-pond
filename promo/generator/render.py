@@ -4,8 +4,8 @@
     python promo/generator/render.py
 
 Writes the images the stores share (not in git):
-    promo/out/store/screenshot-1-pond.png    1280x800, koi over a page
-    promo/out/store/screenshot-2-feed.png    1280x800, koi coming for food
+    promo/out/store/screenshot-1-feed.png    1280x800, koi coming for food
+    promo/out/store/screenshot-2-pond.png    1280x800, koi over a page
     promo/out/store/screenshot-3-tune.png    1280x800, the popup
     promo/out/store/promo-440x280.png        the store's search tile
     promo/out/store/promo-1400x560.png       the marquee
@@ -53,7 +53,8 @@ SCENES = {
     'promo':  ((1280, 800), 6, 1.75, 4, 15, (580, 380, 150)),
     'square': ((1280, 800), 5, 2, 3, 8, (560, 420, 150)),
 }
-FEED = (640, 420)   # 'feed': where the click is
+# The scenes with a pinch of food, where the click is; the picture is taken as the fish come for it.
+FEED = {'feed': (640, 420), 'tile': (620, 420), 'promo': (560, 560)}
 
 # Before the page's scripts: a clock that only tick() moves, and seeded dice.
 SETUP = """(seed) => {
@@ -116,19 +117,15 @@ def captures(browser):
     page = browser.new_page()
     shots = {'favicon': page.goto('https://www.google.com/favicon.ico').body()}
     page.close()
-    for name in ('pond', 'tune', 'tile', 'promo', 'square'):
+    for name in SCENES:
         page = scene(browser, name)
+        if name in FEED:
+            page.evaluate('([x, y]) => __koi.feed(x, y)', FEED[name])
+            page.evaluate('swim(0.55)')
+            page.evaluate(CURSOR, FEED[name])
         page.evaluate('__koi.ready()')
         shots[name] = page.screenshot()
         page.close()
-
-    page = scene(browser, 'feed')
-    page.evaluate('([x, y]) => __koi.feed(x, y)', FEED)
-    page.evaluate('swim(0.55)')
-    page.evaluate(CURSOR, FEED)
-    page.evaluate('__koi.ready()')
-    shots['feed'] = page.screenshot()
-    page.close()
 
     page = browser.new_page(viewport={'width': 260, 'height': 150}, device_scale_factor=3)
     page.add_init_script(POPUP % (SCENES['tune'][1], SCENES['tune'][2]))
@@ -167,7 +164,7 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None)
         shots = captures(browser)
-        for n, name in enumerate(('pond', 'feed', 'tune'), 1):
+        for n, name in enumerate(('feed', 'pond', 'tune'), 1):
             file = f'screenshot-{n}-{name}.png'
             lay_out(browser, shots, 'shots.html?' + name, (1280, 800), out / 'store' / file, photo=photo)
         lay_out(browser, shots, 'promo.html?small', (440, 280), out / 'store' / 'promo-440x280.png', photo=photo)
