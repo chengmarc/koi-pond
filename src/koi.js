@@ -1,11 +1,9 @@
-// Koi: fish swim through the page's empty space, steer around text and images,
-// scatter from a fast cursor, eat food you drop with a click, and nibble the word
-// your cursor rests on. Eaten words are painted over, never removed from the DOM,
-// and come back when the fish leave.
+// Koi: fish swim over the page, and come for the food you drop with a click. They're a layer on top: nothing here reads
+// the page or changes it.
 //
 // The fish live in the window, not the page: background.js carries them between tabs
 // (leave() hands them over, enter() takes them in). So the simulation runs in window
-// pixels, the same at any zoom level; page pixels times st.zoom gives window pixels.
+// pixels, the same at any zoom level; the page's pixels times st.zoom gives window pixels.
 (() => {
   if (window.__koi) return;
 
@@ -24,14 +22,13 @@
   const DISSOLVE = 5000;      // ms it takes to
   const STAGES = 8;           // pictures of it dissolving
 
-  const OBSTACLES = 'p,h1,h2,h3,h4,h5,h6,li,img,video,picture,svg,pre,table,blockquote,figure,button,input,textarea,select,dd,dt,label,iframe,canvas';
+  // Clicks on these are meant for the page, not the fish.
   const INTERACTIVE = 'a,button,input,textarea,select,label,summary,[role="button"],[contenteditable=""],[contenteditable="true"]';
 
   const REPORT_EVERY = 250;   // ms between reports to background.js
   const CATCH_UP = 1500;      // ms; after a longer absence the pond was paused, not swimming
 
   let st = null;
-  let eaten = { pond: null, words: [] };   // this page's eaten words, kept while the fish are in another tab
 
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -50,55 +47,13 @@
     const spine = Array.from({ length: JOINTS }, (_, k) => ({ x: x - Math.cos(heading) * seg * k, y: y - Math.sin(heading) * seg * k }));
     return {
       koi, base, len, seg, spine, heading, speed: rand(45, 70), cruise: rand(45, 70),
-      phase: rand(0, 6), wander: rand(0, 6), target: null, busy: null, exit: null,
+      phase: rand(0, 6), wander: rand(0, 6), exit: null,
     };
-  }
-
-  // ---------- page geometry ----------
-  function scanObstacles() {
-    const rects = [];
-    const W = innerWidth, H = innerHeight, z = st.zoom;
-    for (const el of document.querySelectorAll(OBSTACLES)) {
-      if (rects.length > 400) break;
-      if (st.host.contains(el)) continue;
-      const r = el.getBoundingClientRect();
-      if (r.width < 4 || r.height < 4 || r.bottom < 0 || r.top > H || r.right < 0 || r.left > W) continue;
-      if (r.width * r.height > W * H * 0.6) continue;
-      rects.push({ l: r.left * z, t: r.top * z, r: r.right * z, b: r.bottom * z });
-    }
-    return rects;
-  }
-
-  // x, y in page pixels, as in mouse events; the box is in page pixels too.
-  function wordAt(x, y) {
-    const range = document.caretRangeFromPoint && document.caretRangeFromPoint(x, y);
-    if (!range || range.startContainer.nodeType !== 3) return null;
-    const node = range.startContainer;
-    if (st.host.contains(node)) return null;
-    const text = node.data;
-    const isWord = (c) => /[\p{L}\p{N}]/u.test(c);
-    let a = range.startOffset, b = range.startOffset;
-    while (a > 0 && isWord(text[a - 1])) a--;
-    while (b < text.length && isWord(text[b])) b++;
-    if (b - a < 2) return null;
-    const r = document.createRange();
-    r.setStart(node, a);
-    r.setEnd(node, b);
-    const box = r.getBoundingClientRect();
-    if (x < box.left - 2 || x > box.right + 2 || y < box.top - 2 || y > box.bottom + 2) return null;
-    let bg = 'rgb(255, 255, 255)';
-    for (let e = node.parentElement; e; e = e.parentElement) {
-      const c = getComputedStyle(e).backgroundColor;
-      const m = c.match(/rgba?\(([^)]+)\)/);
-      if (m && (m[1].split(',')[3] === undefined || parseFloat(m[1].split(',')[3]) > 0.5)) { bg = c; break; }
-    }
-    const ink = getComputedStyle(node.parentElement).color;
-    return { x: box.left + scrollX, y: box.top + scrollY, w: box.width, h: box.height, bg, ink };
   }
 
   // ---------- simulation ----------
   function steer(f, dt) {
-    const { W, H, obstacles } = st;
+    const { W, H } = st;
     const head = f.spine[0];
     let dx = Math.cos(f.heading), dy = Math.sin(f.heading);
 
@@ -115,27 +70,16 @@
     ax += Math.cos(f.heading + Math.sin(f.wander) * 1.1) * 0.6;
     ay += Math.sin(f.heading + Math.sin(f.wander) * 1.1) * 0.6;
 
-    // Steer around text: look ahead and push away from what's there.
+    // Keep inside the window.
     if (!f.exit) {
-      const look = 34 + f.len * 0.4;
-      const px = head.x + dx * look, py = head.y + dy * look;
-      for (const o of f.busy ? [] : obstacles) {   // a word to eat is in the text: go in
-        const m = 10;
-        if (px > o.l - m && px < o.r + m && py > o.t - m && py < o.b + m) {
-          const cx = (o.l + o.r) / 2, cy = (o.t + o.b) / 2;
-          const nx = (px - cx) / Math.max(1, o.r - o.l), ny = (py - cy) / Math.max(1, o.b - o.t);
-          if (Math.abs(nx) > Math.abs(ny)) ax += Math.sign(nx) * 2.2; else ay += Math.sign(ny) * 2.2;
-        }
-      }
       const edge = 50 * reach;
       if (head.x < edge) ax += 2; if (head.x > W - edge) ax -= 2;
       if (head.y < edge) ay += 2; if (head.y > H - edge) ay -= 2;
     }
 
-    // Food, a word to eat, or the way out.
+    // Food, or the way out.
     let goal = null;
     if (f.exit) goal = f.exit;
-    else if (f.busy) goal = { x: (f.busy.x - scrollX + f.busy.w / 2) * st.zoom, y: (f.busy.y - scrollY + f.busy.h / 2) * st.zoom };
     else {
       let best = 420 * 420;
       for (const p of st.food) {
@@ -148,15 +92,21 @@
       const gx = goal.x - head.x, gy = goal.y - head.y;
       const d = Math.hypot(gx, gy) || 1;
       ax += (gx / d) * 3.2; ay += (gy / d) * 3.2;
-    }
-
-    // A fast cursor scares them.
-    const c = st.cursor;
-    const cd = Math.hypot(c.x - head.x, c.y - head.y);
-    let flee = 0;
-    if (c.speed > 600 && cd < 140 && !f.exit) {
-      ax += ((head.x - c.x) / cd) * 5; ay += ((head.y - c.y) / cd) * 5;
-      flee = 1;
+    } else if (st.lure && !f.exit) {
+      // Previews only: drift back toward a point when farther than r from it, so the fish gather there.
+      const gx = st.lure.x - head.x, gy = st.lure.y - head.y;
+      const d = Math.hypot(gx, gy) || 1;
+      const pull = Math.min(2, Math.max(0, d - st.lure.r) / (60 * reach));
+      ax += (gx / d) * pull; ay += (gy / d) * pull;
+      // and keep a little apart, or they knot together
+      for (const g of st.fish) {
+        if (g === f) continue;
+        for (const q of [g.spine[0], g.spine[g.spine.length >> 1]]) {
+          const ox = head.x - q.x, oy = head.y - q.y, o = Math.hypot(ox, oy) || 1;
+          const room = (f.len + g.len) * 0.3;
+          if (o < room) { ax += (ox / o) * 1.5 * (1 - o / room); ay += (oy / o) * 1.5 * (1 - o / room); }
+        }
+      }
     }
 
     const want = Math.atan2(dy + ay * 0.5, dx + ax * 0.5);
@@ -167,7 +117,7 @@
     f.heading += Math.max(-most, Math.min(most, turn));
     // Close to the goal but facing away: slow down to turn, or it circles forever.
     if (goal && !f.exit && Math.abs(turn) > 0.8 && Math.hypot(goal.x - head.x, goal.y - head.y) < f.len * 1.5) f.speed *= 1 - Math.min(1, dt * 3);
-    const target = (f.exit ? 160 : flee ? 230 : goal ? 110 : f.cruise) * pace;
+    const target = (f.exit ? 160 : goal ? 110 : f.cruise) * pace;
     f.speed += (target - f.speed) * Math.min(1, dt * 2.5);
     f.phase += dt * (3 + f.speed / 22);
 
@@ -186,24 +136,10 @@
       if (age > FALL && age < FLOAT && Math.hypot(p.x - head.x, p.y - head.y) < 12 * reach) { ripple(p.x, p.y, 18); f.speed += 60; return false; }
       return true;
     });
-    if (f.busy && Math.hypot(goal.x - head.x, goal.y - head.y) < 16 * reach) {
-      f.busy.t0 = performance.now();
-      eaten.words.push(f.busy);
-      ripple(goal.x, goal.y, 26);
-      crumbs(goal.x, goal.y, f.busy.ink);
-      f.busy = null;
-      f.heading += Math.PI * rand(0.6, 1);
-    }
   }
 
   function ripple(x, y, r) {
-    st.ripples.push({ x: x + scrollX * st.zoom, y: y + scrollY * st.zoom, r, t0: performance.now() });
-  }
-
-  function crumbs(x, y, ink) {
-    for (let k = 0; k < 9; k++) {
-      st.crumbs.push({ x: x + scrollX * st.zoom, y: y + scrollY * st.zoom, vx: rand(-60, 60), vy: rand(-80, 20), ink, t0: performance.now() });
-    }
+    st.ripples.push({ x, y, r, t0: performance.now() });
   }
 
   // ---------- drawing ----------
@@ -403,7 +339,7 @@
   function drawRipple(ctx, r, now) {
     const t = (now - r.t0) / rippleLife(r);
     if (t < 0 || t >= 1) return;
-    const x = r.x - scrollX * st.zoom, y = r.y - scrollY * st.zoom;
+    const { x, y } = r;
     const front = r.r * 3.4 * (1 - (1 - t) ** 1.7) + 2;
     const wave = 5 + r.r * 0.16 + front * 0.07;            // from crest to crest; it lengthens as it spreads
     const inner = Math.max(0.5, front - wave * 3.2), step = Math.max(0.9, wave / 9);
@@ -484,35 +420,8 @@
   }
 
   function draw(now) {
-    const { ctx, W, H, zoom } = st;
-    const sx = scrollX * zoom, sy = scrollY * zoom;
+    const { ctx, W, H } = st;
     ctx.clearRect(0, 0, W, H);
-
-    // Eaten words: the page's own background painted over them, a bite at a time.
-    for (const e of eaten.words) {
-      const k = Math.min(1, (now - e.t0) / 450);
-      const bites = Math.ceil(k * 3) / 3;
-      const x = e.x * zoom - sx, y = e.y * zoom - sy, w = e.w * zoom, h = e.h * zoom;
-      if (y + h < 0 || y > H) continue;
-      ctx.fillStyle = e.bg;
-      ctx.beginPath();
-      ctx.rect(x - 1, y - 1, (w + 2) * bites + 1, h + 2);   // 1 more, so no seam shows before the arc
-      ctx.fill();
-      if (bites < 1) {
-        ctx.beginPath();
-        ctx.arc(x + (w + 2) * bites, y + h / 2, h * 0.55, -Math.PI / 2, Math.PI / 2);
-        ctx.fill();
-      }
-    }
-
-    for (const c of st.crumbs) {
-      const t = (now - c.t0) / 1000;
-      ctx.fillStyle = c.ink;
-      ctx.globalAlpha = Math.max(0, 1 - t / 0.8);
-      ctx.fillRect(c.x - sx + c.vx * t, c.y - sy + c.vy * t + 140 * t * t, 2, 2);
-      ctx.globalAlpha = 1;
-    }
-    st.crumbs = st.crumbs.filter((c) => now - c.t0 < 800);
 
     // From the bottom up: the fish, then the surface above them, then what floats on it.
     for (const f of st.fish) drawFish(ctx, f);
@@ -525,25 +434,6 @@
     if (!st) return;
     const dt = Math.min(0.05, (now - st.last) / 1000);
     st.last = now;
-    if (now - st.scanned > 400) { st.obstacles = scanObstacles(); st.scanned = now; }
-    st.cursor.speed *= 0.9;
-
-    // A cursor resting on a word for 0.7s offers it to the nearest idle fish.
-    const c = st.cursor;
-    if (!st.leaving && c.still && now - c.still > 700 && !c.offered) {
-      c.offered = true;
-      const w = wordAt(c.x / st.zoom, c.y / st.zoom);
-      if (w && !st.fish.some((f) => f.busy && f.busy.x === w.x && f.busy.y === w.y)) {
-        let best = null, bd = Infinity;
-        for (const f of st.fish) {
-          if (f.busy || f.exit) continue;
-          const d = Math.hypot(f.spine[0].x - c.x, f.spine[0].y - c.y);
-          if (d < bd) { bd = d; best = f; }
-        }
-        if (best) best.busy = w;
-      }
-    }
-
     for (const f of st.fish) steer(f, dt);
     draw(now);
     const rare = st.fish.find((f) => f.unseen && !f.exit);
@@ -596,14 +486,13 @@
   }
 
   // ---------- handing the pond over ----------
-  // Page clocks start at zero on every page, so moments travel as ages. Words and the
-  // cursor belong to the page and stay behind.
+  // Page clocks start at zero on every page, so moments travel as ages.
   function pack(now) {
     return {
       at: Date.now(),
-      fish: st.fish.map((f) => ({ ...f, busy: null })),
+      fish: st.fish,
       food: st.food.map((p) => ({ ...p, age: now - p.t0 })),
-      ripples: st.ripples.map((r) => ({ x: r.x - scrollX * st.zoom, y: r.y - scrollY * st.zoom, r: r.r, age: now - r.t0 })),
+      ripples: st.ripples.map((r) => ({ ...r, age: now - r.t0 })),
     };
   }
 
@@ -613,7 +502,7 @@
     const missed = away < CATCH_UP ? away : 0;
     st.fish = state.fish;
     st.food = state.food.map((p) => ({ ...p, t0: now - p.age - missed }));
-    st.ripples = state.ripples.map((r) => ({ x: r.x + scrollX * st.zoom, y: r.y + scrollY * st.zoom, r: r.r, t0: now - r.age - missed }));
+    st.ripples = state.ripples.map((r) => ({ ...r, t0: now - r.age - missed }));
     // Swim the moments the switch took.
     for (let left = missed / 1000; left > 0; left -= 1 / 60) {
       for (const f of st.fish) steer(f, Math.min(left, 1 / 60));
@@ -650,7 +539,6 @@
     const exits = [{ x: -m, y: h.y }, { x: st.W + m, y: h.y }, { x: h.x, y: -m }, { x: h.x, y: st.H + m }];
     exits.sort((a, b) => Math.hypot(a.x - h.x, a.y - h.y) - Math.hypot(b.x - h.x, b.y - h.y));
     f.exit = exits[0];
-    f.busy = null;
   }
 
   // Extra fish swim out; missing ones turn back if still on their way out, or swim in.
@@ -680,7 +568,6 @@
   // count (without one, as many as suit the window), dragon (the rare one is among them) and size (1.5 is Medium, see popup.js).
   function start(opts = {}) {
     if (st) return;
-    if (!opts.pond || eaten.pond !== opts.pond) eaten = { pond: opts.pond || null, words: [] };
     const host = document.createElement('div');
     host.style.all = 'initial';
     Object.assign(host.style, { position: 'fixed', left: '0', top: '0', width: '100vw', height: '100vh', zIndex: '2147483646', pointerEvents: 'none' });
@@ -692,12 +579,10 @@
 
     st = {
       pond: opts.pond || null, zoom: opts.zoom || 1, size: opts.size || 1.5, reported: 0,
-      host, root, canvas, ctx: canvas.getContext('2d'), W: 0, H: 0, fish: [], food: [], ripples: [], crumbs: [],
-      obstacles: [], scanned: 0, last: performance.now(), leaving: false,
-      cursor: { x: -999, y: -999, speed: 0, still: 0, offered: false, t: 0 },
+      host, root, canvas, ctx: canvas.getContext('2d'), W: 0, H: 0, fish: [], food: [], ripples: [],
+      last: performance.now(), leaving: false,
     };
     resize();
-    st.obstacles = scanObstacles();
     if (opts.state) unpack(opts.state);
     const count = opts.count || (!opts.state && Math.round(Math.min(9, Math.max(4, (st.W * st.H) / 180000))));
     // First in line, so that asking for fewer fish never sends it away.
@@ -705,15 +590,6 @@
     if (count) setCount(count);
     fetchPictures();
 
-    st.onMove = (e) => {
-      const now = performance.now();
-      const c = st.cursor;
-      const x = e.clientX * st.zoom, y = e.clientY * st.zoom;
-      const d = Math.hypot(x - c.x, y - c.y);
-      c.speed = Math.max(c.speed, (d / Math.max(1, now - c.t)) * 1000);
-      c.x = x; c.y = y; c.t = now;
-      c.still = now; c.offered = false;
-    };
     st.onClick = (e) => {
       if (e.target.closest && e.target.closest(INTERACTIVE)) return;
       if (String(getSelection())) return;
@@ -734,7 +610,6 @@
       }
     };
     st.onResize = () => resize();
-    window.addEventListener('pointermove', st.onMove, true);
     window.addEventListener('click', st.onClick, true);
     window.addEventListener('resize', st.onResize);
     st.raf = requestAnimationFrame(frame);
@@ -744,12 +619,10 @@
     if (!st || st.leaving) return;
     st.leaving = true;
     for (const f of st.fish) sendOff(f);
-    eaten = { pond: null, words: [] };  // the words come back as the fish go
   }
 
   function teardown() {
     cancelAnimationFrame(st.raf);
-    window.removeEventListener('pointermove', st.onMove, true);
     window.removeEventListener('click', st.onClick, true);
     window.removeEventListener('resize', st.onResize);
     st.host.remove();
@@ -761,7 +634,7 @@
   function enter(pond, state, zoom, tuning) {
     if (st && st.pond === pond && !st.leaving) return;
     if (st && st.leaving && !state) {   // called back on their way out: they turn around
-      st.pond = eaten.pond = pond;
+      st.pond = pond;
       st.leaving = false;
       for (const f of st.fish) f.exit = null;
       tune(tuning);
@@ -796,7 +669,7 @@
     tune,
     count: () => (st ? staying().length : 0),
     setZoom: (zoom) => { if (st) { st.zoom = zoom; resize(); } },
-    // for previews: wait for every picture, feed at a point, offer a word at a point
+    // for previews: wait for every picture, feed at a point, gather the fish around a point (null to let them go)
     ready: async () => {
       await fetching;
       draw(performance.now());
@@ -804,7 +677,7 @@
       draw(performance.now());
     },
     feed: (x, y) => st && st.onClick({ target: document.body, clientX: x, clientY: y }),
-    offer: (x, y) => { if (!st) return; const w = wordAt(x, y); const f = st.fish[0]; if (w && f) f.busy = w; },
+    lure: (x, y, r = 120) => { if (st) st.lure = x == null ? null : { x, y, r }; },
   };
 
   hello();

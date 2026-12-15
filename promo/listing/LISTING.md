@@ -8,11 +8,11 @@ The name and summary aren't fields here: the store takes them from `name` and `d
 
 #### English
 
-• Koi fish swim over the page you have open. They steer around the text and pictures.
-• Click an empty spot to feed them. Leave your cursor on a word and a fish comes over and eats it. The words come back when you call the fish back.
+• Koi fish swim over the page you have open.
+• Click an empty spot to feed them.
 • Switch tabs or open a link and the same fish come with you.
 • Choose how many fish, from 3 to 20, and how big, from very small to very big. If you have a cat, try very big.
-• No account, no ads. Nothing about the pages you visit leaves your browser.
+• No account, no ads. The fish are only a layer on top: Koi Pond doesn't read the pages you visit.
 
 ### Category
 
@@ -31,9 +31,8 @@ packaging/icons/icon-128.png
 ### Screenshots (1280x800)
 
 promo/out/store/screenshot-1-pond.png
-promo/out/store/screenshot-2-eat.png
-promo/out/store/screenshot-3-tabs.png
-promo/out/store/screenshot-4-tune.png
+promo/out/store/screenshot-2-feed.png
+promo/out/store/screenshot-3-tune.png
 
 ### Small promo tile (440x280)
 
@@ -69,7 +68,7 @@ Shows animated koi swimming over the web pages the user visits.
 `scripting` — adds the script that draws the koi to the page, and hands the fish from tab to tab.
 `offscreen` — plays a short chime when a rare koi appears; a page can't play sound before it has been clicked.
 `storage` — remembers the number and size of the fish, and where they are between tabs.
-Access to all sites — optional, requested at runtime when the user releases the koi, so the same fish can follow them to other tabs and pages. If refused, the koi stay in that tab.
+Access to all sites — optional, requested at runtime when the user releases the koi, so the same fish can be drawn over other tabs and pages too. The page's content is never read or changed. If refused, the koi stay in that tab.
 
 ### Privacy policy URL
 
@@ -109,11 +108,11 @@ https://github.com/chengmarc/koi-pond/blob/main/promo/listing/PRIVACY.md
 
 #### English
 
-• Koi fish swim over the page you have open. They steer around the text and pictures.
-• Click an empty spot to feed them. Leave your cursor on a word and a fish comes over and eats it. The words come back when you call the fish back.
+• Koi fish swim over the page you have open.
+• Click an empty spot to feed them.
 • Switch tabs or open a link and the same fish come with you.
 • Choose how many fish, from 3 to 20, and how big, from very small to very big. If you have a cat, try very big.
-• No account, no ads. Nothing about the pages you visit leaves your browser.
+• No account, no ads. The fish are only a layer on top: Koi Pond doesn't read the pages you visit.
 
 ### Extension logo (300x300)
 
@@ -126,9 +125,8 @@ promo/out/store/promo-440x280.png
 ### Screenshots (1280x800)
 
 promo/out/store/screenshot-1-pond.png
-promo/out/store/screenshot-2-eat.png
-promo/out/store/screenshot-3-tabs.png
-promo/out/store/screenshot-4-tune.png
+promo/out/store/screenshot-2-feed.png
+promo/out/store/screenshot-3-tune.png
 
 ### Large promotional tile (1400x560)
 

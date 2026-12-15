@@ -1,16 +1,12 @@
-/* The look shared by the designed images (shots.html, promo.html, portfolio.html): pond water, lit from the top left as
-   in the icon, with the icon's ripples, and a browser window to put a captured page in. */
+/* The look shared by the designed images (shots.html, promo.html, portfolio.html): a koi pond in a Japanese garden
+   (bg.jpg, from Wikimedia Commons), darkened toward the icon's teal so white words read on it, and a browser window to
+   put a captured page in. */
 @font-face { font-family: 'DM Sans'; font-weight: 300 700; src: url('fonts/dm-sans-latin.woff2') format('woff2'); }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; }
 body {
   position: relative; font-family: 'DM Sans', sans-serif; color: #fff;
-  background: radial-gradient(90% 110% at 0% 0%, #1d8f8c, transparent 70%), linear-gradient(150deg, #0f6a74, #08324a);
-}
-/* Ripples, from --x --y. */
-body::before {
-  content: ''; position: absolute; inset: 0;
-  background: repeating-radial-gradient(circle at var(--x, 12%) var(--y, 20%), transparent 0 118px, rgba(216, 255, 244, .075) 119px 124px, transparent 125px 150px);
+  background: linear-gradient(150deg, rgba(10, 70, 80, .45), rgba(4, 28, 42, .72)), var(--photo, url('bg.jpg')) center / cover;
 }
 h1 { font-weight: 700; letter-spacing: -.028em; line-height: 1.04; text-wrap: balance; }
 p  { color: rgba(255, 255, 255, .82); line-height: 1.4; text-wrap: pretty; }
@@ -21,12 +17,14 @@ p  { color: rgba(255, 255, 255, .82); line-height: 1.4; text-wrap: pretty; }
 .window { position: absolute; width: var(--w); font-size: calc(var(--w) / 1280); border-radius: 14em; overflow: hidden; background: #f6f9f8;
           box-shadow: 0 0 0 1px rgba(3, 32, 44, .25), 0 22px 60px rgba(2, 24, 34, .5); }
 .tabs { display: flex; align-items: flex-end; gap: 4em; height: 46em; padding: 0 18em; background: #cfdedc; }
-.tabs span { width: 190em; height: 36em; border-radius: 12em 12em 0 0; display: flex; align-items: center; gap: 10em; padding: 0 16em; }
-.tabs span.on { background: #f6f9f8; }
-.tabs span::before { content: ''; width: 16em; height: 16em; border-radius: 50%; background: var(--dot); }
-.tabs span::after { content: ''; width: 92em; height: 9em; border-radius: 9em; background: #9fb4b1; }
+.tabs span { width: 220em; height: 36em; border-radius: 12em 12em 0 0; display: flex; align-items: center; gap: 10em; padding: 0 16em; background: #f6f9f8; color: #3d5653; }
+.tabs img { width: 16em; height: 16em; }
+.tabs b { font-size: 14em; font-weight: 500; }
+.tabs em { margin-left: auto; font: 400 17em/1 'DM Sans'; color: #7f9895; }
+.tabs i { align-self: center; font: 400 22em/1 'DM Sans'; padding-left: .4em; color: #5a7370; }
 .bar { display: flex; align-items: center; gap: 16em; height: 52em; padding: 0 20em; }
-.bar i { width: 18em; height: 18em; border-radius: 50%; background: #d3dfdd; }
-.bar b { flex: 1; height: 32em; border-radius: 32em; background: #e4ecea; }
+.bar svg { width: 20em; height: 20em; fill: none; stroke: #5a7370; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bar .address { flex: 1; height: 34em; border-radius: 34em; background: #e4ecea; display: flex; align-items: center; padding: 0 16em; gap: 10em; color: #37514e; }
+.bar .address svg { width: 14em; height: 14em; } .bar .address span { font-size: 15em; }
 .bar img { width: 32em; height: 32em; }
 .window .page { display: block; width: 100%; }

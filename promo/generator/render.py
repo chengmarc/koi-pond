@@ -5,26 +5,33 @@
 
 Writes the images the stores share (not in git):
     promo/out/store/screenshot-1-pond.png    1280x800, koi over a page
-    promo/out/store/screenshot-2-eat.png     1280x800, a word being eaten
-    promo/out/store/screenshot-3-tabs.png    1280x800, the same fish in two tabs
-    promo/out/store/screenshot-4-tune.png    1280x800, the popup
+    promo/out/store/screenshot-2-feed.png    1280x800, koi coming for food
+    promo/out/store/screenshot-3-tune.png    1280x800, the popup
     promo/out/store/promo-440x280.png        the store's search tile
     promo/out/store/promo-1400x560.png       the marquee
 and
     promo/out/social-preview.png             GitHub's preview of the repository, uploaded in its Settings
     promo/out/portfolio.png                  1080x1080, a tile for a job profile's portfolio
-and copies the screenshots into docs/screenshots/, which git keeps, for the README.
+and copies the social preview into docs/, which git keeps, for the README.
 
-The fish are real: src/koi.js runs on page.html, a page of placeholder shapes.
+The fish are real: src/koi.js runs on Google's home page, opened live, so this
+needs the network. Look at the result: on some days Google has a drawing in
+place of its logo.
 Its clock and its dice are this script's, so a render gives the same fish
-every time, and a pose is found by trying seeds (SCENES). The popup is
-src/popup.html, with the extension's answers stubbed.
+every time, and a pose is found by trying seeds (SCENES). The fish gather
+around a point of each scene, which only previews can ask of them. The popup
+is src/popup.html, with the extension's answers stubbed.
+
+Behind the designs is bg.jpg (brand.css). To try another photo:
+    python promo/generator/render.py path/to/photo.jpg
+writes the same images into promo/out/<the photo's name>/, and leaves docs/ alone.
 
 Run from anywhere. Set CHROMIUM_PATH to use a Chromium other than Playwright's.
 """
 import base64
 import json
 import os
+import sys
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -32,19 +39,21 @@ from playwright.sync_api import sync_playwright
 GENERATOR = Path(__file__).resolve().parent
 ROOT = GENERATOR.parents[1]
 KOI = (ROOT / 'src' / 'koi.js').read_text(encoding='utf-8')
-README_SHOTS = ROOT / 'docs' / 'screenshots'
+README_IMAGE = ROOT / 'docs' / 'social-preview.png'
 
-# (layout of page.html, its size, how many fish, how big, seed, seconds they have swum)
+GOOGLE = 'https://www.google.com/?hl=en&gl=us'
+
+# (the page's size, how many fish, how big, seed, seconds they have swum, (x, y, r): the point they gather around, and
+# how far from it they may wander; in the page's pixels, where the layout shows it)
 SCENES = {
-    'pond':   ('article', (1280, 580), 7, 1.25, 23, 13),
-    'eat':    ('article', (920, 417), 4, 1, 59, 10),
-    'tab1':   ('article', (1280, 800), 6, 1.5, 31, 7),
-    'tune':   ('notes', (1280, 580), 12, 1.5, 39, 8),
-    'tile':   ('article', (880, 560), 4, 1.75, 7, 19),
-    'promo':  ('article', (1280, 800), 6, 1.75, 35, 10),
-    'square': ('article', (1280, 800), 5, 2, 6, 8),
+    'pond':   ((1280, 580), 7, 1.25, 14, 18, (800, 330, 150)),
+    'feed':   ((1280, 580), 5, 2, 12, 14, (600, 300, 150)),
+    'tune':   ((1280, 580), 12, 1.5, 8, 13, (420, 380, 230)),
+    'tile':   ((880, 560), 6, 1.75, 19, 18, (440, 370, 130)),
+    'promo':  ((1280, 800), 6, 1.75, 4, 15, (580, 380, 150)),
+    'square': ((1280, 800), 5, 2, 3, 8, (560, 420, 150)),
 }
-EATEN = [7, 11, 2]   # 'eat': the words eaten, by their place on the page; the last is caught mid-bite
+FEED = (640, 420)   # 'feed': where the click is
 
 # Before the page's scripts: a clock that only tick() moves, and seeded dice.
 SETUP = """(seed) => {
@@ -58,22 +67,16 @@ SETUP = """(seed) => {
     window.swim = seconds => { for (let k = 0; k < seconds * 60; k++) { now += 1000 / 60; const due = frames; frames = []; due.forEach(f => f(now)); } };
 }"""
 
-# Offer a word to a fish and swim until it bites. Crumbs are the one thing koi.js
-# draws with fillRect, so the first one tells. Returns the word's middle, or null.
-EAT = """(nth) => {
-    const r = document.querySelectorAll('i')[nth].getBoundingClientRect();
-    const x = r.left + r.width / 2, y = r.top + r.height / 2;
-    let bitten = false;
-    const draw = CanvasRenderingContext2D.prototype.fillRect;
-    CanvasRenderingContext2D.prototype.fillRect = function (...a) { bitten = true; return draw.apply(this, a); };
-    __koi.offer(x, y);
-    for (let k = 0; k < 60 * 60 && !bitten; k++) swim(1 / 60);
-    CanvasRenderingContext2D.prototype.fillRect = draw;
-    return bitten ? [x, y] : null;
+CURSOR = """([x, y]) => {
+    const c = document.createElement('canvas'), g = c.getContext('2d');   // Google's page refuses markup
+    c.width = 76; c.height = 108;
+    c.style.cssText = `position:fixed;z-index:2147483647;left:${x}px;top:${y}px;width:38px;height:54px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))`;
+    g.scale(76 / 24, 76 / 24);
+    const arrow = new Path2D('M1.5 1.5v25l6-5.6 4 9.6 4.6-2-4-9.3h8.4z');
+    g.fillStyle = '#111'; g.strokeStyle = '#fff'; g.lineWidth = 2; g.lineJoin = 'round'; g.fill(arrow); g.stroke(arrow);
+    document.documentElement.append(c);
 }"""
 
-CURSOR = """([x, y]) => document.body.insertAdjacentHTML('beforeend',
-    `<svg style="position:fixed;z-index:2147483647;left:${x}px;top:${y}px;width:38px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))" viewBox="0 0 24 34"><path d="M1.5 1.5v25l6-5.6 4 9.6 4.6-2-4-9.3h8.4z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>`)"""
 
 # The extension's answer when koi.js asks for the pictures of the fish.
 PICTURES = "window.chrome = { runtime: { sendMessage: async m => m.type === 'pictures' ? %s : undefined } };" % json.dumps(
@@ -89,9 +92,10 @@ def data_url(png):
     return 'data:image/png;base64,' + base64.b64encode(png).decode()
 
 
-def open_page(browser, layout, size, seed):
-    page = browser.new_page(viewport={'width': size[0], 'height': size[1]}, device_scale_factor=2)
-    page.goto((GENERATOR / 'page.html').as_uri() + '?' + layout)
+def open_page(browser, size, seed):
+    page = browser.new_page(viewport={'width': size[0], 'height': size[1]}, device_scale_factor=2, locale='en-US')
+    page.goto(GOOGLE)
+    page.wait_for_timeout(1500)
     page.evaluate(SETUP, seed)
     page.evaluate(PICTURES)
     page.evaluate(KOI)
@@ -100,47 +104,34 @@ def open_page(browser, layout, size, seed):
 
 def scene(browser, name):
     """The named scene's page, with its fish posed."""
-    layout, size, count, big, seed, seconds = SCENES[name]
-    page = open_page(browser, layout, size, seed)
+    size, count, big, seed, seconds, lure = SCENES[name]
+    page = open_page(browser, size, seed)
     page.evaluate("([count, size]) => __koi.enter('promo', null, 1, { count, size })", [count, big])
+    page.evaluate('([x, y, r]) => __koi.lure(x, y, r)', lure)
     page.evaluate('swim(%s)' % seconds)
     return page
 
 
 def captures(browser):
-    shots = {}
+    page = browser.new_page()
+    shots = {'favicon': page.goto('https://www.google.com/favicon.ico').body()}
+    page.close()
     for name in ('pond', 'tune', 'tile', 'promo', 'square'):
         page = scene(browser, name)
         page.evaluate('__koi.ready()')
         shots[name] = page.screenshot()
         page.close()
 
-    page = scene(browser, 'eat')
-    for nth in EATEN:
-        page.evaluate('swim(1.5)')
-        word = page.evaluate(EAT, nth)
-        if not word:
-            raise SystemExit(f'no fish reached word {nth}: try another seed')
-    page.evaluate('swim(0.08)')   # the first bite of three
-    page.evaluate(CURSOR, [word[0] + 22, word[1] + 10])
+    page = scene(browser, 'feed')
+    page.evaluate('([x, y]) => __koi.feed(x, y)', FEED)
+    page.evaluate('swim(0.55)')
+    page.evaluate(CURSOR, FEED)
     page.evaluate('__koi.ready()')
-    shots['eat'] = page.screenshot()
-    page.close()
-
-    # The fish of tab 1, handed to tab 2 as background.js does it.
-    page = scene(browser, 'tab1')
-    page.evaluate('__koi.ready()')
-    shots['tab1'] = page.screenshot()
-    state = page.evaluate("__koi.leave('promo')")
-    page.close()
-    page = open_page(browser, 'shop', (1280, 800), 1)
-    page.evaluate("state => { state.at = Date.now(); __koi.enter('promo', state, 1, {}); swim(1 / 60); }", state)
-    page.evaluate('__koi.ready()')
-    shots['tab2'] = page.screenshot()
+    shots['feed'] = page.screenshot()
     page.close()
 
     page = browser.new_page(viewport={'width': 260, 'height': 150}, device_scale_factor=3)
-    page.add_init_script(POPUP % (SCENES['tune'][2], SCENES['tune'][3]))
+    page.add_init_script(POPUP % (SCENES['tune'][1], SCENES['tune'][2]))
     page.goto((ROOT / 'src' / 'popup.html').as_uri())
     page.wait_for_function("document.getElementById('count').value !== '–'")
     shots['popup'] = page.screenshot()
@@ -148,13 +139,18 @@ def captures(browser):
     return shots
 
 
-def lay_out(browser, shots, layout, size, *outs):
-    """A designed page beside this script at `size`, with the captures in place, saved at each of `outs`."""
+def lay_out(browser, shots, layout, size, *outs, photo=None):
+    """A designed page beside this script at `size`, with the captures in place, saved at each of `outs`;
+    with `photo` behind it in place of bg.jpg."""
     page = browser.new_page(viewport={'width': size[0], 'height': size[1]})
     file, _, query = layout.partition('?')
     page.goto((GENERATOR / file).as_uri() + ('?' + query if query else ''))
-    for name in page.evaluate("[...document.querySelectorAll('[data-capture]')].map(i => i.dataset.capture)"):
-        page.evaluate("""([name, src]) => { const img = document.querySelector(`[data-capture="${name}"]`); img.src = src; return img.decode(); }""",
+    if photo:
+        page.evaluate("src => document.body.style.setProperty('--photo', `url('${src}')`)", photo.as_uri())
+    page.evaluate("""() => new Promise(done => { const i = new Image(); i.onload = i.onerror = done;
+                      i.src = getComputedStyle(document.body).backgroundImage.match(/url\\("(.+?)"\\)/)[1]; })""")
+    for name in page.evaluate("[...new Set([...document.querySelectorAll('[data-capture]')].map(i => i.dataset.capture))]"):
+        page.evaluate("""([name, src]) => Promise.all([...document.querySelectorAll(`[data-capture="${name}"]`)].map(img => { img.src = src; return img.decode(); }))""",
                       [name, data_url(shots[name])])
     page.evaluate('document.fonts.ready')
     png = page.screenshot()
@@ -166,17 +162,18 @@ def lay_out(browser, shots, layout, size, *outs):
 
 
 def main():
-    out = ROOT / 'promo' / 'out'
+    photo = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else None
+    out = ROOT / 'promo' / 'out' / (photo.stem if photo else '')
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None)
         shots = captures(browser)
-        for n, name in enumerate(('pond', 'eat', 'tabs', 'tune'), 1):
+        for n, name in enumerate(('pond', 'feed', 'tune'), 1):
             file = f'screenshot-{n}-{name}.png'
-            lay_out(browser, shots, 'shots.html?' + name, (1280, 800), out / 'store' / file, README_SHOTS / file)
-        lay_out(browser, shots, 'promo.html?small', (440, 280), out / 'store' / 'promo-440x280.png')
-        lay_out(browser, shots, 'promo.html?marquee', (1400, 560), out / 'store' / 'promo-1400x560.png')
-        lay_out(browser, shots, 'promo.html?social', (1280, 640), out / 'social-preview.png')
-        lay_out(browser, shots, 'portfolio.html', (1080, 1080), out / 'portfolio.png')
+            lay_out(browser, shots, 'shots.html?' + name, (1280, 800), out / 'store' / file, photo=photo)
+        lay_out(browser, shots, 'promo.html?small', (440, 280), out / 'store' / 'promo-440x280.png', photo=photo)
+        lay_out(browser, shots, 'promo.html?marquee', (1400, 560), out / 'store' / 'promo-1400x560.png', photo=photo)
+        lay_out(browser, shots, 'promo.html?social', (1280, 640), out / 'social-preview.png', *(() if photo else (README_IMAGE,)), photo=photo)
+        lay_out(browser, shots, 'portfolio.html', (1080, 1080), out / 'portfolio.png', photo=photo)
         browser.close()
 
 

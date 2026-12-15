@@ -10,7 +10,7 @@ packaging/
   icons/            16/32/48/128 px
 promo/
   generator/        render.py renders every image below: the real koi.js on
-                    page.html, a page of placeholder shapes, laid out by
+                    Google's home page, opened live, laid out by
                     shots.html, promo.html and portfolio.html
   listing/
     LISTING.md      every store dashboard field, per store
@@ -19,7 +19,7 @@ promo/
     store/          the screenshots, the promo tiles and Edge's logo-300x300.png
     social-preview.png  uploaded in the repo's Settings
     portfolio.png   a square tile for a job profile's portfolio
-docs/screenshots/   the screenshots again, for the README
+docs/social-preview.png  the social preview again, for the README
 ```
 
 ## Build
