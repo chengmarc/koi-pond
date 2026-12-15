@@ -64,11 +64,11 @@ Shows animated koi swimming over the web pages the user visits.
 
 ### Permission justification
 
-`activeTab` — puts the koi on the page where the user opens Koi Pond.
+`activeTab` — puts the koi on the page where the user opens Koi Pond, also when the user has limited its site access in Chrome's settings.
 `scripting` — adds the script that draws the koi to the page, and hands the fish from tab to tab.
 `offscreen` — plays a short chime when a rare koi appears; a page can't play sound before it has been clicked.
 `storage` — remembers the number and size of the fish, whether they're on, and where they are between tabs.
-Access to all sites — optional, requested at runtime when the user switches on "Follow me to other tabs", so the same fish can be drawn over other tabs and pages too. The page's content is never read or changed. If refused, the koi stay in that tab.
+Access to all sites — so the same fish can follow the user to other tabs and pages, and be drawn over whatever page is in front. The page's content is never read or changed. If the user limits it in Chrome's settings, the koi stay in the tab where they were opened.
 
 ### Privacy policy URL
 

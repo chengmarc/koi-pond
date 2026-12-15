@@ -86,7 +86,6 @@ PICTURES = "window.chrome = { runtime: { sendMessage: async m => m.type === 'pic
 POPUP = """window.chrome = {
     tabs: { query: async () => [{ id: 1 }] },
     storage: { local: { get: async () => ({}) } },
-    permissions: { contains: async () => true },
     runtime: { sendMessage: async () => ({ here: 'on', waiting: false, count: %d, size: %s }) },
 };"""
 

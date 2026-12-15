@@ -77,7 +77,8 @@ async function follow(tabId) {
   await save();
 }
 
-// With access to every site, koi.js loads with each new page, so the fish survive a click on a link.
+// With access to every site, koi.js loads with each new page, so the fish survive a click on a link. The access is
+// asked for at install, but Chrome's settings can still limit it to some sites, or to a click on the toolbar icon.
 async function watchNewPages() {
   const [there] = await chrome.scripting.getRegisteredContentScripts({ ids: [SCRIPT_ID] });
   const wanted = ponds.size > 0 && (await chrome.permissions.contains(SITES));
@@ -171,10 +172,10 @@ chrome.commands.onCommand.addListener((command, tab) => {
 
 chrome.tabs.onActivated.addListener(({ tabId }) => enqueue(() => follow(tabId)));
 
-// Access taken back in the popup or Chrome's settings: new pages no longer get koi.js.
+// Access limited in Chrome's settings: new pages no longer get koi.js.
 chrome.permissions.onRemoved.addListener(() => enqueue(watchNewPages));
 
-// Access given: the fish may already have been left behind in another tab.
+// Access given back: the fish may already have been left behind in another tab.
 chrome.permissions.onAdded.addListener(() => enqueue(async () => {
   await watchNewPages();
   for (const windowId of [...ponds.keys()]) {

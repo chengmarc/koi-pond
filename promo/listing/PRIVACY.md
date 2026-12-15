@@ -18,13 +18,13 @@ Nothing. It makes no network requests.
 
 | Permission | Why |
 |---|---|
-| `activeTab` | Puts the fish on the page where you open Koi Pond |
+| `activeTab` | Puts the fish on the page where you open Koi Pond, even if you've limited its site access |
 | `scripting` | Adds the script that draws the fish to the page |
 | `offscreen` | Plays a short sound when a rare koi appears |
 | `storage` | Remembers the number and size of the fish, whether they're on, and where they are between tabs |
-| Access to all websites (optional) | Lets the same fish follow you to other tabs and pages |
+| Access to all websites | Lets the same fish follow you to other tabs and pages |
 
-The browser asks for access to all websites when you switch on "Follow me to other tabs". If you say no, or leave it off, they swim only in that tab. Switching it off again gives the access back, as does your browser's extension settings. 
+The browser shows the access to all websites when you install Koi Pond. It is only used to draw the fish over the pages. You can limit it at any time in your browser's extension settings; the fish then stay in the tab where you open Koi Pond. 
 ## Contact
 
 Questions: marccheng@outlook.com · Source code: https://github.com/chengmarc/koi-pond
