@@ -3,7 +3,7 @@
 // Only the tab in front runs the fish (koi.js). It reports the pond here a few times a
 // second; when another tab comes to the front, the fish are taken from the old tab and
 // handed to the new one with the time they left, so they carry on mid-stroke.
-// popup.js releases them, calls them back, and sets how many and how big.
+// popup.js turns them on and off, and sets how many and how big.
 const FILE = 'src/koi.js';
 const SCRIPT_ID = 'koi';
 const SITES = { origins: ['*://*/*'] };
@@ -138,6 +138,7 @@ async function toggle(tab) {
   if (here === 'on' || waiting) {
     ponds.delete(tab.windowId);
     if (!waiting) await run(tab.id, () => window.__koi.stop());
+    await chrome.storage.local.set({ on: false });   // the popup leaves them off until they're turned on again
   } else if (here === null) {
     // chrome://, the Web Store and the PDF viewer refuse scripts.
     chrome.action.setBadgeBackgroundColor({ tabId: tab.id, color: '#8a2b1f' });
@@ -150,6 +151,7 @@ async function toggle(tab) {
     else pond = { id: crypto.randomUUID(), tabId: null, state: null, dragon: await dragonComes() };
     await release(pond, tab.id);
     ponds.set(tab.windowId, pond);
+    await chrome.storage.local.set({ on: true });
   }
   await save();
   await watchNewPages();
@@ -164,17 +166,13 @@ async function tune(change) {
 }
 
 chrome.commands.onCommand.addListener((command, tab) => {
-  if (command !== 'toggle' || !tab) return;
-  // Chrome only shows the prompt if asked before anything is awaited. With access already
-  // given it shows nothing. Refused: the koi still swim, in this tab only.
-  const callingBack = [...ponds.values()].some((p) => p.tabId === tab.id);
-  if (!callingBack && /^(https?|file):/.test(tab.url)) {
-    chrome.permissions.request(SITES).catch((err) => console.warn('Koi:', err));
-  }
-  enqueue(() => toggle(tab));
+  if (command === 'toggle' && tab) enqueue(() => toggle(tab));
 });
 
 chrome.tabs.onActivated.addListener(({ tabId }) => enqueue(() => follow(tabId)));
+
+// Access taken back in the popup or Chrome's settings: new pages no longer get koi.js.
+chrome.permissions.onRemoved.addListener(() => enqueue(watchNewPages));
 
 // Access given: the fish may already have been left behind in another tab.
 chrome.permissions.onAdded.addListener(() => enqueue(async () => {

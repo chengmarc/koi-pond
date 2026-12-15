@@ -85,6 +85,8 @@ PICTURES = "window.chrome = { runtime: { sendMessage: async m => m.type === 'pic
 
 POPUP = """window.chrome = {
     tabs: { query: async () => [{ id: 1 }] },
+    storage: { local: { get: async () => ({}) } },
+    permissions: { contains: async () => true },
     runtime: { sendMessage: async () => ({ here: 'on', waiting: false, count: %d, size: %s }) },
 };"""
 
@@ -127,11 +129,11 @@ def captures(browser):
         shots[name] = page.screenshot()
         page.close()
 
-    page = browser.new_page(viewport={'width': 260, 'height': 150}, device_scale_factor=3)
+    page = browser.new_page(viewport={'width': 260, 'height': 100}, device_scale_factor=3)
     page.add_init_script(POPUP % (SCENES['tune'][1], SCENES['tune'][2]))
     page.goto((ROOT / 'src' / 'popup.html').as_uri())
     page.wait_for_function("document.getElementById('count').value !== '–'")
-    shots['popup'] = page.screenshot()
+    shots['popup'] = page.screenshot(full_page=True)
     page.close()
     return shots
 

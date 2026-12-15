@@ -15,6 +15,14 @@ button { height: 32px; padding: 0; border: 1px solid var(--line); border-radius:
 button:hover:enabled { border-color: var(--quiet); }
 button:focus-visible { outline: 2px solid var(--koi); outline-offset: 2px; }
 button:disabled { opacity: 0.45; cursor: default; }
-#toggle { width: 100%; height: 36px; margin-top: 6px; border-color: transparent; background: var(--koi); color: #fff; font-weight: 600; }
+.switch { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.switch label { cursor: pointer; }
+/* A switch: a track with a knob, koi-red when on. */
+[role="switch"] { position: relative; width: 40px; height: 24px; flex: none; border-radius: 12px; background: var(--line); border-color: transparent; }
+[role="switch"]::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff;
+                         box-shadow: 0 1px 2px rgba(0, 0, 0, .3); }
+.ready [role="switch"] { transition: background .15s; } .ready [role="switch"]::after { transition: transform .15s; }   /* not as the popup opens */
+[role="switch"][aria-checked="true"] { background: var(--koi); }
+[role="switch"][aria-checked="true"]::after { transform: translateX(16px); }
 #note { margin: 10px 0 0; color: var(--quiet); font-size: 12px; }
 #note:empty { display: none; }

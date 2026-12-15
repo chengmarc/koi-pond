@@ -38,7 +38,7 @@
       "suggested_key": {
         "default": "Alt+Shift+K"
       },
-      "description": "Release or call back the koi"
+      "description": "Turn the koi on or off"
     }
   }
 }

@@ -12,9 +12,9 @@ Koi fish that swim over the webpage you're on. Switch tabs or follow a link and 
 
 - **Click** empty space to drop food; the nearest fish come for it.
 - **Click the toolbar icon** to choose how many fish (3 to 20) and how big (very small to very big). Changes show at once and are remembered.
-- Call them back and they swim away.
+- Turn them off and they swim away.
 
-Press **Alt+Shift+K**, or click the toolbar icon and then **Release the koi**. The first time, Chrome asks to let Koi Pond read and change data on all websites: that is what lets the fish follow you. Say no and they still swim, in that one tab.
+Click the toolbar icon and the koi swim onto the page; the switch in the popup turns them off and on again, as does **Alt+Shift+K**. To take them from tab to tab, switch on **Follow me to other tabs**: Chrome then asks to let Koi Pond read and change data on all websites, which is what lets the fish follow you. Leave it off and they stay in that one tab.
 
 ## Try it locally
 
