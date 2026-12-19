@@ -15,7 +15,8 @@ browsers", and its content must be our own or licensed; reviewers are said to re
 And
     promo/out/social-preview.png             GitHub's preview of the repository, uploaded in its Settings
     promo/out/portfolio.png                  1080x1080, a tile for a job profile's portfolio
-and copies the social preview into docs/, which git keeps, for the README.
+and copies into docs/, which git keeps, the social preview, which the site shows as its link preview, and the Chrome
+Web Store's screenshots, which the README shows, in docs/screenshots/.
 
 The fish are real: src/koi.js runs on the page. Google's is opened live, so this
 needs the network. Look at the result: on some days Google has a drawing in
@@ -42,7 +43,8 @@ from playwright.sync_api import sync_playwright
 GENERATOR = Path(__file__).resolve().parent
 ROOT = GENERATOR.parents[1]
 KOI = (ROOT / 'src' / 'koi.js').read_text(encoding='utf-8')
-README_IMAGE = ROOT / 'docs' / 'social-preview.png'
+SOCIAL_IMAGE = ROOT / 'docs' / 'social-preview.png'   # the site's link preview (index.html's og:image)
+README_SHOTS = ROOT / 'docs' / 'screenshots'          # the README's, the Chrome Web Store's screenshots
 
 GOOGLE = 'https://www.google.com/?hl=en&gl=us'
 OWN_PAGE = (GENERATOR / 'page.html').as_uri()
@@ -191,11 +193,12 @@ def main():
             flag = '&bare' if bare else ''
             for n, name in enumerate(('feed', 'pond', 'tune'), 1):
                 file = f'screenshot-{n}-{name}.png'
-                lay_out(browser, shots, f'shots.html?{name}{flag}', (1280, 800), out / store / file, photo=photo)
+                readme = (README_SHOTS / file,) if store == 'chrome' and not photo else ()
+                lay_out(browser, shots, f'shots.html?{name}{flag}', (1280, 800), out / store / file, *readme, photo=photo)
             lay_out(browser, shots, f'promo.html?small{flag}', (440, 280), out / store / 'promo-440x280.png', photo=photo)
             lay_out(browser, shots, f'promo.html?marquee{flag}', (1400, 560), out / store / 'promo-1400x560.png', photo=photo)
             if store == 'chrome':
-                lay_out(browser, shots, 'promo.html?social', (1280, 640), out / 'social-preview.png', *(() if photo else (README_IMAGE,)), photo=photo)
+                lay_out(browser, shots, 'promo.html?social', (1280, 640), out / 'social-preview.png', *(() if photo else (SOCIAL_IMAGE,)), photo=photo)
                 lay_out(browser, shots, 'portfolio.html', (1080, 1080), out / 'portfolio.png', photo=photo)
         browser.close()
 

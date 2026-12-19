@@ -5,7 +5,8 @@
 # packaging/render_icons.py, from src/app-icon.svg
 packaging/icons/*.png linguist-generated
 
-# promo/generator/render.py: the README's picture
+# promo/generator/render.py: the README's screenshots, and the site's link preview
+docs/screenshots/*.png linguist-generated
 docs/social-preview.png linguist-generated
 
 # packaging/paint_fish.py, with paint_fish.js
