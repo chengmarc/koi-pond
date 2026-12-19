@@ -146,7 +146,7 @@
     // Eat whatever is under the mouth.
     st.food = st.food.filter((p) => {
       const age = performance.now() - p.t0;
-      if (age > FALL && age < FLOAT && Math.hypot(p.x - head.x, p.y - head.y) < 12 * reach) { ripple(p.x, p.y, 18); f.speed += 60; return false; }
+      if (age > FALL && age < FLOAT && Math.hypot(p.x - head.x, p.y - head.y) < 12 * reach) { ripple(p.x, p.y, 18 * st.size / 1.5); f.speed += 60; return false; }   // as big as the fish: 18 at Medium
       return true;
     });
   }
