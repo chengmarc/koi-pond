@@ -87,11 +87,11 @@
       edging = head.x < edge || head.x > W - edge || head.y < edge || head.y > H - edge;
     }
 
-    // Food, or the way out.
+    // Food, or the way out. Every koi sees all the food on the window, and goes for the nearest pellet.
     let goal = null;
     if (f.exit) goal = f.exit;
     else {
-      let best = 420 * 420;
+      let best = Infinity;
       for (const p of st.food) {
         if (performance.now() - p.t0 > FLOAT) continue;   // falling apart: too late
         const d = (p.x - head.x) ** 2 + (p.y - head.y) ** 2;
