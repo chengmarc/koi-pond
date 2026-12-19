@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+	<meta name="robots" content="index, follow">
+	<title>Koi Pond: Fish on Your Webpages</title>
+	<meta name="description" content="Koi fish that swim over the webpage you're on. Feed them, choose how many and how big, and take them with you from tab to tab. Free and open source.">
+	<meta name="keywords" content="Koi Pond, koi, fish, koi pond, aquarium, virtual pet, desktop pet, fish for cats, browser extension, Chrome, Edge, open source">
+	<meta name="author" content="Marc Cheng">
+	<link rel="canonical" href="https://koi-pond.chengmarc.com/">
+	<link rel="icon" type="image/svg+xml" href="src/app-icon.svg">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="Koi Pond: Fish on Your Webpages">
+	<meta property="og:description" content="Koi fish that swim over the webpage you're on. Feed them, choose how many and how big, and take them with you from tab to tab.">
+	<meta property="og:image" content="https://koi-pond.chengmarc.com/docs/social-preview.png">
+	<meta property="og:image:width" content="1280">
+	<meta property="og:image:height" content="640">
+	<meta property="og:image:alt" content="Koi fish swimming over Google's home page">
+	<meta property="og:url" content="https://koi-pond.chengmarc.com/">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@chengmarc_">
+	<link rel="preload" href="web/pond-2400.webp" as="image" type="image/webp" media="(min-width: 761px)">
+	<link rel="preload" href="web/pond-1200.webp" as="image" type="image/webp" media="(max-width: 760px)">
+	<link rel="preload" href="web/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="web/site.css">
+</head>
+<body>
+	<!-- The garden: a koi pond (web/pond-*.webp, from promo/generator/bg.jpg) behind the top of the page. -->
+	<div class="garden">
+	<header class="top">
+		<a class="name" href="/"><img src="src/app-icon.svg" alt="" width="36" height="36"><span>Koi <span class="brand">Pond</span></span></a>
+		<nav>
+			<a href="#how">How it works</a>
+			<a href="https://github.com/chengmarc/koi-pond">GitHub</a>
+		</nav>
+	</header>
+
+		<section class="hero">
+			<div class="pitch">
+				<p class="kicker">A browser extension for Chrome and Edge</p>
+				<h1>Koi fish on your <span class="brand">webpages</span></h1>
+				<p class="lede">They're swimming on this one. Click any empty spot to drop a pinch of food, and watch them come for it.</p>
+				<div class="actions">
+					<a class="button primary" href="https://github.com/chengmarc/koi-pond#try-it-locally">Get Koi Pond</a>
+					<a class="button glass" href="https://github.com/chengmarc/koi-pond">Source code</a>
+				</div>
+				<p class="small">Free, open source, no account. Nothing leaves your computer.</p>
+			</div>
+
+			<!-- The extension's popup, working on this page's fish. -->
+			<div class="popup" aria-label="The koi on this page">
+				<div class="popup-bar"><img src="src/app-icon.svg" alt="" width="20" height="20"><span>Koi Pond</span></div>
+				<div class="row" role="group" aria-label="Number of fish">
+					<span>Fish</span>
+					<button id="fewer" aria-label="Fewer fish">−</button>
+					<output id="count">–</output>
+					<button id="more" aria-label="More fish">+</button>
+				</div>
+				<div class="row" role="group" aria-label="Size of the fish">
+					<span>Size</span>
+					<button id="smaller" aria-label="Smaller fish">−</button>
+					<output id="size">–</output>
+					<button id="bigger" aria-label="Bigger fish">+</button>
+				</div>
+				<div class="switch">
+					<label for="toggle" id="state">On</label>
+					<button id="toggle" role="switch" aria-checked="true"></button>
+				</div>
+				<p class="popup-note">This is the extension's popup. Try it: the fish on this page follow it. <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> turns them off and on.</p>
+			</div>
+		</section>
+	</div>
+
+	<main>
+		<section class="features">
+			<article>
+				<h2>Feed them</h2>
+				<p>Click an empty spot and a pinch of food lands there. The nearest fish race for it; what nobody eats softens and dissolves. Links and buttons still work as they always did.</p>
+			</article>
+			<article>
+				<h2>They come with you</h2>
+				<p>Switch tabs or follow a link and the same fish carry on where they were, mid-stroke. Each window has a pond of its own.</p>
+			</article>
+			<article>
+				<h2>As many and as big as you like</h2>
+				<p>From 3 fish to 20, and from very small to very big. Your choice is remembered. If you have a cat, try very big.</p>
+			</article>
+			<article>
+				<h2>Twenty-four koi, and one more</h2>
+				<p>Every fish is painted differently. On 1 computer in 20, a rare dragon koi sometimes joins them. You'll know it when you see it.</p>
+			</article>
+		</section>
+
+		<section class="how" id="how">
+			<h2>Only a layer on top</h2>
+			<div class="columns">
+				<p>The fish live in the window, not in the page: like water over it, they stay put when you scroll, and keep their size at any zoom level. Koi Pond doesn't read the page or change it. The only thing it notices is where you click, to drop food there.</p>
+				<p>When you install it, Chrome says Koi Pond can read and change data on all websites. It needs that to draw the fish over any page you open, and never reads them. Limit it in Chrome's settings and the fish stay in the tab where you open the popup.</p>
+				<p>There is no account, no analytics, no ads and no server. What you choose is kept in your browser, and Koi Pond makes no network requests. The <a href="https://github.com/chengmarc/koi-pond/blob/main/promo/listing/PRIVACY.md">privacy policy</a> says the same at more length.</p>
+			</div>
+		</section>
+	</main>
+
+	<section class="closing">
+		<h2>Let them out on <span class="brand">your</span> pages</h2>
+		<p>Every page you open, the same fish, where you left them.</p>
+		<div class="actions">
+			<a class="button primary" href="https://github.com/chengmarc/koi-pond#try-it-locally">Get Koi Pond</a>
+			<a class="button glass" href="https://github.com/chengmarc/koi-pond">Source code</a>
+		</div>
+	</section>
+
+	<footer>
+		<span>Koi Pond is open source, dedicated to the public domain (CC0).</span>
+		<span>Made by <a href="https://chengmarc.com/">Marc Cheng</a> · <a href="https://github.com/chengmarc/koi-pond/issues">Report a problem</a> · Garden photo from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a></span>
+	</footer>
+
+	<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@graph": [
+				{
+					"@type": "WebSite",
+					"@id": "https://koi-pond.chengmarc.com/#website",
+					"url": "https://koi-pond.chengmarc.com/",
+					"name": "Koi Pond",
+					"inLanguage": "en",
+					"publisher": { "@id": "https://chengmarc.com/#person" }
+				},
+				{
+					"@type": "SoftwareApplication",
+					"@id": "https://koi-pond.chengmarc.com/#koi-pond",
+					"name": "Koi Pond",
+					"url": "https://koi-pond.chengmarc.com/",
+					"description": "Koi fish that swim over the webpage you're on. Feed them, choose how many and how big, and take them with you from tab to tab.",
+					"applicationCategory": "BrowserApplication",
+					"operatingSystem": "Chrome, Edge",
+					"image": "https://koi-pond.chengmarc.com/src/app-icon.svg",
+					"screenshot": "https://koi-pond.chengmarc.com/docs/social-preview.png",
+					"license": "https://creativecommons.org/publicdomain/zero/1.0/",
+					"isAccessibleForFree": true,
+					"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+					"sameAs": ["https://github.com/chengmarc/koi-pond"],
+					"author": { "@id": "https://chengmarc.com/#person" }
+				},
+				{
+					"@type": "Person",
+					"@id": "https://chengmarc.com/#person",
+					"name": "Marc Cheng",
+					"url": "https://chengmarc.com/"
+				}
+			]
+		}
+	</script>
+
+	<!-- site.js plays the extension's part, so it comes first; koi.js is the extension's own. -->
+	<script src="web/site.js"></script>
+	<script src="src/koi.js"></script>
+	<script src="web/popup.js"></script>
+</body>
+</html>

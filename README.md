@@ -4,6 +4,8 @@
 
   <h1>Koi Pond: Fish on Your Webpages</h1>
 
+  <a href="https://koi-pond.chengmarc.com/">koi-pond.chengmarc.com</a>: the fish are swimming there too.
+
   <img src="docs/social-preview.png">
 
 </div>
@@ -19,6 +21,8 @@ Click the toolbar icon and the koi swim onto the page; the switch in the popup t
 ## Try it locally
 
 Clone the repository and run `python packaging/build.py`. Open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and pick `build/chrome/`.
+
+The page at koi-pond.chengmarc.com is `index.html`, with `web/`. It runs the extension's own `src/koi.js`, with `web/site.js` answering in place of `src/background.js`; open `index.html` through any local server (`python -m http.server`) to try it. `wrangler.jsonc` serves it from Cloudflare, and `.assetsignore` keeps the rest of the repo off the web.
 
 ## How it works
 
