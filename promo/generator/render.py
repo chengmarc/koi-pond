@@ -150,7 +150,7 @@ def captures(browser, url=GOOGLE, scenes={}, feed={}):
         shots[name] = page.screenshot()
         page.close()
 
-    page = browser.new_page(viewport={'width': 268, 'height': 100}, device_scale_factor=3)   # popup.css's width
+    page = browser.new_page(viewport={'width': 304, 'height': 100}, device_scale_factor=3)   # popup.css: 268 wide, and 18 either side
     page.add_init_script(POPUP % (SCENES['tune'][1], SCENES['tune'][2]))
     page.goto((ROOT / 'src' / 'popup.html').as_uri())
     page.wait_for_function("document.getElementById('count').value !== '–'")
