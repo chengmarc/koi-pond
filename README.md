@@ -32,4 +32,8 @@ Fish don't follow the page when it scrolls; they live in the window, like water 
 
 Only the tab in front runs the fish. `src/koi.js` reports the pond to `src/background.js` four times a second; on a tab switch the worker takes the fish from the old tab and hands them to the new one, which swims the few milliseconds they missed. They are only a layer on top: Koi Pond doesn't read the page or change it, and nothing leaves your computer.
 
+## License
+
+All rights reserved: see [LICENSE](LICENSE). The fonts are under the SIL Open Font License: see [src/fonts/](src/fonts/).
+
 Chrome allows no extension on `chrome://` pages, its own new tab page or the Web Store: the pond pauses there and resumes on the next ordinary page.
