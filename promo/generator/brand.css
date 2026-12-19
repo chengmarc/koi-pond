@@ -1,7 +1,7 @@
 /* The look shared by the designed images (shots.html, promo.html, portfolio.html): a koi pond in a Japanese garden
    (bg.jpg, from Wikimedia Commons) under a faint dark veil, words with a soft shadow, and a browser window to put a
    captured page in. */
-@font-face { font-family: 'DM Sans'; font-weight: 300 700; src: url('fonts/dm-sans-latin.woff2') format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-weight: 300 700; src: url('../../src/fonts/dm-sans-latin.woff2') format('woff2'); }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; }
 body {
