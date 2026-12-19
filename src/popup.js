@@ -21,8 +21,8 @@ function show(status) {
   $('toggle').setAttribute('aria-checked', swimming());
   $('state').textContent = swimming() ? 'On' : 'Off';
   $('toggle').disabled = here === null && !waiting;
-  $('note').textContent = waiting ? 'Chrome keeps extensions off this page. The koi return on the next ordinary one.'
-    : here === null ? 'Chrome keeps extensions off this page. Try an ordinary website.' : '';
+  $('note').textContent = waiting ? 'The browser keeps extensions off this page. The koi return on the next ordinary one.'
+    : here === null ? 'The browser keeps extensions off this page. Try an ordinary website.' : '';
 }
 
 const ask = (request) => chrome.runtime.sendMessage({ type: 'popup', tab, ...request });
