@@ -56,6 +56,9 @@
 
   if (now.on) release();
   show();
+  // The page scrolls inside the frame (site.css): give it the keyboard, so the arrow keys and space scroll it from the start.
+  const scroller = document.getElementById('scroller');
+  if (scroller) scroller.focus({ preventScroll: true });
   void document.body.offsetHeight;   // drawn as it is now, so the switch doesn't slide as the page opens
   document.body.classList.add('ready');
 
