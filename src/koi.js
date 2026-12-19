@@ -25,6 +25,8 @@
   // Clicks on these are meant for the page, not the fish.
   const INTERACTIVE = 'a,button,input,textarea,select,label,summary,[role="button"],[contenteditable=""],[contenteditable="true"]';
 
+  const COUNT = 7;            // fish, until the user chooses how many (background.js and the site's popup.js show the same)
+
   const REPORT_EVERY = 250;   // ms between reports to background.js
   const CATCH_UP = 1500;      // ms; after a longer absence the pond was paused, not swimming
 
@@ -576,7 +578,7 @@
   }
 
   // opts: pond (its id), zoom, state (a pond handed over; without one, new fish),
-  // count (without one, as many as suit the window), dragon (the rare one is among them) and size (1.5 is Medium, see popup.js).
+  // count (without one, COUNT), dragon (the rare one is among them) and size (1.5 is Medium, see popup.js).
   function start(opts = {}) {
     if (st) return;
     const host = document.createElement('div');
@@ -595,7 +597,7 @@
     };
     resize();
     if (opts.state) unpack(opts.state);
-    const count = opts.count || (!opts.state && Math.round(Math.min(9, Math.max(4, (st.W * st.H) / 180000))));
+    const count = opts.count || (!opts.state && COUNT);
     // First in line, so that asking for fewer fish never sends it away.
     if (opts.dragon) st.fish.push({ ...makeFish(st.W, st.H, true), unseen: true });
     if (count) setCount(count);

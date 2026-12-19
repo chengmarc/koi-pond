@@ -11,8 +11,9 @@ const SITES = { origins: ['*://*/*'] };
 // windowId -> { id, tabId: the tab holding the fish (or null), state: the last report }
 const ponds = new Map();
 
-// Chosen in the popup, for every window. No count: as many as suit the window.
+// Chosen in the popup, for every window. No count: the default, COUNT.
 const tuning = { count: null, size: 1.5 };
+const COUNT = 7;   // how many fish until the user chooses: as in koi.js
 
 // The pictures of the fish, as koi.js asks for them: name -> base64.
 const pictures = new Map();
@@ -130,8 +131,7 @@ async function playFound() {
 // What the popup shows for a tab. here: 'on', 'leaving', 'off', or null where Chrome allows no extension.
 async function status(tab) {
   const [here, swimming] = await run(tab.id, () => (window.__koi ? [window.__koi.state(), window.__koi.count()] : ['off', 0])).catch(() => [null, 0]);
-  const fits = Math.round(Math.min(9, Math.max(4, (tab.width * tab.height) / 180000)));   // as in koi.js
-  return { here, waiting: here === null && ponds.has(tab.windowId), count: tuning.count || swimming || fits, size: tuning.size };
+  return { here, waiting: here === null && ponds.has(tab.windowId), count: tuning.count || swimming || COUNT, size: tuning.size };
 }
 
 async function toggle(tab) {

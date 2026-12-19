@@ -11,11 +11,10 @@
   let kept = {};
   try { kept = JSON.parse(localStorage.getItem(KEPT)) || {}; } catch { /* nothing kept, or no storage */ }
 
-  // No count chosen: as many as suit the window, as in koi.js.
-  const fits = () => Math.round(Math.min(9, Math.max(4, (innerWidth * innerHeight) / 180000)));
+  const DEFAULT = 7;   // fish until the visitor chooses, as in koi.js
   const now = {
     on: kept.on !== false,
-    count: Math.min(COUNT.max, Math.max(COUNT.min, kept.count || fits())),
+    count: Math.min(COUNT.max, Math.max(COUNT.min, kept.count || DEFAULT)),
     size: SIZES.some(([s]) => s === kept.size) ? kept.size : innerWidth < 760 ? 1 : 1.5,   // Medium crowds a phone
   };
   const sizeNow = () => SIZES.findIndex(([size]) => size === now.size);
