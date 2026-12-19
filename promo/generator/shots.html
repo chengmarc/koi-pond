@@ -23,7 +23,7 @@ const SHOTS = {
   feed: ['餌を、ひとつまみ。', 'Click to feed them', 'Click an empty spot to drop a pinch of food, and they come for it.', browserWindow('feed')],
   tune: ['数と、大きさ。', 'Choose how many and how big', 'From 3 fish to 20, and from very small to very big.', browserWindow('tune') + '<img class="popup" data-capture="popup">'],
 };
-const name = location.search.slice(1) || 'pond', [jp, title, line, stage] = SHOTS[name];
+const name = layoutName('pond'), [jp, title, line, stage] = SHOTS[name];
 document.body.insertAdjacentHTML('afterbegin', `${stage}
   <div class="name"><img src="../../src/app-icon.svg"><span>Koi Pond</span><span class="seal" lang="ja">鯉</span></div>
   <div class="col"><p class="jp" lang="ja">${jp}</p><div class="words"><h1>${title}</h1><p>${line}</p></div></div>`);

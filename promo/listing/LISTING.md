@@ -30,17 +30,17 @@ packaging/icons/icon-128.png
 
 ### Screenshots (1280x800)
 
-promo/out/store/screenshot-1-feed.png
-promo/out/store/screenshot-2-pond.png
-promo/out/store/screenshot-3-tune.png
+promo/out/chrome/screenshot-1-feed.png
+promo/out/chrome/screenshot-2-pond.png
+promo/out/chrome/screenshot-3-tune.png
 
 ### Small promo tile (440x280)
 
-promo/out/store/promo-440x280.png
+promo/out/chrome/promo-440x280.png
 
 ### Marquee promo tile (1400x560)
 
-promo/out/store/promo-1400x560.png
+promo/out/chrome/promo-1400x560.png
 
 ## Additional fields
 
@@ -116,21 +116,21 @@ https://github.com/chengmarc/koi-pond/blob/main/promo/listing/PRIVACY.md
 
 ### Extension logo (300x300)
 
-promo/out/store/logo-300x300.png
+promo/out/edge/logo-300x300.png
 
 ### Small promotional tile (440x280)
 
-promo/out/store/promo-440x280.png
+promo/out/edge/promo-440x280.png
 
 ### Screenshots (1280x800)
 
-promo/out/store/screenshot-1-feed.png
-promo/out/store/screenshot-2-pond.png
-promo/out/store/screenshot-3-tune.png
+promo/out/edge/screenshot-1-feed.png
+promo/out/edge/screenshot-2-pond.png
+promo/out/edge/screenshot-3-tune.png
 
 ### Large promotional tile (1400x560)
 
-promo/out/store/promo-1400x560.png
+promo/out/edge/promo-1400x560.png
 
 ### Search terms
 

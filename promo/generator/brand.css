@@ -51,3 +51,5 @@ p  { color: var(--mist); line-height: 1.5; text-wrap: pretty; }
 .bar .address svg { width: 14em; height: 14em; } .bar .address span { font-size: 15em; }
 .bar img { width: 32em; height: 32em; }
 .window .page { display: block; width: 100%; }
+/* Only the page (Edge Add-ons, browser.js): a sheet with soft corners. */
+.window.bare { border-radius: 10em; }

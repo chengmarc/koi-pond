@@ -3,18 +3,21 @@
     pip install playwright && playwright install chromium
     python promo/generator/render.py
 
-Writes the images the stores share (not in git):
-    promo/out/store/screenshot-1-feed.png    1280x800, koi coming for food
-    promo/out/store/screenshot-2-pond.png    1280x800, koi over a page
-    promo/out/store/screenshot-3-tune.png    1280x800, the popup
-    promo/out/store/promo-440x280.png        the store's search tile
-    promo/out/store/promo-1400x560.png       the marquee
-and
+Writes each store's images (not in git), into promo/out/chrome/ and promo/out/edge/:
+    screenshot-1-feed.png    1280x800, koi coming for food
+    screenshot-2-pond.png    1280x800, koi over a page
+    screenshot-3-tune.png    1280x800, the popup
+    promo-440x280.png        the store's search tile
+    promo-1400x560.png       the marquee
+The Chrome Web Store's show the koi on Google's home page in a browser window. Edge Add-ons' show them on page.html,
+an article of our own, with no browser around it: Microsoft's policy says a listing "must not reference other
+browsers", and its content must be our own or licensed; reviewers are said to reject mock browser windows too.
+And
     promo/out/social-preview.png             GitHub's preview of the repository, uploaded in its Settings
     promo/out/portfolio.png                  1080x1080, a tile for a job profile's portfolio
 and copies the social preview into docs/, which git keeps, for the README.
 
-The fish are real: src/koi.js runs on Google's home page, opened live, so this
+The fish are real: src/koi.js runs on the page. Google's is opened live, so this
 needs the network. Look at the result: on some days Google has a drawing in
 place of its logo.
 Its clock and its dice are this script's, so a render gives the same fish
@@ -42,6 +45,10 @@ KOI = (ROOT / 'src' / 'koi.js').read_text(encoding='utf-8')
 README_IMAGE = ROOT / 'docs' / 'social-preview.png'
 
 GOOGLE = 'https://www.google.com/?hl=en&gl=us'
+OWN_PAGE = (GENERATOR / 'page.html').as_uri()
+
+# Each store's set: the page the koi swim over, and whether the layouts show only the page (&bare, browser.js).
+STORES = {'chrome': (GOOGLE, False), 'edge': (OWN_PAGE, True)}
 
 # (the page's size, how many fish, how big, seed, seconds they have swum, (x, y, r): the point they gather around, and
 # how far from it they may wander; in the page's pixels, where the layout shows it)
@@ -94,9 +101,9 @@ def data_url(png):
     return 'data:image/png;base64,' + base64.b64encode(png).decode()
 
 
-def open_page(browser, size, seed):
+def open_page(browser, size, seed, url=GOOGLE):
     page = browser.new_page(viewport={'width': size[0], 'height': size[1]}, device_scale_factor=2, locale='en-US')
-    page.goto(GOOGLE)
+    page.goto(url)
     page.wait_for_timeout(1500)
     page.evaluate(SETUP, seed)
     page.evaluate(PICTURES)
@@ -104,22 +111,24 @@ def open_page(browser, size, seed):
     return page
 
 
-def scene(browser, name):
+def scene(browser, name, url=GOOGLE):
     """The named scene's page, with its fish posed."""
     size, count, big, seed, seconds, lure = SCENES[name]
-    page = open_page(browser, size, seed)
+    page = open_page(browser, size, seed, url)
     page.evaluate("([count, size]) => __koi.enter('promo', null, 1, { count, size })", [count, big])
     page.evaluate('([x, y, r]) => __koi.lure(x, y, r)', lure)
     page.evaluate('swim(%s)' % seconds)
     return page
 
 
-def captures(browser):
-    page = browser.new_page()
-    shots = {'favicon': page.goto('https://www.google.com/favicon.ico').body()}
-    page.close()
+def captures(browser, url=GOOGLE):
+    shots = {}
+    if url == GOOGLE:   # for the browser window's tab
+        page = browser.new_page()
+        shots['favicon'] = page.goto('https://www.google.com/favicon.ico').body()
+        page.close()
     for name in SCENES:
-        page = scene(browser, name)
+        page = scene(browser, name, url)
         if name in FEED:
             page.evaluate('([x, y]) => __koi.feed(x, y)', FEED[name])
             page.evaluate('swim(0.55)')
@@ -164,14 +173,17 @@ def main():
     out = ROOT / 'promo' / 'out' / (photo.stem if photo else '')
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None)
-        shots = captures(browser)
-        for n, name in enumerate(('feed', 'pond', 'tune'), 1):
-            file = f'screenshot-{n}-{name}.png'
-            lay_out(browser, shots, 'shots.html?' + name, (1280, 800), out / 'store' / file, photo=photo)
-        lay_out(browser, shots, 'promo.html?small', (440, 280), out / 'store' / 'promo-440x280.png', photo=photo)
-        lay_out(browser, shots, 'promo.html?marquee', (1400, 560), out / 'store' / 'promo-1400x560.png', photo=photo)
-        lay_out(browser, shots, 'promo.html?social', (1280, 640), out / 'social-preview.png', *(() if photo else (README_IMAGE,)), photo=photo)
-        lay_out(browser, shots, 'portfolio.html', (1080, 1080), out / 'portfolio.png', photo=photo)
+        for store, (url, bare) in STORES.items():
+            shots = captures(browser, url)
+            flag = '&bare' if bare else ''
+            for n, name in enumerate(('feed', 'pond', 'tune'), 1):
+                file = f'screenshot-{n}-{name}.png'
+                lay_out(browser, shots, f'shots.html?{name}{flag}', (1280, 800), out / store / file, photo=photo)
+            lay_out(browser, shots, f'promo.html?small{flag}', (440, 280), out / store / 'promo-440x280.png', photo=photo)
+            lay_out(browser, shots, f'promo.html?marquee{flag}', (1400, 560), out / store / 'promo-1400x560.png', photo=photo)
+            if store == 'chrome':
+                lay_out(browser, shots, 'promo.html?social', (1280, 640), out / 'social-preview.png', *(() if photo else (README_IMAGE,)), photo=photo)
+                lay_out(browser, shots, 'portfolio.html', (1080, 1080), out / 'portfolio.png', photo=photo)
         browser.close()
 
 

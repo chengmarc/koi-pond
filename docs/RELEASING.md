@@ -21,7 +21,8 @@ promo/
     LISTING.md      every store dashboard field, per store
     PRIVACY.md      privacy policy (linked from the store listings)
   out/              generated images; not in git
-    store/          the screenshots, the promo tiles and Edge's logo-300x300.png
+    chrome/         the Chrome Web Store's screenshots and promo tiles: koi on Google's home page
+    edge/           Edge Add-ons': koi on page.html, ours, with no browser around it; and logo-300x300.png
     social-preview.png  uploaded in the repo's Settings
     portfolio.png   a square tile for a job profile's portfolio
 docs/social-preview.png  the social preview again, for the README
