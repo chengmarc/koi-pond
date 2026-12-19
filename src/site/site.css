@@ -36,8 +36,9 @@ kbd { font: 500 12px/1 var(--sans); padding: 3px 6px; border: 1px solid var(--li
 
 /* ---------- the pond ---------- */
 .pond { position: fixed; inset: 0; z-index: -1; background: var(--deep) url('pond-2400.webp') 50% 70% / cover no-repeat;
-        filter: saturate(.58) brightness(.66) contrast(1.04); }
-.pond::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 18, 16, .46), rgba(8, 18, 16, .08) 62%, rgba(8, 18, 16, 0)); }
+        filter: saturate(.66) brightness(.84) contrast(1.03); }
+.pond::after { content: ''; position: absolute; inset: 0;   /* shade behind the words on the left; the right left bright */
+               background: linear-gradient(90deg, rgba(8, 18, 16, .66) 0, rgba(8, 18, 16, .56) 30%, rgba(8, 18, 16, .2) 58%, rgba(8, 18, 16, 0) 78%); }
 @media (max-width: 760px) { .pond { background-image: url('pond-1200.webp'); } }
 
 /* ---------- the frame, and what stays in it ---------- */
