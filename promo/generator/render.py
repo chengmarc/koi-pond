@@ -22,7 +22,7 @@ every time, and a pose is found by trying seeds (SCENES). The fish gather
 around a point of each scene, which only previews can ask of them. The popup
 is src/popup.html, with the extension's answers stubbed.
 
-Behind the designs is bg.jpg (brand.css). To try another photo:
+Behind the designs is src/site/pond.webp (brand.css), the site's pond too. To try another photo:
     python promo/generator/render.py path/to/photo.jpg
 writes the same images into promo/out/<the photo's name>/, and leaves docs/ alone.
 
@@ -139,7 +139,7 @@ def captures(browser):
 
 def lay_out(browser, shots, layout, size, *outs, photo=None):
     """A designed page beside this script at `size`, with the captures in place, saved at each of `outs`;
-    with `photo` behind it in place of bg.jpg."""
+    with `photo` behind it in place of pond.webp."""
     page = browser.new_page(viewport={'width': size[0], 'height': size[1]})
     file, _, query = layout.partition('?')
     page.goto((GENERATOR / file).as_uri() + ('?' + query if query else ''))

@@ -11,5 +11,5 @@ docs/social-preview.png linguist-generated
 # packaging/paint_fish.py, with paint_fish.js
 src/fish/*.webp linguist-generated
 
-# promo/generator/pond.py, from promo/generator/bg.jpg
+# promo/generator/pond.py, from src/site/pond.webp
 src/site/pond-*.webp linguist-generated

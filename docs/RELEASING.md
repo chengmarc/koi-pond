@@ -16,7 +16,7 @@ promo/
                     Google's home page, opened live, laid out by
                     shots.html, promo.html and portfolio.html
                     pond.py makes the website's src/site/pond-*.webp from
-                    bg.jpg, the photo behind them all
+                    src/site/pond.webp, the photo behind them all
   listing/
     LISTING.md      every store dashboard field, per store
     PRIVACY.md      privacy policy (linked from the store listings)

@@ -1,12 +1,12 @@
 /* The look shared by the designed images (shots.html, promo.html, portfolio.html): a koi pond in a Japanese garden
-   (bg.jpg, from Wikimedia Commons) under a faint dark veil, words with a soft shadow, and a browser window to put a
+   (src/site/pond.webp, from Wikimedia Commons) under a faint dark veil, words with a soft shadow, and a browser window to put a
    captured page in. */
 @font-face { font-family: 'DM Sans'; font-weight: 300 700; src: url('../../src/fonts/dm-sans-latin.woff2') format('woff2'); }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; }
 body {
   position: relative; font-family: 'DM Sans', sans-serif; color: #fff;
-  background: linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .3)), var(--photo, url('bg.jpg')) center / cover;
+  background: linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .3)), var(--photo, url('../../src/site/pond.webp')) center / cover;
   text-shadow: 0 1px 3px rgba(0, 0, 0, .45), 0 2px 18px rgba(0, 0, 0, .55);
 }
 h1 { font-weight: 700; letter-spacing: -.028em; line-height: 1.04; text-wrap: balance; }
