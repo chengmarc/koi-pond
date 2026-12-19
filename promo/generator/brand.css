@@ -1,32 +1,53 @@
-/* The look shared by the designed images (shots.html, promo.html, portfolio.html): a koi pond in a Japanese garden
-   (src/site/pond.webp, from Wikimedia Commons) under a faint dark veil, words with a soft shadow, and a browser window to put a
-   captured page in. */
+/* The look shared by the designed images (shots.html, promo.html, portfolio.html), as on the site: the koi pond
+   (src/site/pond.webp, from Wikimedia Commons) a little blurred and shaded on the left where the words are; the words
+   in paper white, a line of Japanese written down beside them with a hairline between; the name with the 鯉 seal;
+   and a browser window, in paper and stone, to put a captured page in. Shippori Mincho for what is read slowly,
+   DM Sans for the rest; koi red only for the seal. */
+@font-face { font-family: 'Shippori Mincho'; font-weight: 500; src: url('../../src/fonts/shippori-mincho-500-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Shippori Mincho'; font-weight: 500; src: url('../../src/fonts/shippori-mincho-500-ja.woff2') format('woff2');
+             unicode-range: U+3000-30FF, U+4E00-9FFF; }
+@font-face { font-family: 'Shippori Mincho'; font-weight: 700; src: url('../../src/fonts/shippori-mincho-700-koi.woff2') format('woff2'); unicode-range: U+9BC9; }
 @font-face { font-family: 'DM Sans'; font-weight: 300 700; src: url('../../src/fonts/dm-sans-latin.woff2') format('woff2'); }
+:root { --paper: #eceee6; --mist: rgba(236, 238, 230, .76); --line: rgba(236, 238, 230, .42); --koi: #c23d1b;
+        --serif: 'Shippori Mincho', 'Yu Mincho', serif; }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; }
+/* The photo is on the body, for render.py to wait for; ::before lays it again on top, blurred and shaded. */
 body {
-  position: relative; font-family: 'DM Sans', sans-serif; color: #fff;
-  background: linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .3)), var(--photo, url('../../src/site/pond.webp')) center / cover;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, .45), 0 2px 18px rgba(0, 0, 0, .55);
+  position: relative; font-family: 'DM Sans', sans-serif; color: var(--paper);
+  background: #0f1c1a var(--photo, url('../../src/site/pond.webp')) center / cover;
+  text-shadow: 0 1px 12px rgba(5, 14, 12, .6);
 }
-h1 { font-weight: 700; letter-spacing: -.028em; line-height: 1.04; text-wrap: balance; }
-p  { color: rgba(255, 255, 255, .82); line-height: 1.4; text-wrap: pretty; }
-/* The second half of the name, in the koi's own orange and gold. */
-.brand { background: linear-gradient(90deg, #ff8a4f, #ffc45c); -webkit-background-clip: text; background-clip: text; color: transparent;
-          text-shadow: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .4)) drop-shadow(0 2px 12px rgba(0, 0, 0, .4)); }   /* a text-shadow would show through the clear letters */
+body::before { content: ''; position: absolute; inset: -16px; z-index: -1;
+  background: linear-gradient(90deg, rgba(8, 18, 16, .6), rgba(8, 18, 16, .28) 55%, rgba(8, 18, 16, .16)), var(--photo, url('../../src/site/pond.webp')) center / cover;
+  filter: blur(3px); }
+body > * { position: relative; }
+h1 { font: 500 52px/1.16 var(--serif); letter-spacing: -.005em; text-wrap: balance; }
+p  { color: var(--mist); line-height: 1.5; text-wrap: pretty; }
+
+/* The name: the icon, Koi Pond, the seal. */
+.name { display: flex; align-items: center; gap: 14px; font: 500 26px/1 var(--serif); }
+.name img { width: 44px; height: 44px; }
+.seal { display: inline-grid; place-items: center; width: 30px; height: 30px; margin-left: 2px; border-radius: 3px; background: var(--koi);
+        color: #fff; font: 700 18px/1 var(--serif); text-shadow: none; }
+/* The Japanese written down, a hairline, then the English. */
+.col { display: flex; align-items: flex-start; }
+.col .jp { writing-mode: vertical-rl; font: 500 26px/1.5 var(--serif); letter-spacing: .16em; padding-right: 24px; border-right: 1px solid var(--line); }
+.col .words { padding-left: 28px; }
+.col p { margin-top: 12px; font-size: 21px; }
 
 /* A browser window, sized by --w; everything in it follows. The page is 1280 wide, as captured. */
-.window { position: absolute; width: var(--w); font-size: calc(var(--w) / 1280); border-radius: 14em; overflow: hidden; background: #f6f9f8;
-          box-shadow: 0 0 0 1px rgba(0, 0, 0, .25), 0 10px 24px rgba(0, 0, 0, .3), 0 28px 80px rgba(0, 0, 0, .55); text-shadow: none; }
-.tabs { display: flex; align-items: flex-end; gap: 4em; height: 46em; padding: 0 18em; background: #cfdedc; }
-.tabs span { width: 220em; height: 36em; border-radius: 12em 12em 0 0; display: flex; align-items: center; gap: 10em; padding: 0 16em; background: #f6f9f8; color: #3d5653; }
+.window { position: absolute; width: var(--w); font-size: calc(var(--w) / 1280); border-radius: 14em; overflow: hidden; background: #f7f6f1;
+          box-shadow: 0 0 0 1px rgba(0, 0, 0, .22), 0 10px 24px rgba(0, 0, 0, .28), 0 28px 80px rgba(0, 0, 0, .5); text-shadow: none; }
+.tabs { display: flex; align-items: flex-end; gap: 4em; height: 46em; padding: 0 18em; background: #e3e2da; }
+.tabs span { width: 220em; height: 36em; border-radius: 12em 12em 0 0; display: flex; align-items: center; gap: 10em; padding: 0 16em; background: #f7f6f1; color: #3b423f; }
 .tabs img { width: 16em; height: 16em; }
 .tabs b { font-size: 14em; font-weight: 500; }
-.tabs em { margin-left: auto; font: 400 17em/1 'DM Sans'; color: #7f9895; }
-.tabs i { align-self: center; font: 400 22em/1 'DM Sans'; padding-left: .4em; color: #5a7370; }
+.tabs em { margin-left: auto; font: 400 17em/1 'DM Sans'; color: #7d847f; }
+.tabs i { align-self: center; font: 400 22em/1 'DM Sans'; padding-left: .4em; color: #6b726d; }
 .bar { display: flex; align-items: center; gap: 16em; height: 52em; padding: 0 20em; }
-.bar svg { width: 20em; height: 20em; fill: none; stroke: #5a7370; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.bar .address { flex: 1; height: 34em; border-radius: 34em; background: #e4ecea; display: flex; align-items: center; padding: 0 16em; gap: 10em; color: #37514e; }
+.bar svg { width: 20em; height: 20em; fill: none; stroke: #6b726d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bar .address { flex: 1; height: 34em; border-radius: 34em; background: #ebeae3; display: flex; align-items: center; padding: 0 16em; gap: 10em; color: #3b423f; }
 .bar .address svg { width: 14em; height: 14em; } .bar .address span { font-size: 15em; }
 .bar img { width: 32em; height: 32em; }
 .window .page { display: block; width: 100%; }

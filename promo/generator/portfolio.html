@@ -9,14 +9,15 @@
 <style>
   .label { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 30px; padding: 52px 56px 0; }
   .label img { width: 156px; height: 156px; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .5)); }
-  .label b { display: block; white-space: nowrap; font-size: 124px; line-height: .95; font-weight: 700; letter-spacing: -.035em; }
-  .label small { display: block; margin-top: 14px; font-size: 40px; font-weight: 600; color: rgba(255, 255, 255, .8); }
+  .label b { display: flex; align-items: center; gap: 22px; white-space: nowrap; font: 500 118px/.95 var(--serif); letter-spacing: -.01em; }
+  .label .seal { width: 72px; height: 72px; font-size: 44px; border-radius: 6px; }
+  .label small { display: block; margin-top: 18px; font-size: 38px; color: var(--mist); }
   .window { --w: 1272px; left: 40px; top: 290px; }
 </style>
 </head>
 <body>
   <script src="browser.js"></script>
 <script>document.write(browserWindow('square', false));</script>
-  <div class="label"><img src="../../src/app-icon.svg"><span><b>Koi <span class="brand">Pond</span></b><small>Browser extension</small></span></div>
+  <div class="label"><img src="../../src/app-icon.svg"><span><b>Koi Pond<span class="seal" lang="ja">鯉</span></b><small>Browser extension</small></span></div>
 </body>
 </html>
