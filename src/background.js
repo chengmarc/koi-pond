@@ -67,7 +67,15 @@ async function release(pond, tabId) {
 // Bring the window's fish to this tab, if it is still the one in front.
 async function follow(tabId) {
   const tab = await chrome.tabs.get(tabId).catch(() => null);
-  const pond = tab && tab.active && ponds.get(tab.windowId);
+  if (!tab || !tab.active) return;
+  let pond = ponds.get(tab.windowId);
+  if (!pond && (await onEverywhere())) {
+    // On, and this window has no pond yet (just installed, the browser just started, a new window): it gets one
+    // without a click.
+    pond = await newPond();
+    ponds.set(tab.windowId, pond);
+    await watchNewPages();
+  }
   if (!pond) return;
   if (pond.tabId !== tabId) await collect(pond);
   try {
@@ -134,6 +142,26 @@ async function status(tab) {
   return { here, waiting: here === null && ponds.has(tab.windowId), count: tuning.count || swimming || COUNT, size: tuning.size };
 }
 
+async function newPond() {
+  return { id: crypto.randomUUID(), tabId: null, state: null, dragon: await dragonComes() };
+}
+
+// The koi are on unless the user turned them off in the popup, and then every window has them, no click needed;
+// but only with access to every site, as Chrome lets nothing in otherwise until the toolbar icon is clicked.
+async function onEverywhere() {
+  const { on = true } = await chrome.storage.local.get('on');
+  return on && chrome.permissions.contains(SITES);
+}
+
+// Installed, updated or the browser started: every window's pond comes out in the tab in front.
+async function wake() {
+  if (!(await onEverywhere())) return;
+  for (const { id } of await chrome.windows.getAll({ windowTypes: ['normal'] })) {
+    const [tab] = await chrome.tabs.query({ active: true, windowId: id });
+    if (tab) await follow(tab.id);
+  }
+}
+
 async function toggle(tab) {
   const { here, waiting } = await status(tab);
   if (here === 'on' || waiting) {
@@ -149,7 +177,7 @@ async function toggle(tab) {
   } else {
     let pond = ponds.get(tab.windowId);
     if (pond) await collect(pond);
-    else pond = { id: crypto.randomUUID(), tabId: null, state: null, dragon: await dragonComes() };
+    else pond = await newPond();
     await release(pond, tab.id);
     ponds.set(tab.windowId, pond);
     await chrome.storage.local.set({ on: true });
@@ -171,6 +199,9 @@ chrome.commands.onCommand.addListener((command, tab) => {
 });
 
 chrome.tabs.onActivated.addListener(({ tabId }) => enqueue(() => follow(tabId)));
+
+chrome.runtime.onInstalled.addListener(() => enqueue(wake));
+chrome.runtime.onStartup.addListener(() => enqueue(wake));
 
 // Access limited in Chrome's settings: new pages no longer get koi.js.
 chrome.permissions.onRemoved.addListener(() => enqueue(watchNewPages));
