@@ -25,8 +25,7 @@ promo/
     edge/           Edge Add-ons': koi on page.html, ours, with no browser around it; and logo-300x300.png
     social-preview.png  uploaded in the repo's Settings
     portfolio.png   a square tile for a job profile's portfolio
-docs/social-preview.png  the social preview again, the site's link preview
-docs/screenshots/        the Chrome Web Store's screenshots again, for the README
+docs/social-preview.png  the social preview again, for the README and the site's link preview
 ```
 
 ## Build
