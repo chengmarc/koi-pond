@@ -18,7 +18,7 @@ Koi fish that swim over the webpage you're on. Switch tabs or follow a link and 
 - **Click the toolbar icon** to choose how many fish (3 to 20) and how big (very small to very big). Changes show at once and are remembered.
 - Turn them off and they swim away.
 
-Click the toolbar icon and the koi swim onto the page; the switch in the popup turns them off and on again, as does **Alt+Shift+K**. They follow you from tab to tab and page to page. That is why, when you install it, Chrome says Koi Pond can read and change data on all websites: it needs that to draw the fish over any page, though it never reads the pages. If you limit its site access in Chrome's extension settings, the fish stay in the tab where you open the popup.
+Once it's installed, the koi swim onto the page by themselves; the switch in the popup turns them off and on again, as does **Alt+Shift+K**. They follow you from tab to tab and page to page. That is why, when you install it, Chrome says Koi Pond can read and change data on all websites: it needs that to draw the fish over any page, though it never reads the pages. If you limit its site access in Chrome's extension settings, the fish stay in the tab where you open the popup.
 
 ## Try it locally
 
