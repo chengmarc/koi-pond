@@ -13,6 +13,7 @@ promo
 README.md
 LICENSE
 docs/RELEASING.md
+docs/badges
 src/background.js
 src/popup.*
 src/sound.html
