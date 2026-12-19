@@ -50,7 +50,7 @@ chengmarc.com
 
 ### Home Page URL
 
-https://github.com/chengmarc/koi-pond
+https://koi-pond.chengmarc.com/
 
 ### Support URL
 
@@ -86,7 +86,7 @@ Entertainment
 
 ### Website
 
-https://chengmarc.com/
+https://koi-pond.chengmarc.com/
 
 ### Support contact detail
 
