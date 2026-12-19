@@ -31,6 +31,8 @@
   let st = null;
 
   const rand = (a, b) => a + Math.random() * (b - a);
+  // From angle a to angle b, the short way round.
+  const angleTo = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
   function makeFish(W, H, dragon) {
@@ -47,7 +49,7 @@
     const spine = Array.from({ length: JOINTS }, (_, k) => ({ x: x - Math.cos(heading) * seg * k, y: y - Math.sin(heading) * seg * k }));
     return {
       koi, base, len, seg, spine, heading, speed: rand(45, 70), cruise: rand(45, 70),
-      phase: rand(0, 6), wander: rand(0, 6), exit: null,
+      phase: rand(0, 6), course: heading, bend: 0, exit: null,
     };
   }
 
@@ -66,15 +68,21 @@
 
     let ax = 0, ay = 0;
 
-    f.wander += rand(-1.2, 1.2) * dt;
-    ax += Math.cos(f.heading + Math.sin(f.wander) * 1.1) * 0.6;
-    ay += Math.sin(f.heading + Math.sin(f.wander) * 1.1) * 0.6;
+    // Wandering: a course of its own on the water, which bends one way and then the other. It steers toward that
+    // course, so it swims on in long curves and straight runs; it doesn't keep turning the same way.
+    if (f.course === undefined) { f.course = f.heading; f.bend = 0; }   // a fish handed over by an older koi.js
+    f.bend += (rand(-1, 1) * 2.2 - f.bend * 0.8) * dt;                  // how fast the course bends, drifting about zero
+    f.course += f.bend * dt;
+    ax += Math.cos(f.course) * 0.9;
+    ay += Math.sin(f.course) * 0.9;
 
     // Keep inside the window.
+    let edging = false;
     if (!f.exit) {
       const edge = 50 * reach;
       if (head.x < edge) ax += 2; if (head.x > W - edge) ax -= 2;
       if (head.y < edge) ay += 2; if (head.y > H - edge) ay -= 2;
+      edging = head.x < edge || head.x > W - edge || head.y < edge || head.y > H - edge;
     }
 
     // Food, or the way out.
@@ -108,6 +116,9 @@
         }
       }
     }
+
+    // Turned aside, by an edge or by food: the course turns with it, or it would swing straight back.
+    if (goal || f.exit || edging) f.course += angleTo(f.course, f.heading) * Math.min(1, dt * 2);
 
     const want = Math.atan2(dy + ay * 0.5, dx + ax * 0.5);
     let turn = want - f.heading;
