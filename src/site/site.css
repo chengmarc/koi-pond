@@ -11,7 +11,9 @@
   color-scheme: dark;
   --paper: #eceee6;                     /* the words */
   --mist: rgba(236, 238, 230, .7);      /* quieter words */
-  --line: rgba(236, 238, 230, .34);     /* the frame's hairlines */
+  --line: rgba(236, 238, 230, .34);     /* hairlines: beside the Japanese, between the band's lines */
+  --frame: rgba(236, 238, 230, .48);    /* the frame's own lines, a little bolder */
+  --frame-w: 2px;
   --deep: #0f1c1a;                      /* the water, behind the photo while it loads */
   --koi: #c23d1b;
   --serif: 'Shippori Mincho', 'Yu Mincho', 'Hiragino Mincho ProN', Georgia, serif;
@@ -42,9 +44,9 @@ kbd { font: 500 12px/1 var(--sans); padding: 3px 6px; border: 1px solid var(--li
 @media (max-width: 760px) { .pond { background-image: url('pond-1200.webp'); } }
 
 /* ---------- the frame, and what stays in it ---------- */
-.frame { position: fixed; inset: var(--inset); border: 1px solid var(--line); pointer-events: none; }
-.frame::before { content: ''; position: absolute; left: 0; right: 0; top: var(--band); height: 1px; background: var(--line); }
-.frame::after { content: ''; position: absolute; top: var(--band); bottom: 0; right: var(--rail); width: 1px; background: var(--line); }
+.frame { position: fixed; inset: var(--inset); border: var(--frame-w) solid var(--frame); pointer-events: none; }
+.frame::before { content: ''; position: absolute; left: 0; right: 0; top: var(--band); height: var(--frame-w); background: var(--frame); }
+.frame::after { content: ''; position: absolute; top: var(--band); bottom: 0; right: var(--rail); width: var(--frame-w); background: var(--frame); }
 
 .top { position: fixed; top: var(--inset); left: var(--inset); right: var(--inset); height: var(--band); display: flex; align-items: center;
        padding-left: var(--gutter); z-index: 1; }
@@ -65,8 +67,8 @@ kbd { font: 500 12px/1 var(--sans); padding: 3px 6px; border: 1px solid var(--li
         font: 700 20px/1 var(--serif); text-shadow: none; }
 
 /* The page, inside the frame: it begins just under the second line and fades out there, and at the frame's foot. */
-.scroller { position: fixed; top: calc(var(--inset) + var(--band) + 1px); bottom: calc(var(--inset) + 1px); left: calc(var(--inset) + 1px);
-            right: calc(var(--inset) + var(--rail) + 1px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; outline: none;
+.scroller { position: fixed; top: calc(var(--inset) + var(--band) + var(--frame-w) * 2); bottom: calc(var(--inset) + var(--frame-w)); left: calc(var(--inset) + var(--frame-w));
+            right: calc(var(--inset) + var(--rail) + var(--frame-w) * 2); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; outline: none;
             -webkit-mask-image: linear-gradient(transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
             mask-image: linear-gradient(transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
 .scroller::-webkit-scrollbar { display: none; }
