@@ -48,7 +48,6 @@ GOOGLE = 'https://www.google.com/?hl=en&gl=us'
 OWN_PAGE = (GENERATOR / 'page.html').as_uri()
 
 # Each store's set: the page the koi swim over, and whether the layouts show only the page (&bare, browser.js).
-STORES = {'chrome': (GOOGLE, False), 'edge': (OWN_PAGE, True)}
 
 # (the page's size, how many fish, how big, seed, seconds they have swum, (x, y, r): the point they gather around, and
 # how far from it they may wander; in the page's pixels, where the layout shows it)
@@ -62,6 +61,19 @@ SCENES = {
 }
 # The scenes with a pinch of food, where the click is; the picture is taken as the fish come for it.
 FEED = {'feed': (640, 420), 'tile': (620, 420), 'promo': (560, 560)}
+
+# Edge's screenshots show only the page, with no browser bar above it: so its page is 98 px taller, as tall as Chrome's
+# window, and the point the fish gather around half that lower. Other heights pose them otherwise: their own seeds.
+EDGE_SCENES = {
+    'pond':   ((1280, 678), 7, 1.25, 17, 18, (800, 379, 150)),
+    'feed':   ((1280, 678), 5, 2, 40, 14, (600, 349, 150)),
+    'tune':   ((1280, 678), 12, 1.5, 25, 13, (420, 429, 230)),
+}
+EDGE_FEED = {'feed': (640, 469)}
+
+# Each store's set: the page the koi swim over, whether the layouts show only the page (&bare, browser.js), and its
+# own scenes.
+STORES = {'chrome': (GOOGLE, False, {}, {}), 'edge': (OWN_PAGE, True, EDGE_SCENES, EDGE_FEED)}
 
 # Before the page's scripts: a clock that only tick() moves, and seeded dice.
 SETUP = """(seed) => {
@@ -111,9 +123,9 @@ def open_page(browser, size, seed, url=GOOGLE):
     return page
 
 
-def scene(browser, name, url=GOOGLE):
+def scene(browser, name, url=GOOGLE, scenes=SCENES):
     """The named scene's page, with its fish posed."""
-    size, count, big, seed, seconds, lure = SCENES[name]
+    size, count, big, seed, seconds, lure = scenes[name]
     page = open_page(browser, size, seed, url)
     page.evaluate("([count, size]) => __koi.enter('promo', null, 1, { count, size })", [count, big])
     page.evaluate('([x, y, r]) => __koi.lure(x, y, r)', lure)
@@ -121,18 +133,19 @@ def scene(browser, name, url=GOOGLE):
     return page
 
 
-def captures(browser, url=GOOGLE):
+def captures(browser, url=GOOGLE, scenes={}, feed={}):
+    scenes, feed = {**SCENES, **scenes}, {**FEED, **feed}
     shots = {}
     if url == GOOGLE:   # for the browser window's tab
         page = browser.new_page()
         shots['favicon'] = page.goto('https://www.google.com/favicon.ico').body()
         page.close()
     for name in SCENES:
-        page = scene(browser, name, url)
-        if name in FEED:
-            page.evaluate('([x, y]) => __koi.feed(x, y)', FEED[name])
+        page = scene(browser, name, url, scenes)
+        if name in feed:
+            page.evaluate('([x, y]) => __koi.feed(x, y)', feed[name])
             page.evaluate('swim(0.55)')
-            page.evaluate(CURSOR, FEED[name])
+            page.evaluate(CURSOR, feed[name])
         page.evaluate('__koi.ready()')
         shots[name] = page.screenshot()
         page.close()
@@ -173,8 +186,8 @@ def main():
     out = ROOT / 'promo' / 'out' / (photo.stem if photo else '')
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None)
-        for store, (url, bare) in STORES.items():
-            shots = captures(browser, url)
+        for store, (url, bare, scenes, feed) in STORES.items():
+            shots = captures(browser, url, scenes, feed)
             flag = '&bare' if bare else ''
             for n, name in enumerate(('feed', 'pond', 'tune'), 1):
                 file = f'screenshot-{n}-{name}.png'
