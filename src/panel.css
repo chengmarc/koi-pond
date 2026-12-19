@@ -1,0 +1,42 @@
+/* The panel: how many koi, how big, on or off. One look for the extension's popup (popup.html) and the site's copy of
+   it (index.html), so this file is shared by both.
+   Paper, ink and koi red, as on the site. The count is turned with two hairline stones; the size is five ink dots,
+   small to big, the chosen one filled; on and off is 入／切, the words on a Japanese light switch: 入 pressed in koi
+   red when on, 切 in ink when off. Shippori Mincho (SIL OFL) for the words; the Japanese file holds only 数大きさ入切. */
+@font-face { font-family: 'Shippori Mincho'; font-weight: 500; src: url('fonts/shippori-mincho-500-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Shippori Mincho'; font-weight: 500; src: url('fonts/shippori-mincho-500-panel.woff2') format('woff2');
+             unicode-range: U+3000-30FF, U+4E00-9FFF; }
+
+.panel {
+  --ink: #1d2321; --paper: #f2f1eb; --quiet: #6d776f; --stone: #9aa197; --hair: #c9ccc3; --koi: #c23d1b;
+  --serif: 'Shippori Mincho', 'Yu Mincho', 'Hiragino Mincho ProN', Georgia, serif;
+  color: var(--ink); font: 400 14px/1 system-ui, sans-serif; text-shadow: none;
+}
+.panel .row { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.panel .row + .row { border-top: 1px solid #dcdcd2; }
+.panel .label { flex: 1; font: 500 15px/1 var(--serif); cursor: default; }
+.panel .label [lang] { margin-left: 6px; font-size: 12px; color: var(--quiet); }
+.panel button { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.panel button:focus-visible { outline: 2px solid var(--koi); outline-offset: 2px; }
+
+/* How many: two hairline stones either side of the number. */
+.panel .stone { width: 28px; height: 28px; border: 1px solid var(--stone); border-radius: 50%; font-size: 15px; line-height: 1; color: #3d4541; }
+.panel .stone:hover:enabled { border-color: var(--ink); }
+.panel .stone:disabled { opacity: .35; cursor: default; }
+.panel output { width: 34px; text-align: center; font: 500 20px/1 var(--serif); font-variant-numeric: tabular-nums; }
+
+/* How big: five ink dots, small to big; the chosen one filled. */
+.panel .dots { display: flex; align-items: center; }
+.panel .dots button { display: grid; place-items: center; width: 25px; height: 30px; }
+.panel .dots button::before { content: ''; width: var(--d); height: var(--d); border: 1px solid var(--quiet); border-radius: 50%; }
+.panel .dots button:hover::before { border-color: var(--ink); }
+.panel .dots [aria-checked="true"]::before { background: var(--ink); border-color: var(--ink); }
+
+/* On and off: 入／切. */
+.panel .iri { display: flex; border: 1px solid var(--hair); border-radius: 2px; overflow: hidden; background: #fbfaf6; }
+.panel .iri span { display: grid; place-items: center; width: 30px; height: 30px; font: 500 15px/1 var(--serif); color: var(--stone); }
+.panel .iri[aria-checked="true"] span:first-child { background: var(--koi); color: #fff; }
+.panel .iri[aria-checked="false"] span:last-child { background: var(--ink); color: var(--paper); }
+.panel .iri:disabled { opacity: .45; cursor: default; }
+.ready .panel .iri span { transition: background .15s, color .15s; }   /* not as the panel opens */
+@media (prefers-reduced-motion: reduce) { .panel .iri span { transition: none !important; } }

@@ -4,7 +4,7 @@
    Each section opens with a line of Japanese written top to bottom, a hairline beside it, then the English.
    Paper-white words; koi red only for the seal and the thing to press.
    Shippori Mincho (a Japanese mincho, SIL OFL) for what is read slowly; DM Sans for the rest. */
-@font-face { font-family: 'Shippori Mincho'; font-weight: 500; font-display: swap; src: url('fonts/shippori-mincho-500-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Shippori Mincho'; font-weight: 500; font-display: swap; src: url('../fonts/shippori-mincho-500-latin.woff2') format('woff2'); }
 @font-face { font-family: 'Shippori Mincho'; font-weight: 500; font-display: block; src: url('fonts/shippori-mincho-500-ja.woff2') format('woff2');
              unicode-range: U+3000-30FF, U+4E00-9FFF; }   /* the page's own Japanese, and no more */
 @font-face { font-family: 'Shippori Mincho'; font-weight: 700; font-display: block; src: url('fonts/shippori-mincho-700-koi.woff2') format('woff2');
@@ -40,8 +40,8 @@ kbd { font: 500 12px/1 var(--sans); padding: 3px 6px; border: 1px solid var(--li
 
 /* ---------- the pond ---------- */
 .pond { position: fixed; inset: 0; z-index: -1; background: var(--deep) url('pond-2400.webp') 50% 70% / cover no-repeat;
-        filter: saturate(.5) brightness(.5) contrast(1.05); }
-.pond::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 18, 16, .5), rgba(8, 18, 16, .1) 62%, rgba(8, 18, 16, 0)); }
+        filter: saturate(.58) brightness(.66) contrast(1.04); }
+.pond::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 18, 16, .46), rgba(8, 18, 16, .08) 62%, rgba(8, 18, 16, 0)); }
 @media (max-width: 760px) { .pond { background-image: url('pond-1200.webp'); } }
 
 /* ---------- the frame, and what stays in it ---------- */
@@ -91,34 +91,17 @@ h2 { font-size: clamp(28px, 3vw, 38px); line-height: 1.25; }
 .dragon { margin-top: 28px; font-size: 15px; line-height: 1.7; color: var(--mist); }
 .dragon b { font: 500 18px/1 var(--serif); letter-spacing: .1em; color: var(--paper); margin-right: 12px; }
 
-/* ---------- the panel from the toolbar (src/popup.css): a slip of paper on the water ---------- */
-.popup { flex: none; width: 300px; margin-left: auto; padding: 20px 20px 16px; border-radius: 8px; background: rgba(238, 241, 236, .94); color: #1d2321;
-         font: 400 15px/1.3 var(--sans); text-shadow: none; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .6); }
-.popup .row { display: grid; grid-template-columns: 1fr 34px 90px 34px; align-items: center; margin-bottom: 10px; }
-.popup output { text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
-.popup button { height: 34px; padding: 0; border: 1px solid #cfd5cc; border-radius: 6px; background: #fff; color: inherit; font: inherit; cursor: pointer; }
-.popup .row button { font-size: 18px; line-height: 1; }
-.popup button:hover:enabled { border-color: #5d6a5b; }
-.popup button:disabled { opacity: .4; cursor: default; }
-.popup button:focus-visible { outline-color: var(--koi); }
-.switch { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid #d8dbd2; }
-.switch label { cursor: pointer; }
-/* .popup button would make it a key: as specific, and after it, so the switch keeps its own shape. */
-.popup [role="switch"] { position: relative; width: 44px; height: 26px; flex: none; border: 0; border-radius: 13px; background: #cfd5cc; }
-.popup [role="switch"]::after { content: ''; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; border-radius: 50%; background: #fff;
-                                box-shadow: 0 1px 2px rgba(0, 0, 0, .3); }
-.ready .popup [role="switch"] { transition: background .15s; } .ready .popup [role="switch"]::after { transition: transform .15s; }
-.popup [role="switch"][aria-checked="true"] { background: var(--koi); }
-.popup [role="switch"][aria-checked="true"]::after { transform: translateX(18px); }
+/* ---------- the panel from the toolbar (src/panel.css draws it): a slip of paper on the water, right under the words
+   about it, with the note about the toolbar as its caption ---------- */
+.popup { width: 292px; margin-top: 30px; padding: 2px 18px; border-radius: 3px; background: rgba(242, 241, 235, .97);
+         box-shadow: 0 0 0 1px rgba(201, 204, 195, .7), 0 14px 36px -16px rgba(0, 0, 0, .55); }
+.popup .row { min-height: 44px; }
+.popup + .ask { margin-top: 14px; }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 40px; padding: 0 40px var(--fade) var(--gutter); font-size: 13.5px; color: var(--mist); }
 footer p:last-child { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 
 /* ---------- smaller windows ---------- */
-@media (max-width: 980px) {
-  .tune { flex-wrap: wrap; }
-  .popup { margin: 40px 0 0; }
-}
 @media (max-width: 760px) {
   :root { --inset: 10px; --band: 56px; --rail: 0px; --fade: 40px; --gutter: 18px; }
   .frame::after, .rail { display: none; }
@@ -127,8 +110,8 @@ footer p:last-child { display: flex; flex-wrap: wrap; gap: 6px 22px; }
   .hero { min-height: calc(100svh - 2 * var(--inset) - var(--band) - 2px); }
   .v { writing-mode: horizontal-tb; min-height: 0; border: 0; border-bottom: 1px solid var(--line); padding: 0 0 14px; font-size: 21px !important; letter-spacing: .1em; }
   .words { padding: 24px 0 0; }
-  .popup { width: 100%; max-width: 320px; margin: 36px 0 0; }
+  .popup { width: 100%; max-width: 320px; }
   .lede { font-size: 18px; }
   footer { padding-right: 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .add, .popup [role="switch"], .popup [role="switch"]::after { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .add { transition: none !important; } }

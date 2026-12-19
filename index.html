@@ -22,8 +22,9 @@
 	<meta name="twitter:site" content="@chengmarc_">
 	<link rel="preload" href="src/site/pond-2400.webp" as="image" type="image/webp" media="(min-width: 761px)">
 	<link rel="preload" href="src/site/pond-1200.webp" as="image" type="image/webp" media="(max-width: 760px)">
-	<link rel="preload" href="src/site/fonts/shippori-mincho-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="src/fonts/shippori-mincho-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="src/site/fonts/shippori-mincho-500-ja.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="src/panel.css">
 	<link rel="stylesheet" href="src/site/site.css">
 </head>
 <body>
@@ -58,38 +59,38 @@
 				<div class="words">
 					<h2 id="tune-title">As many as you like.</h2>
 					<p class="lede">Three fish or twenty, very small or very big. If you have a cat, try very big.</p>
+					<!-- The extension's popup, working on this page's fish. -->
+					<div class="popup panel" aria-label="The koi on this page">
+						<div class="row" role="group" aria-label="Number of fish">
+							<span class="label">Fish <span lang="ja">数</span></span>
+							<button class="stone" id="fewer" aria-label="Fewer fish">−</button>
+							<output id="count">–</output>
+							<button class="stone" id="more" aria-label="More fish">+</button>
+						</div>
+						<div class="row" role="radiogroup" aria-label="Size of the fish">
+							<span class="label">Size <span lang="ja">大きさ</span></span>
+							<span class="dots" id="sizes">
+								<button role="radio" aria-label="Very small" style="--d: 6px"></button>
+								<button role="radio" aria-label="Small" style="--d: 9px"></button>
+								<button role="radio" aria-label="Medium" style="--d: 12px"></button>
+								<button role="radio" aria-label="Big" style="--d: 16px"></button>
+								<button role="radio" aria-label="Very big" style="--d: 21px"></button>
+							</span>
+						</div>
+						<div class="row">
+							<label class="label" for="toggle" id="state">On</label>
+							<button class="iri" id="toggle" role="switch" aria-checked="true" aria-labelledby="state"><span lang="ja" aria-hidden="true">入</span><span lang="ja" aria-hidden="true">切</span></button>
+						</div>
+					</div>
 					<p class="ask">This is the panel from the toolbar, and the fish here follow it. <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> sends them away and calls them back.</p>
 					<p class="dragon"><b lang="ja">登竜門</b>In the old story, a koi that climbs the waterfall becomes a dragon. Now and then, on one computer in twenty, a dragon koi comes too.</p>
-					<div class="act">
-						<a class="add" href="https://chromewebstore.google.com/detail/koi-pond-fish-on-your-web/kappohdhbponbogmmkgndedgkjjgecen">Add to Chrome</a>
-						<span class="act-note">Free. For Chrome and Edge.</span>
-					</div>
 				</div>
 
-				<!-- The extension's popup, working on this page's fish. -->
-				<div class="popup" aria-label="The koi on this page">
-					<div class="row" role="group" aria-label="Number of fish">
-						<span>Fish</span>
-						<button id="fewer" aria-label="Fewer fish">−</button>
-						<output id="count">–</output>
-						<button id="more" aria-label="More fish">+</button>
-					</div>
-					<div class="row" role="group" aria-label="Size of the fish">
-						<span>Size</span>
-						<button id="smaller" aria-label="Smaller fish">−</button>
-						<output id="size">–</output>
-						<button id="bigger" aria-label="Bigger fish">+</button>
-					</div>
-					<div class="switch">
-						<label for="toggle" id="state">On</label>
-						<button id="toggle" role="switch" aria-checked="true"></button>
-					</div>
-				</div>
 			</section>
 		</main>
 
 		<footer>
-			<p>© 2026 <a href="https://chengmarc.com/">chengmarc</a></p>
+			<p>© 2026 <a href="https://chengmarc.com/">chengmarc</a>. All rights reserved.</p>
 			<p><a href="https://github.com/chengmarc/koi-pond/blob/main/promo/listing/PRIVACY.md">Privacy policy</a> <a href="https://github.com/chengmarc/koi-pond/issues">Report a problem</a> <a href="https://commons.wikimedia.org/">Photo: Wikimedia Commons</a></p>
 		</footer>
 	</div>

@@ -5,6 +5,7 @@ const COUNT = { min: 3, max: 20 };
 const SIZES = [[0.5, 'Very small'], [1, 'Small'], [1.5, 'Medium'], [2, 'Big'], [3, 'Very big']];
 
 const $ = (id) => document.getElementById(id);
+const dots = [...document.querySelectorAll('#sizes button')];   // one per size, in SIZES' order (popup.html)
 let tab, now;
 
 const sizeNow = () => SIZES.findIndex(([size]) => size === now.size);
@@ -14,11 +15,9 @@ function show(status) {
   now = status;
   const { here, waiting, count } = now;
   $('count').value = count;
-  $('size').value = SIZES[sizeNow()][1];
+  dots.forEach((dot, i) => dot.setAttribute('aria-checked', i === sizeNow()));
   $('fewer').disabled = count <= COUNT.min;
   $('more').disabled = count >= COUNT.max;
-  $('smaller').disabled = sizeNow() === 0;
-  $('bigger').disabled = sizeNow() === SIZES.length - 1;
   $('toggle').setAttribute('aria-checked', swimming());
   $('state').textContent = swimming() ? 'On' : 'Off';
   $('toggle').disabled = here === null && !waiting;
@@ -44,8 +43,7 @@ async function open() {
   document.body.classList.add('ready');
   $('fewer').onclick = () => change({ count: Math.max(COUNT.min, now.count - 1) });
   $('more').onclick = () => change({ count: Math.min(COUNT.max, now.count + 1) });
-  $('smaller').onclick = () => change({ size: SIZES[sizeNow() - 1][0] });
-  $('bigger').onclick = () => change({ size: SIZES[sizeNow() + 1][0] });
+  dots.forEach((dot, i) => { dot.onclick = () => change({ size: SIZES[i][0] }); });
   $('toggle').onclick = () => {
     show({ ...now, here: swimming() ? 'off' : 'on', waiting: false });
     ask({ toggle: true }).then(show);

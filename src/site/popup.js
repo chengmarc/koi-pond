@@ -6,6 +6,7 @@
   const KEPT = 'koi-pond';
 
   const $ = (id) => document.getElementById(id);
+  const dots = [...document.querySelectorAll('#sizes button')];   // one per size, in SIZES' order (index.html)
   const koi = window.__koi;
   let kept = {};
   try { kept = JSON.parse(localStorage.getItem(KEPT)) || {}; } catch { /* nothing kept, or no storage */ }
@@ -21,11 +22,9 @@
 
   function show() {
     $('count').value = now.count;
-    $('size').value = SIZES[sizeNow()][1];
+    dots.forEach((dot, i) => dot.setAttribute('aria-checked', i === sizeNow()));
     $('fewer').disabled = now.count <= COUNT.min;
     $('more').disabled = now.count >= COUNT.max;
-    $('smaller').disabled = sizeNow() === 0;
-    $('bigger').disabled = sizeNow() === SIZES.length - 1;
     $('toggle').setAttribute('aria-checked', now.on);
     $('state').textContent = now.on ? 'On' : 'Off';
   }
@@ -64,8 +63,7 @@
 
   $('fewer').onclick = () => change({ count: Math.max(COUNT.min, now.count - 1) });
   $('more').onclick = () => change({ count: Math.min(COUNT.max, now.count + 1) });
-  $('smaller').onclick = () => change({ size: SIZES[sizeNow() - 1][0] });
-  $('bigger').onclick = () => change({ size: SIZES[sizeNow() + 1][0] });
+  dots.forEach((dot, i) => { dot.onclick = () => change({ size: SIZES[i][0] }); });
   $('toggle').onclick = toggle;
   // koi.js lets the fish go as the page is left; the back button can bring the page back without them.
   addEventListener('pageshow', (e) => {
