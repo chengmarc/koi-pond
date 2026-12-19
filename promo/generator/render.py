@@ -46,12 +46,12 @@ GOOGLE = 'https://www.google.com/?hl=en&gl=us'
 # (the page's size, how many fish, how big, seed, seconds they have swum, (x, y, r): the point they gather around, and
 # how far from it they may wander; in the page's pixels, where the layout shows it)
 SCENES = {
-    'pond':   ((1280, 580), 7, 1.25, 14, 18, (800, 330, 150)),
-    'feed':   ((1280, 580), 5, 2, 12, 14, (600, 300, 150)),
-    'tune':   ((1280, 580), 12, 1.5, 8, 13, (420, 380, 230)),
-    'tile':   ((880, 560), 6, 1.75, 19, 18, (440, 370, 130)),
-    'promo':  ((1280, 800), 6, 1.75, 4, 15, (580, 380, 150)),
-    'square': ((1280, 800), 5, 2, 3, 8, (560, 420, 150)),
+    'pond':   ((1280, 580), 7, 1.25, 43, 18, (800, 330, 150)),
+    'feed':   ((1280, 580), 5, 2, 51, 14, (600, 300, 150)),
+    'tune':   ((1280, 580), 12, 1.5, 29, 13, (420, 380, 230)),
+    'tile':   ((880, 560), 6, 1.75, 56, 18, (440, 370, 130)),
+    'promo':  ((1280, 800), 6, 1.75, 12, 15, (580, 380, 150)),
+    'square': ((1280, 800), 5, 2, 50, 8, (560, 420, 150)),
 }
 # The scenes with a pinch of food, where the click is; the picture is taken as the fish come for it.
 FEED = {'feed': (640, 420), 'tile': (620, 420), 'promo': (560, 560)}
@@ -128,7 +128,7 @@ def captures(browser):
         shots[name] = page.screenshot()
         page.close()
 
-    page = browser.new_page(viewport={'width': 260, 'height': 100}, device_scale_factor=3)
+    page = browser.new_page(viewport={'width': 268, 'height': 100}, device_scale_factor=3)   # popup.css's width
     page.add_init_script(POPUP % (SCENES['tune'][1], SCENES['tune'][2]))
     page.goto((ROOT / 'src' / 'popup.html').as_uri())
     page.wait_for_function("document.getElementById('count').value !== '–'")
