@@ -24,7 +24,7 @@ Click the toolbar icon and the koi swim onto the page; the switch in the popup t
 
 Clone the repository and run `python packaging/build.py`. Open `chrome://extensions`, turn on Developer mode, click **Load unpacked** and pick `build/chrome/`.
 
-The page at koi-pond.chengmarc.com is `index.html`, with `web/`. It runs the extension's own `src/koi.js`, with `web/site.js` answering in place of `src/background.js`; open `index.html` through any local server (`python -m http.server`) to try it. `wrangler.jsonc` serves it from Cloudflare, and `.assetsignore` keeps the rest of the repo off the web.
+The page at koi-pond.chengmarc.com is `index.html`, with `src/site/`. It runs the extension's own `src/koi.js`, with `src/site/site.js` answering in place of `src/background.js`; open `index.html` through any local server (`python -m http.server`) to try it. `wrangler.jsonc` serves it from Cloudflare, and `.assetsignore` keeps the rest of the repo off the web.
 
 ## How it works
 

@@ -2,6 +2,7 @@
 
 ```
 src/                the extension's own files, and app-icon.svg
+  site/             the website's own (index.html, koi-pond.chengmarc.com); build.py leaves it out
 packaging/
   manifest.json     MV3 manifest (Chrome/Edge)
   build.py          stages the package in build/ and zips it into dist/

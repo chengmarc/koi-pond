@@ -20,13 +20,13 @@
 	<meta property="og:url" content="https://koi-pond.chengmarc.com/">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:site" content="@chengmarc_">
-	<link rel="preload" href="web/pond-2400.webp" as="image" type="image/webp" media="(min-width: 761px)">
-	<link rel="preload" href="web/pond-1200.webp" as="image" type="image/webp" media="(max-width: 760px)">
-	<link rel="preload" href="web/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="web/site.css">
+	<link rel="preload" href="src/site/pond-2400.webp" as="image" type="image/webp" media="(min-width: 761px)">
+	<link rel="preload" href="src/site/pond-1200.webp" as="image" type="image/webp" media="(max-width: 760px)">
+	<link rel="preload" href="src/site/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="src/site/site.css">
 </head>
 <body>
-	<!-- The garden: a koi pond (web/pond-*.webp, from promo/generator/bg.jpg) behind the top of the page. -->
+	<!-- The garden: a koi pond (src/site/pond-*.webp, from promo/generator/bg.jpg) behind the top of the page. -->
 	<div class="garden">
 	<header class="top">
 		<a class="name" href="/"><img src="src/app-icon.svg" alt="" width="36" height="36"><span>Koi <span class="brand">Pond</span></span></a>
@@ -159,8 +159,8 @@
 	</script>
 
 	<!-- site.js plays the extension's part, so it comes first; koi.js is the extension's own. -->
-	<script src="web/site.js"></script>
+	<script src="src/site/site.js"></script>
 	<script src="src/koi.js"></script>
-	<script src="web/popup.js"></script>
+	<script src="src/site/popup.js"></script>
 </body>
 </html>
