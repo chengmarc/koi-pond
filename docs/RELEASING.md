@@ -3,7 +3,7 @@
 ```
 src/                the extension's own files, and app-icon.svg
   panel.css         the popup's look, shared by popup.html and the website's copy of the panel
-  fonts/            Shippori Mincho for the panel (and the website): its Latin, and only 数大きさ入切
+  fonts/            the fonts: Shippori Mincho (the panel and the website: its Latin, their Japanese, a bold 鯉) and DM Sans (the website)
   site/             the website's own (index.html, koi-pond.chengmarc.com); build.py leaves it out
 packaging/
   manifest.json     MV3 manifest (Chrome/Edge)
