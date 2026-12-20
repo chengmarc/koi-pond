@@ -2,9 +2,9 @@
 // src/ (static assets, no script), at koi-pond.chengmarc.com. Deploy with
 // `npx wrangler deploy`; connected to Workers Builds (no build command, deploy
 // command `npx wrangler deploy`, root /) it deploys on every push to main.
-// The page is a live demo: it runs the extension's own koi.js and fish/, so
-// those are served. src/.assetsignore keeps the rest of the extension (its
-// other scripts, popup and offscreen page, raw pond photo) off the web.
+// The page is a live demo: it runs the extension's own shared/koi.js and
+// shared/fish/, so those are served with site/. src/.assetsignore keeps
+// extension/ and the raw pond photo off the web.
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "koi-pond",

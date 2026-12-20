@@ -1,5 +1,5 @@
 // Paints the koi, pixel by pixel: straight, seen from above, head at the left. paint_fish.py runs this in Chromium and
-// saves each picture into src/fish/; koi.js bends them along the swimming spine. Scales overlap as on a real koi, the
+// saves each picture into src/shared/fish/; koi.js bends them along the swimming spine. Scales overlap as on a real koi, the
 // colour's edge follows them, and the body is shaded round under a light from above.
 const TW = 900, TH = 300, BODY = 0.80;   // the body is 720 long, in the middle 160 of the height
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));

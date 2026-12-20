@@ -17,13 +17,13 @@ And
     promo/out/portfolio.png                  1080x1080, a tile for a job profile's portfolio
 and copies the social preview into src/site/, which git keeps: the README shows it, and the site as its link preview.
 
-The fish are real: src/koi.js runs on the page. Google's is opened live, so this
+The fish are real: src/shared/koi.js runs on the page. Google's is opened live, so this
 needs the network. Look at the result: on some days Google has a drawing in
 place of its logo.
 Its clock and its dice are this script's, so a render gives the same fish
 every time, and a pose is found by trying seeds (SCENES). The fish gather
 around a point of each scene, which only previews can ask of them. The popup
-is src/popup.html, with the extension's answers stubbed.
+is src/extension/popup.html, with the extension's answers stubbed.
 
 Behind the designs is src/site/pond.webp (brand.css), the site's pond too. To try another photo:
     python promo/generator/render.py path/to/photo.jpg
@@ -41,7 +41,7 @@ from playwright.sync_api import sync_playwright
 
 GENERATOR = Path(__file__).resolve().parent
 ROOT = GENERATOR.parents[1]
-KOI = (ROOT / 'src' / 'koi.js').read_text(encoding='utf-8')
+KOI = (ROOT / 'src' / 'shared' / 'koi.js').read_text(encoding='utf-8')
 SOCIAL_IMAGE = ROOT / 'src' / 'site' / 'social-preview.png'   # the README's picture, and the site's link preview (og:image)
 
 GOOGLE = 'https://www.google.com/?hl=en&gl=us'
@@ -100,7 +100,7 @@ CURSOR = """([x, y]) => {
 
 # The extension's answer when koi.js asks for the pictures of the fish.
 PICTURES = "window.chrome = { runtime: { sendMessage: async m => m.type === 'pictures' ? %s : undefined } };" % json.dumps(
-    {f.stem: base64.b64encode(f.read_bytes()).decode() for f in (ROOT / 'src' / 'fish').glob('*.webp')})
+    {f.stem: base64.b64encode(f.read_bytes()).decode() for f in (ROOT / 'src' / 'shared' / 'fish').glob('*.webp')})
 
 POPUP = """window.chrome = {
     tabs: { query: async () => [{ id: 1 }] },
@@ -152,7 +152,7 @@ def captures(browser, url=GOOGLE, scenes={}, feed={}):
 
     page = browser.new_page(viewport={'width': 304, 'height': 100}, device_scale_factor=3)   # popup.css: 268 wide, and 18 either side
     page.add_init_script(POPUP % (SCENES['tune'][1], SCENES['tune'][2]))
-    page.goto((ROOT / 'src' / 'popup.html').as_uri())
+    page.goto((ROOT / 'src' / 'extension' / 'popup.html').as_uri())
     page.wait_for_function("document.getElementById('count').value !== '–'")
     shots['popup'] = page.screenshot(full_page=True)
     page.close()

@@ -1,5 +1,3 @@
 # Not part of the site (wrangler.jsonc publishes src/).
-/background.js
-/popup.*
-/sound.html
+/extension/
 /site/pond.webp

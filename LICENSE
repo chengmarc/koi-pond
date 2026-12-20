@@ -8,8 +8,8 @@ You may install Koi Pond from the Chrome Web Store or Microsoft Edge Add-ons and
 source here.
 
 Not covered by this notice, and under their own terms:
-- the fonts in src/fonts/, Shippori Mincho and DM Sans, under the SIL Open Font License 1.1: see
-  src/fonts/OFL-ShipporiMincho.txt and src/fonts/OFL-DMSans.txt;
+- the fonts in src/shared/fonts/, Shippori Mincho and DM Sans, under the SIL Open Font License 1.1: see
+  src/shared/fonts/OFL-ShipporiMincho.txt and src/shared/fonts/OFL-DMSans.txt;
 - the photograph of a koi pond in src/site/ (pond.webp and the pond-*.webp made from it), from Wikimedia Commons.
 
 Versions of Koi Pond published before this notice were dedicated to the public domain under CC0 1.0; that dedication

@@ -7,7 +7,7 @@
 (() => {
   if (window.__koi) return;
 
-  // The pictures in src/fish/ (packaging/paint_fish.py), and their sizes: 24 koi, and the parts they share.
+  // The pictures in src/shared/fish/ (packaging/paint_fish.py), and their sizes: 24 koi, and the parts they share.
   const KOI = 24;
   const SHARED = ['tail', 'fin', 'gloss', 'pellets'];
   const DRAGON = ['dragon', 'dragon-tail', 'dragon-fin'];   // the rare one: see background.js

@@ -1,17 +1,17 @@
 # Releasing the browser extension
 
 ```
-src/                the extension's own files, app-icon.svg, and the site's root
-  index.html        the website (koi-pond.chengmarc.com); build.py leaves it out
-  panel.css         the popup's look, shared by popup.html and the website's copy of the panel
-  fonts/            the fonts: Shippori Mincho (the panel and the website: its Latin, their Japanese, a bold 鯉) and DM Sans (the website)
-  site/             the website's own (site.css, site.js, pond photos, badges, social preview); build.py leaves it out
-  .assetsignore     keeps the extension's other files and the raw pond photo off the web
+src/                served at koi-pond.chengmarc.com
+  index.html        the website's entry
+  .assetsignore     keeps extension/ and the raw pond photo off the web
+  site/             the website's own: site.css, site.js, popup.js, pond photos, badges, social preview
+  shared/           used by both the extension and the site: panel.css, koi.js, sound.js, app-icon.svg, fish/, fonts/
+  extension/        the extension's own: background.js, popup.html, popup.css, popup.js, sound.html
 packaging/
   manifest.json     MV3 manifest (Chrome/Edge)
-  build.py          stages the package in build/ and zips it into dist/
-  paint_fish.py     paints src/fish/, the koi and their food, with paint_fish.js
-  render_icons.py   renders icons/ and Edge's store logo from src/app-icon.svg
+  build.py          stages src/extension/ and src/shared/ in build/ and zips it into dist/
+  paint_fish.py     paints src/shared/fish/, the koi and their food, with paint_fish.js
+  render_icons.py   renders icons/ and Edge's store logo from src/shared/app-icon.svg
   icons/            16/32/48/128 px
 promo/
   generator/        render.py renders every image below: the real koi.js on

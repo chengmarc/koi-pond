@@ -42,12 +42,12 @@
   // The extension plays sound.js on a hidden page of its own; here the page plays it.
   function playFound() {
     const script = document.createElement('script');
-    script.src = 'sound.js';
+    script.src = 'shared/sound.js';
     document.head.append(script);
   }
 
   async function readPicture(name) {
-    const bytes = new Uint8Array(await (await fetch(`fish/${name}.webp`)).arrayBuffer());
+    const bytes = new Uint8Array(await (await fetch(`shared/fish/${name}.webp`)).arrayBuffer());
     let text = '';
     for (let i = 0; i < bytes.length; i += 8192) text += String.fromCharCode(...bytes.subarray(i, i + 8192));
     return btoa(text);

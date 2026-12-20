@@ -4,7 +4,7 @@
 // second; when another tab comes to the front, the fish are taken from the old tab and
 // handed to the new one with the time they left, so they carry on mid-stroke.
 // popup.js turns them on and off, and sets how many and how big.
-const FILE = 'src/koi.js';
+const FILE = 'src/shared/koi.js';
 const SCRIPT_ID = 'koi';
 const SITES = { origins: ['*://*/*'] };
 
@@ -132,7 +132,7 @@ async function firstMeeting() {
 
 // A page may not play sound before it's clicked, and a worker can't at all: a hidden page of our own does.
 async function playFound() {
-  await chrome.offscreen.createDocument({ url: 'src/sound.html', reasons: ['AUDIO_PLAYBACK'], justification: 'Plays a short chime when the rare koi appears.' });
+  await chrome.offscreen.createDocument({ url: 'src/extension/sound.html', reasons: ['AUDIO_PLAYBACK'], justification: 'Plays a short chime when the rare koi appears.' });
   setTimeout(() => chrome.offscreen.closeDocument().catch(() => {}), 5000);
 }
 
@@ -229,7 +229,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
 // installed.
 async function readPicture(name) {
   if (!pictures.has(name)) {
-    const bytes = new Uint8Array(await (await fetch(chrome.runtime.getURL(`src/fish/${name}.webp`))).arrayBuffer());
+    const bytes = new Uint8Array(await (await fetch(chrome.runtime.getURL(`src/shared/fish/${name}.webp`))).arrayBuffer());
     let text = '';
     for (let i = 0; i < bytes.length; i += 8192) text += String.fromCharCode(...bytes.subarray(i, i + 8192));
     pictures.set(name, btoa(text));

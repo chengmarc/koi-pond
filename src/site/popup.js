@@ -1,4 +1,4 @@
-// The popup on this page, as src/popup.js is in the extension, but working on this page's fish directly. What the
+// The popup on this page, as src/extension/popup.js is in the extension, but working on this page's fish directly. What the
 // visitor chooses is kept for their next visit.
 (() => {
   const COUNT = { min: 3, max: 20 };

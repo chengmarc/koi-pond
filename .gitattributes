@@ -2,14 +2,14 @@
 # (they need Chromium). Never edit one by hand: change its source, rerun its
 # generator.
 
-# packaging/render_icons.py, from src/app-icon.svg
+# packaging/render_icons.py, from src/shared/app-icon.svg
 packaging/icons/*.png linguist-generated
 
 # promo/generator/render.py: the README's picture, and the site's link preview
 src/site/social-preview.png linguist-generated
 
 # packaging/paint_fish.py, with paint_fish.js
-src/fish/*.webp linguist-generated
+src/shared/fish/*.webp linguist-generated
 
 # promo/generator/pond.py, from src/site/pond.webp
 src/site/pond-*.webp linguist-generated

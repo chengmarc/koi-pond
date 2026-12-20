@@ -4,8 +4,8 @@
    Each section opens with a line of Japanese written top to bottom, a hairline beside it, then the English.
    Paper-white words; koi red for the seal and the accented words in the hero.
    Shippori Mincho (a Japanese mincho, SIL OFL) for what is read slowly; DM Sans for the rest. */
-/* Shippori Mincho is declared in src/panel.css, which the page loads first. */
-@font-face { font-family: 'DM Sans'; font-weight: 300 700; font-display: swap; src: url('../fonts/dm-sans-latin.woff2') format('woff2'); }
+/* Shippori Mincho is declared in src/shared/panel.css, which the page loads first. */
+@font-face { font-family: 'DM Sans'; font-weight: 300 700; font-display: swap; src: url('../shared/fonts/dm-sans-latin.woff2') format('woff2'); }
 
 :root {
   color-scheme: dark;
@@ -99,7 +99,7 @@ h2 { font-size: clamp(28px, 3vw, 38px); line-height: 1.25; }
 .dragon { margin-top: 28px; font-size: 15px; line-height: 1.7; color: var(--mist); }
 .dragon b { font: 500 18px/1 var(--serif); letter-spacing: .1em; color: var(--paper); margin-right: 12px; }
 
-/* ---------- the panel from the toolbar (src/panel.css draws it): a slip of paper on the water, right under the words
+/* ---------- the panel from the toolbar (src/shared/panel.css draws it): a slip of paper on the water, right under the words
    about it, with the note about the toolbar as its caption ---------- */
 .popup { width: 292px; margin-top: 30px; padding: 2px 18px; border-radius: 3px; background: rgba(242, 241, 235, .97);
          box-shadow: 0 0 0 1px rgba(201, 204, 195, .7), 0 14px 36px -16px rgba(0, 0, 0, .55); }

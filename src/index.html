@@ -9,7 +9,7 @@
 	<meta name="keywords" content="Koi Pond, koi, fish, koi pond, aquarium, virtual pet, desktop pet, fish for cats, browser extension, Chrome, Edge, open source">
 	<meta name="author" content="Marc Cheng">
 	<link rel="canonical" href="https://koi-pond.chengmarc.com/">
-	<link rel="icon" type="image/svg+xml" href="app-icon.svg">
+	<link rel="icon" type="image/svg+xml" href="shared/app-icon.svg">
 	<meta property="og:type" content="website">
 	<meta property="og:title" content="Koi Pond: Fish on Your Webpages">
 	<meta property="og:description" content="Koi fish that swim over the webpage you're on. Feed them, choose how many and how big, and take them with you from tab to tab.">
@@ -22,9 +22,9 @@
 	<meta name="twitter:site" content="@chengmarc_">
 	<link rel="preload" href="site/pond-2400.webp" as="image" type="image/webp" media="(min-width: 761px)">
 	<link rel="preload" href="site/pond-1200.webp" as="image" type="image/webp" media="(max-width: 760px)">
-	<link rel="preload" href="fonts/shippori-mincho-500-latin.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="preload" href="fonts/shippori-mincho-500-ja.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="panel.css">
+	<link rel="preload" href="shared/fonts/shippori-mincho-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="shared/fonts/shippori-mincho-500-ja.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="shared/panel.css">
 	<link rel="stylesheet" href="site/site.css">
 </head>
 <body>
@@ -35,7 +35,7 @@
 	     The page scrolls inside it and fades out at its lines; only the koi swim across them. -->
 	<div class="frame" aria-hidden="true"></div>
 	<header class="top">
-		<a class="mark" href="/"><img src="app-icon.svg" alt="" width="28" height="28"><span>Koi Pond</span></a>
+		<a class="mark" href="/"><img src="shared/app-icon.svg" alt="" width="28" height="28"><span>Koi Pond</span></a>
 		<p class="copy">© 2026 <a href="https://chengmarc.com/">chengmarc</a>. All rights reserved.</p>
 		<!-- What a footer would hold, up in the band: the copyright beside the name, the links on the right. Where there's
 		     no room, the footer at the end has them. -->
@@ -123,7 +123,7 @@
 					"description": "Koi fish that swim over the webpage you're on. Feed them, choose how many and how big, and take them with you from tab to tab.",
 					"applicationCategory": "BrowserApplication",
 					"operatingSystem": "Chrome, Edge",
-					"image": "https://koi-pond.chengmarc.com/app-icon.svg",
+					"image": "https://koi-pond.chengmarc.com/shared/app-icon.svg",
 					"screenshot": "https://koi-pond.chengmarc.com/site/social-preview.png",
 					"isAccessibleForFree": true,
 					"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -150,7 +150,7 @@
 
 	<!-- site.js plays the extension's part, so it comes first; koi.js is the extension's own. -->
 	<script src="site/site.js"></script>
-	<script src="koi.js"></script>
+	<script src="shared/koi.js"></script>
 	<script src="site/popup.js"></script>
 </body>
 </html>
