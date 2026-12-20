@@ -36,20 +36,7 @@ p  { color: var(--mist); line-height: 1.5; text-wrap: pretty; }
 .col .words { padding-left: 28px; }
 .col p { margin-top: 12px; font-size: 21px; }
 
-/* A browser window, sized by --w; everything in it follows. The page is 1280 wide, as captured. */
-.window { position: absolute; width: var(--w); font-size: calc(var(--w) / 1280); border-radius: 14em; overflow: hidden; background: #f7f6f1;
+/* The captured page, sized by --w (browser.js): a sheet with soft corners. The page is 1280 wide, as captured. */
+.window { position: absolute; width: var(--w); font-size: calc(var(--w) / 1280); border-radius: 10em; overflow: hidden; background: #f7f6f1;
           box-shadow: 0 0 0 1px rgba(0, 0, 0, .22), 0 10px 24px rgba(0, 0, 0, .28), 0 28px 80px rgba(0, 0, 0, .5); text-shadow: none; }
-.tabs { display: flex; align-items: flex-end; gap: 4em; height: 46em; padding: 0 18em; background: #e3e2da; }
-.tabs span { width: 220em; height: 36em; border-radius: 12em 12em 0 0; display: flex; align-items: center; gap: 10em; padding: 0 16em; background: #f7f6f1; color: #3b423f; }
-.tabs img { width: 16em; height: 16em; }
-.tabs b { font-size: 14em; font-weight: 500; }
-.tabs em { margin-left: auto; font: 400 17em/1 'DM Sans'; color: #7d847f; }
-.tabs i { align-self: center; font: 400 22em/1 'DM Sans'; padding-left: .4em; color: #6b726d; }
-.bar { display: flex; align-items: center; gap: 16em; height: 52em; padding: 0 20em; }
-.bar svg { width: 20em; height: 20em; fill: none; stroke: #6b726d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.bar .address { flex: 1; height: 34em; border-radius: 34em; background: #ebeae3; display: flex; align-items: center; padding: 0 16em; gap: 10em; color: #3b423f; }
-.bar .address svg { width: 14em; height: 14em; } .bar .address span { font-size: 15em; }
-.bar img { width: 32em; height: 32em; }
 .window .page { display: block; width: 100%; }
-/* Only the page (Edge Add-ons, browser.js): a sheet with soft corners. */
-.window.bare { border-radius: 10em; }

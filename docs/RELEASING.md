@@ -17,7 +17,7 @@ packaging/
   icons/            16/32/48/128 px
 promo/
   generator/        render.py renders every image below: the real koi.js on
-                    Google's home page, opened live, laid out by
+                    page.html, a page of our own, laid out by
                     shots.html, promo.html and portfolio.html
                     pond.py makes the website's src/site/pond-*.webp from
                     src/site/pond.webp, the photo behind them all
@@ -27,8 +27,8 @@ promo/
     LISTING.md      every store dashboard field, per store
     PRIVACY.md      privacy policy (linked from the store listings)
   out/              generated images; not in git
-    chrome/         the Chrome Web Store's screenshots and promo tiles: koi on Google's home page
-    edge/           Edge Add-ons': koi on page.html, ours, with no browser around it; and logo-300x300.png
+    store/          both stores' screenshots and tiles: koi on page.html, ours, with no browser around it; and
+                    Edge's logo-300x300.png
     social-preview.png  uploaded in the repo's Settings
     portfolio.png   a square tile for a job profile's portfolio
     video/          koi-pond.mp4, the site in use, and poster.png, one frame of it

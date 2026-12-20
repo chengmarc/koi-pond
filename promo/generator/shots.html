@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- The stores' screenshots: render.py loads this page at 1280 x 800, once per shot, named by the query string, and puts
-     its captures of Google's home page (and popup.html) into the <img>s by their data-capture. -->
+     its captures of page.html (and popup.html) into the <img>s by their data-capture. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -19,9 +19,9 @@
 <script src="browser.js"></script>
 <script>
 const SHOTS = {
-  pond: ['どのページにも、鯉の池を。', 'Koi fish on your webpages', 'They swim over the page you have open, and leave it just as it is.', browserWindow('pond')],
-  feed: ['餌を、ひとつまみ。', 'Click to feed them', 'Click an empty spot to drop a pinch of food, and they come for it.', browserWindow('feed')],
-  tune: ['数と、大きさ。', 'Choose how many and how big', 'From 3 fish to 20, and from very small to very big.', browserWindow('tune') + '<img class="popup" data-capture="popup">'],
+  pond: ['どのページにも、鯉の池を。', 'Koi fish on your webpages', 'They swim over the page you have open, and leave it just as it is.', sheet('pond')],
+  feed: ['餌を、ひとつまみ。', 'Click to feed them', 'Click an empty spot to drop a pinch of food, and they come for it.', sheet('feed')],
+  tune: ['数と、大きさ。', 'Choose how many and how big', 'From 3 fish to 20, and from very small to very big.', sheet('tune') + '<img class="popup" data-capture="popup">'],
 };
 const name = layoutName('pond'), [jp, title, line, stage] = SHOTS[name];
 document.body.insertAdjacentHTML('afterbegin', `${stage}
