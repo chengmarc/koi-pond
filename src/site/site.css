@@ -2,7 +2,7 @@
    The pond photo lies still behind everything. Over it, a frame of hairlines: round the window, under the header band,
    and beside the right-hand rail. The page scrolls inside the frame and fades out at its lines; only the koi cross them.
    Each section opens with a line of Japanese written top to bottom, a hairline beside it, then the English.
-   Paper-white words; koi red only for the seal and the thing to press.
+   Paper-white words; koi red for the seal and the accented words in the hero.
    Shippori Mincho (a Japanese mincho, SIL OFL) for what is read slowly; DM Sans for the rest. */
 /* Shippori Mincho is declared in src/panel.css, which the page loads first. */
 @font-face { font-family: 'DM Sans'; font-weight: 300 700; font-display: swap; src: url('../fonts/dm-sans-latin.woff2') format('woff2'); }
@@ -86,15 +86,14 @@ main > section { min-height: calc(100svh - 2 * var(--inset) - var(--band) - 2px)
 .words { padding-left: 42px; max-width: calc(34rem + 42px); }
 
 h1 { font-size: clamp(36px, 4.4vw, 60px); line-height: 1.18; letter-spacing: -.01em; }
+.hero .acc { color: var(--koi); font-weight: 700; }
 h2 { font-size: clamp(28px, 3vw, 38px); line-height: 1.25; }
 .lede { margin-top: 22px; font-size: 19px; color: var(--mist); }
-.act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 40px; }
-/* The one thing to press, in koi red: square-cornered and solid, like the seal. */
-.add { display: inline-flex; align-items: center; height: 54px; padding: 0 30px; border-radius: 3px; background: var(--koi); color: #fff;
-       font: 500 17px/1 var(--sans); letter-spacing: .015em; text-decoration: none; text-shadow: none;
-       box-shadow: 0 10px 30px -10px rgba(194, 61, 27, .6); transition: background .2s; }
-.add:hover { background: #d4471f; }
-.act-note { font-size: 15px; color: var(--mist); }
+.act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 40px; }
+/* The store badges, in their neutral dress: the same ones as the README's. */
+.store { display: block; border-radius: 10px; transition: transform .2s ease; }
+.store:hover { transform: translateY(-2px); }
+.store img { display: block; height: 50px; width: auto; }
 /* What Chrome is about to say, answered before it says it. */
 .ask { margin-top: 28px; font-size: 14px; line-height: 1.65; color: var(--mist); }
 .dragon { margin-top: 28px; font-size: 15px; line-height: 1.7; color: var(--mist); }
@@ -128,4 +127,4 @@ footer p:last-child { display: flex; flex-wrap: wrap; gap: 6px 22px; }
   .popup { width: 100%; max-width: 320px; }
   .lede { font-size: 18px; }
 }
-@media (prefers-reduced-motion: reduce) { .add { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .store { transition: none !important; } }

@@ -54,5 +54,5 @@ Try the toolbar popup, Alt+Shift+K, Chrome's permission prompt and switching tab
 ## To fill in
 
 - [ ] Store listing: the translations
-- [ ] README header: store badges in `docs/badges/`, once it is in the stores
+- [ ] README header: store badges in `src/site/badges/`, once it is in the stores
 - [ ] Firefox build
