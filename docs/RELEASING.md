@@ -21,6 +21,8 @@ promo/
                     shots.html, promo.html and portfolio.html
                     pond.py makes the website's src/site/pond-*.webp from
                     src/site/pond.webp, the photo behind them all
+                    video.py records the site in use, the same frames every run
+
   listing/
     LISTING.md      every store dashboard field, per store
     PRIVACY.md      privacy policy (linked from the store listings)
@@ -29,6 +31,7 @@ promo/
     edge/           Edge Add-ons': koi on page.html, ours, with no browser around it; and logo-300x300.png
     social-preview.png  uploaded in the repo's Settings
     portfolio.png   a square tile for a job profile's portfolio
+    video/          koi-pond.mp4, the site in use, and poster.png, one frame of it
 docs/RELEASING.md        this file
 src/site/social-preview.png  the social preview again, for the README and the site's link preview
 ```
