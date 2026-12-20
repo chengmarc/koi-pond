@@ -3,15 +3,16 @@
 ```
 src/                served at koi-pond.chengmarc.com
   index.html        the website's entry
+  app-icon.svg      the koi icon, shared by the site, README, promo and icon renderer
   .assetsignore     keeps extension/ and the raw pond photo off the web
   site/             the website's own: site.css, site.js, popup.js, pond photos, badges, social preview
-  shared/           used by both the extension and the site: panel.css, koi.js, sound.js, app-icon.svg, fish/, fonts/
+  shared/           used by both the extension and the site: panel.css, koi.js, sound.js, fish/, fonts/
   extension/        the extension's own: background.js, popup.html, popup.css, popup.js, sound.html
 packaging/
   manifest.json     MV3 manifest (Chrome/Edge)
   build.py          stages src/extension/ and src/shared/ in build/ and zips it into dist/
   paint_fish.py     paints src/shared/fish/, the koi and their food, with paint_fish.js
-  render_icons.py   renders icons/ and Edge's store logo from src/shared/app-icon.svg
+  render_icons.py   renders icons/ and Edge's store logo from src/app-icon.svg
   icons/            16/32/48/128 px
 promo/
   generator/        render.py renders every image below: the real koi.js on
