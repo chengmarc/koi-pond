@@ -7,7 +7,7 @@
 
   <h1>Koi Pond - Fish on Your Webpages</h1>
 
-  <img src="docs/social-preview.png">
+  <img src="src/site/social-preview.png">
 
 </div>
 

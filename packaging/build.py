@@ -1,5 +1,5 @@
 """Package src/ as a browser extension: add the manifest and icons, then zip.
-src/site/ is left out: it is the website's own (index.html), not the extension's.
+src/index.html and src/site/ are left out: they are the website's own, not the extension's.
 
     dist/koi-pond-chrome-<ver>.zip      Chrome Web Store + Edge Add-ons
 
@@ -23,7 +23,9 @@ def stage(target: str, manifest: dict) -> Path:
     out = BUILD / target
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
-    shutil.copytree(ROOT / 'src', out / 'src', ignore=lambda folder, names: ['site'] if Path(folder) == ROOT / 'src' else [])
+    shutil.copytree(ROOT / 'src', out / 'src',
+                    ignore=lambda folder, names: [n for n in ('index.html', 'site', '.assetsignore') if n in names]
+                    if Path(folder) == ROOT / 'src' else [])
     shutil.copytree(PACKAGING / 'icons', out / 'icons')
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     return out

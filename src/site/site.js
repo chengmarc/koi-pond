@@ -1,4 +1,4 @@
-// The extension's part, for this page: src/koi.js runs here as it does in the extension, and asks src/background.js
+// The extension's part, for this page: koi.js runs here as it does in the extension, and asks background.js
 // for what it can't do itself. Here this file answers, as background.js would: the pictures of the fish are this
 // site's own files, and the dragon koi comes and is celebrated by the same rules, kept in this browser's storage.
 // Nothing else koi.js says needs an answer: this page has one pond and nowhere to hand it on to.
@@ -39,15 +39,15 @@
     return !met;
   }
 
-  // The extension plays src/sound.js on a hidden page of its own; here the page plays it.
+  // The extension plays sound.js on a hidden page of its own; here the page plays it.
   function playFound() {
     const script = document.createElement('script');
-    script.src = 'src/sound.js';
+    script.src = 'sound.js';
     document.head.append(script);
   }
 
   async function readPicture(name) {
-    const bytes = new Uint8Array(await (await fetch(`src/fish/${name}.webp`)).arrayBuffer());
+    const bytes = new Uint8Array(await (await fetch(`fish/${name}.webp`)).arrayBuffer());
     let text = '';
     for (let i = 0; i < bytes.length; i += 8192) text += String.fromCharCode(...bytes.subarray(i, i + 8192));
     return btoa(text);

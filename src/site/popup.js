@@ -6,7 +6,7 @@
   const KEPT = 'koi-pond';
 
   const $ = (id) => document.getElementById(id);
-  const dots = [...document.querySelectorAll('#sizes button')];   // one per size, in SIZES' order (index.html)
+  const dots = [...document.querySelectorAll('#sizes button')];   // one per size, in SIZES' order (src/index.html)
   const koi = window.__koi;
   let kept = {};
   try { kept = JSON.parse(localStorage.getItem(KEPT)) || {}; } catch { /* nothing kept, or no storage */ }

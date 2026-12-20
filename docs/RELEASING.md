@@ -1,10 +1,12 @@
 # Releasing the browser extension
 
 ```
-src/                the extension's own files, and app-icon.svg
+src/                the extension's own files, app-icon.svg, and the site's root
+  index.html        the website (koi-pond.chengmarc.com); build.py leaves it out
   panel.css         the popup's look, shared by popup.html and the website's copy of the panel
   fonts/            the fonts: Shippori Mincho (the panel and the website: its Latin, their Japanese, a bold 鯉) and DM Sans (the website)
-  site/             the website's own (index.html, koi-pond.chengmarc.com); build.py leaves it out
+  site/             the website's own (site.css, site.js, pond photos, badges, social preview); build.py leaves it out
+  .assetsignore     keeps the extension's other files and the raw pond photo off the web
 packaging/
   manifest.json     MV3 manifest (Chrome/Edge)
   build.py          stages the package in build/ and zips it into dist/
@@ -25,7 +27,8 @@ promo/
     edge/           Edge Add-ons': koi on page.html, ours, with no browser around it; and logo-300x300.png
     social-preview.png  uploaded in the repo's Settings
     portfolio.png   a square tile for a job profile's portfolio
-docs/social-preview.png  the social preview again, for the README and the site's link preview
+docs/RELEASING.md        this file
+src/site/social-preview.png  the social preview again, for the README and the site's link preview
 ```
 
 ## Build

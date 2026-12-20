@@ -15,7 +15,7 @@ browsers", and its content must be our own or licensed; reviewers are said to re
 And
     promo/out/social-preview.png             GitHub's preview of the repository, uploaded in its Settings
     promo/out/portfolio.png                  1080x1080, a tile for a job profile's portfolio
-and copies the social preview into docs/, which git keeps: the README shows it, and the site as its link preview.
+and copies the social preview into src/site/, which git keeps: the README shows it, and the site as its link preview.
 
 The fish are real: src/koi.js runs on the page. Google's is opened live, so this
 needs the network. Look at the result: on some days Google has a drawing in
@@ -27,7 +27,7 @@ is src/popup.html, with the extension's answers stubbed.
 
 Behind the designs is src/site/pond.webp (brand.css), the site's pond too. To try another photo:
     python promo/generator/render.py path/to/photo.jpg
-writes the same images into promo/out/<the photo's name>/, and leaves docs/ alone.
+writes the same images into promo/out/<the photo's name>/, and leaves src/site/ alone.
 
 Run from anywhere. Set CHROMIUM_PATH to use a Chromium other than Playwright's.
 """
@@ -42,7 +42,7 @@ from playwright.sync_api import sync_playwright
 GENERATOR = Path(__file__).resolve().parent
 ROOT = GENERATOR.parents[1]
 KOI = (ROOT / 'src' / 'koi.js').read_text(encoding='utf-8')
-SOCIAL_IMAGE = ROOT / 'docs' / 'social-preview.png'   # the README's picture, and the site's link preview (og:image)
+SOCIAL_IMAGE = ROOT / 'src' / 'site' / 'social-preview.png'   # the README's picture, and the site's link preview (og:image)
 
 GOOGLE = 'https://www.google.com/?hl=en&gl=us'
 OWN_PAGE = (GENERATOR / 'page.html').as_uri()

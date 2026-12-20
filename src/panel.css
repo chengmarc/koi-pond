@@ -1,5 +1,5 @@
 /* The panel: how many koi, how big, on or off. One look for the extension's popup (popup.html) and the site's copy of
-   it (index.html), so this file is shared by both.
+   it (src/index.html), so this file is shared by both.
    Paper, ink and koi red, as on the site. The count is turned with two hairline stones; the size is five ink dots,
    small to big, the chosen one filled; on and off is 入／切, the words on a Japanese light switch: 入 pressed in koi
    red when on, 切 in ink when off.
