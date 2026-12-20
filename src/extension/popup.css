@@ -2,3 +2,11 @@
 body { width: 268px; margin: 0; padding: 4px 18px 6px; background: var(--paper); }
 #note { margin: 4px 0 8px; padding-top: 10px; border-top: 1px solid #dcdcd2; color: var(--quiet); font-size: 12px; line-height: 1.4; }
 #note:empty { display: none; }
+/* In Japanese the label is already the Japanese word, so the small one beside it would only repeat it. */
+:root:lang(ja) .label .kanji { display: none; }
+/* The panel stays in Shippori Mincho, which has Latin, the digits and the Japanese it was drawn with (入／切 and the small
+   kanji included). Only the translated words go to a serif the system has, for the script Shippori lacks: Chinese
+   would otherwise mix in Japanese-drawn characters, and Russian would fall to whatever has Cyrillic. */
+:root:lang(zh-CN) :is(.label > [data-i18n], #state) { font-family: 'Songti SC', 'STSong', 'SimSun', 'Noto Serif SC', serif; }
+:root:lang(ja) :is(.label > [data-i18n], #state) { font-family: 'Shippori Mincho', 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif; }
+:root:lang(ru) :is(.label > [data-i18n], #state) { font-family: Georgia, 'Times New Roman', serif; }

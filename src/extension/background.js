@@ -4,7 +4,7 @@
 // second; when another tab comes to the front, the fish are taken from the old tab and
 // handed to the new one with the time they left, so they carry on mid-stroke.
 // popup.js turns them on and off, and sets how many and how big.
-const FILE = 'src/shared/koi.js';
+const FILES = ['src/extension/i18n.js', 'src/shared/koi.js'];   // the banner's words, then the fish
 const SCRIPT_ID = 'koi';
 const SITES = { origins: ['*://*/*'] };
 
@@ -58,7 +58,7 @@ async function release(pond, tabId) {
     return true;
   }, pond.id, pond.state, zoom, extra);
   if (!(await enter())) {
-    await chrome.scripting.executeScript({ target: { tabId }, files: [FILE], injectImmediately: true });
+    await chrome.scripting.executeScript({ target: { tabId }, files: FILES, injectImmediately: true });
     await enter();
   }
   pond.tabId = tabId;
@@ -93,7 +93,7 @@ async function watchNewPages() {
   const wanted = ponds.size > 0 && (await chrome.permissions.contains(SITES));
   if (wanted && !there) {
     await chrome.scripting.registerContentScripts([{
-      id: SCRIPT_ID, js: [FILE], matches: SITES.origins, runAt: 'document_start', persistAcrossSessions: false,
+      id: SCRIPT_ID, js: FILES, matches: SITES.origins, runAt: 'document_start', persistAcrossSessions: false,
     }]);
   } else if (!wanted && there) {
     await chrome.scripting.unregisterContentScripts({ ids: [SCRIPT_ID] });

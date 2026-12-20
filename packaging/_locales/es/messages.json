@@ -1,0 +1,18 @@
+{
+  "appName": {
+    "message": "Koi Pond: peces en tus páginas web",
+    "description": "The extension's name: the brand, then what it is. At most 75 characters."
+  },
+  "appShortName": {
+    "message": "Koi Pond",
+    "description": "Where the name has to be short; the brand alone, the same in every language."
+  },
+  "appDescription": {
+    "message": "Peces koi que nadan sobre la página abierta. Dales de comer, elige cuántos y de qué tamaño, y llévalos de pestaña en pestaña.",
+    "description": "The store summary and the extensions page's description; at most 132 characters."
+  },
+  "toggleCommand": {
+    "message": "Activar o desactivar los koi",
+    "description": "The keyboard shortcut's description, in the browser's shortcut settings."
+  }
+}

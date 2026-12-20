@@ -1,0 +1,18 @@
+{
+  "appName": {
+    "message": "Koi Pond : des poissons sur vos pages web",
+    "description": "The extension's name: the brand, then what it is. At most 75 characters."
+  },
+  "appShortName": {
+    "message": "Koi Pond",
+    "description": "Where the name has to be short; the brand alone, the same in every language."
+  },
+  "appDescription": {
+    "message": "Des koïs qui nagent sur la page web ouverte. Nourrissez-les, choisissez leur nombre et leur taille, emmenez-les d’onglet en onglet.",
+    "description": "The store summary and the extensions page's description; at most 132 characters."
+  },
+  "toggleCommand": {
+    "message": "Activer ou désactiver les koïs",
+    "description": "The keyboard shortcut's description, in the browser's shortcut settings."
+  }
+}

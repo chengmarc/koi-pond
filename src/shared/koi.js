@@ -485,9 +485,11 @@
     m.translate(64, 64); m.rotate(Math.PI * 0.75);
     if (body) m.drawImage(body, -60, -14, 126, 28);
     const words = document.createElement('div'), title = document.createElement('div'), line = document.createElement('div');
-    title.textContent = 'Congratulations! You found the dragon koi';
+    // In the browser's language from i18n.js, which the extension loads first; the site doesn't, so English there.
+    const say = (key, english) => window.__koiText?.t(key) ?? english;
+    title.textContent = say('dragon.title', 'Congratulations! You found the dragon koi');
     Object.assign(title.style, { fontSize: '19px', fontWeight: '700', color: '#ffd56b' });
-    line.textContent = 'Only 1 in 20 computers has one, and it comes and goes.';
+    line.textContent = say('dragon.line', 'Only 1 in 20 computers has one, and it comes and goes.');
     words.append(title, line);
     banner.append(medal, words);
     st.root.append(banner);

@@ -4,21 +4,23 @@
 <title>Koi Pond</title>
 <link rel="stylesheet" href="../shared/panel.css">
 <link rel="stylesheet" href="popup.css">
+<script src="i18n.js"></script>
 <body class="panel">
-  <div class="row" role="group" aria-label="Number of fish">
-    <span class="label">Fish <span lang="ja">数</span></span>
-    <button class="stone" id="fewer" aria-label="Fewer fish">−</button>
+  <!-- The words are i18n.js's: each names its key in data-i18n (text) or data-i18n-aria (aria-label). -->
+  <div class="row" role="group" aria-label="Number of fish" data-i18n-aria="fish.group">
+    <span class="label"><span data-i18n="fish">Fish</span> <span lang="ja" class="kanji">数</span></span>
+    <button class="stone" id="fewer" aria-label="Fewer fish" data-i18n-aria="fish.fewer">−</button>
     <output id="count">–</output>
-    <button class="stone" id="more" aria-label="More fish">+</button>
+    <button class="stone" id="more" aria-label="More fish" data-i18n-aria="fish.more">+</button>
   </div>
-  <div class="row" role="radiogroup" aria-label="Size of the fish">
-    <span class="label">Size <span lang="ja">大きさ</span></span>
+  <div class="row" role="radiogroup" aria-label="Size of the fish" data-i18n-aria="size.group">
+    <span class="label"><span data-i18n="size">Size</span> <span lang="ja" class="kanji">大きさ</span></span>
     <span class="dots" id="sizes">
-      <button role="radio" aria-label="Very small" style="--d: 6px"></button>
-      <button role="radio" aria-label="Small" style="--d: 9px"></button>
-      <button role="radio" aria-label="Medium" style="--d: 12px"></button>
-      <button role="radio" aria-label="Big" style="--d: 16px"></button>
-      <button role="radio" aria-label="Very big" style="--d: 21px"></button>
+      <button role="radio" aria-label="Very small" data-i18n-aria="size.0" style="--d: 6px"></button>
+      <button role="radio" aria-label="Small" data-i18n-aria="size.1" style="--d: 9px"></button>
+      <button role="radio" aria-label="Medium" data-i18n-aria="size.2" style="--d: 12px"></button>
+      <button role="radio" aria-label="Big" data-i18n-aria="size.3" style="--d: 16px"></button>
+      <button role="radio" aria-label="Very big" data-i18n-aria="size.4" style="--d: 21px"></button>
     </span>
   </div>
   <div class="row">

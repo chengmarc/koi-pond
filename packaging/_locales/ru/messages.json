@@ -1,0 +1,18 @@
+{
+  "appName": {
+    "message": "Koi Pond: рыбки на ваших веб-страницах",
+    "description": "The extension's name: the brand, then what it is. At most 75 characters."
+  },
+  "appShortName": {
+    "message": "Koi Pond",
+    "description": "Where the name has to be short; the brand alone, the same in every language."
+  },
+  "appDescription": {
+    "message": "Карпы кои плавают поверх открытой страницы. Кормите их, выбирайте, сколько их и какого размера, и берите из вкладки во вкладку.",
+    "description": "The store summary and the extensions page's description; at most 132 characters."
+  },
+  "toggleCommand": {
+    "message": "Включить или выключить карпов",
+    "description": "The keyboard shortcut's description, in the browser's shortcut settings."
+  }
+}

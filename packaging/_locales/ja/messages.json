@@ -1,0 +1,18 @@
+{
+  "appName": {
+    "message": "Koi Pond：ウェブページを泳ぐ鯉",
+    "description": "The extension's name: the brand, then what it is. At most 75 characters."
+  },
+  "appShortName": {
+    "message": "Koi Pond",
+    "description": "Where the name has to be short; the brand alone, the same in every language."
+  },
+  "appDescription": {
+    "message": "開いているウェブページの上を鯉が泳ぎます。えさをあげたり、数や大きさを選んだり、タブからタブへ連れて行ったりできます。",
+    "description": "The store summary and the extensions page's description; at most 132 characters."
+  },
+  "toggleCommand": {
+    "message": "鯉のオン／オフを切り替える",
+    "description": "The keyboard shortcut's description, in the browser's shortcut settings."
+  }
+}

@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Koi Pond: Fish on Your Webpages",
-  "short_name": "Koi Pond",
-  "version": "1.0.1",
-  "description": "Koi fish that swim over the webpage you're on. Feed them, choose how many and how big, and take them with you from tab to tab.",
+  "name": "__MSG_appName__",
+  "short_name": "__MSG_appShortName__",
+  "version": "1.1.0",
+  "description": "__MSG_appDescription__",
+  "default_locale": "en",
   "homepage_url": "https://koi-pond.chengmarc.com/",
   "icons": {
     "16": "icons/icon-16.png",
@@ -38,7 +39,7 @@
       "suggested_key": {
         "default": "Alt+Shift+K"
       },
-      "description": "Turn the koi on or off"
+      "description": "__MSG_toggleCommand__"
     }
   }
 }

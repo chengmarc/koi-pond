@@ -1,5 +1,5 @@
 """Package the extension (src/extension/ and src/shared/) as a browser extension:
-add the manifest and icons, then zip. src/index.html and src/site/ are the
+add the manifest, its translations (_locales/) and icons, then zip. src/index.html and src/site/ are the
 website's own (koi-pond.chengmarc.com) and are not packaged.
 
     dist/koi-pond-chrome-<ver>.zip      Chrome Web Store + Edge Add-ons
@@ -10,6 +10,7 @@ unpacked" testing.
 Run from anywhere:  python packaging/build.py
 """
 import json
+import re
 import shutil
 import zipfile
 from pathlib import Path
@@ -18,6 +19,28 @@ PACKAGING = Path(__file__).resolve().parent
 ROOT = PACKAGING.parent
 DIST = ROOT / 'dist'
 BUILD = ROOT / 'build'
+# The name, description and shortcut in each language src/extension/i18n.js has. The
+# stores list a package's languages from this folder, not from i18n.js.
+LOCALES = PACKAGING / '_locales'
+LIMITS = {'appName': 75, 'appShortName': 12, 'appDescription': 132}   # Chrome's, which the stores enforce
+
+
+def check_locales() -> None:
+    """Every language in i18n.js has its _locales/ entry, with every message, each within its limit."""
+    text = (ROOT / 'src' / 'extension' / 'i18n.js').read_text(encoding='utf-8')
+    spoken = re.findall(r"^    '([\w-]+)': \{", text, re.M)
+    have = {d.name for d in LOCALES.iterdir() if d.is_dir()}
+    missing = [code for code in spoken if code.replace('-', '_') not in have]
+    if missing:
+        raise SystemExit(f'i18n.js speaks {missing} but packaging/_locales/ has no folder for them')
+    keys = set(json.loads((LOCALES / 'en' / 'messages.json').read_text(encoding='utf-8')))
+    for folder in sorted(LOCALES.iterdir()):
+        messages = json.loads((folder / 'messages.json').read_text(encoding='utf-8'))
+        if set(messages) != keys:
+            raise SystemExit(f'_locales/{folder.name} has {sorted(set(messages))}, en has {sorted(keys)}')
+        for key, limit in LIMITS.items():
+            if len(messages[key]['message']) > limit:
+                raise SystemExit(f'_locales/{folder.name}: {key} is over {limit} characters')
 
 
 def stage(target: str, manifest: dict) -> Path:
@@ -28,6 +51,7 @@ def stage(target: str, manifest: dict) -> Path:
     shutil.copytree(ROOT / 'src' / 'shared', out / 'src' / 'shared')
     shutil.copytree(ROOT / 'src' / 'extension', out / 'src' / 'extension')
     shutil.copytree(PACKAGING / 'icons', out / 'icons')
+    shutil.copytree(LOCALES, out / '_locales')
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     return out
 
@@ -47,6 +71,7 @@ def main() -> None:
     version = base['version']
     # Firefox would be a second target: its manifest needs background.scripts
     # in place of service_worker, and a gecko ID.
+    check_locales()
     targets = {'chrome': base}
     for target, manifest in targets.items():
         folder = stage(target, manifest)
