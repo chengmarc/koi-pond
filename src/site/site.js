@@ -67,5 +67,10 @@
     },
   };
 
+  // A phone gets a page about the extension, not a pond to play with (site.css): the koi swim, but a tap doesn't
+  // feed them. This runs before koi.js puts its own listener on the window, so it can stop the tap reaching it.
+  const phone = matchMedia('(max-width: 760px)');
+  addEventListener('click', (e) => { if (phone.matches) e.stopImmediatePropagation(); }, true);
+
   window.__koiSite = { dragonComes };
 })();

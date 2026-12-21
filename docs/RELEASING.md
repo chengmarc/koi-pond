@@ -1,17 +1,20 @@
 # Releasing the browser extension
 
 ```
-src/                served at koi-pond.chengmarc.com
-  index.html        the website's entry
+src/
+  index.html        the website's page, in English; packaging/build_site.py writes it in every language
   app-icon.svg      the koi icon, shared by the site, README, promo and icon renderer
-  .assetsignore     keeps extension/ and the raw pond photo off the web
-  site/             the website's own: site.css, site.js, popup.js, pond photos, badges, social preview
+  robots.txt        the website's
+  site/             the website's own: site.css, site.js, popup.js, i18n.json (its words in the other languages),
+                    pond photos, badges, social preview
   shared/           used by both the extension and the site: panel.css, koi.js, sound.js, fish/, fonts/
   extension/        the extension's own: background.js, popup.html, popup.css, popup.js, i18n.js (its words, in eight languages), sound.html
 packaging/
   manifest.json     MV3 manifest (Chrome/Edge)
   _locales/         the name, description and shortcut in each language src/extension/i18n.js has; the stores list languages from it
   build.py          stages src/extension/ and src/shared/ in build/ and zips it into dist/
+  build_site.py     builds the website into dist/site/ (koi-pond.chengmarc.com): a page per language, the
+                    sitemap, and only the files the site uses; Workers Builds runs it before each deploy
   paint_fish.py     paints src/shared/fish/, the koi and their food, with paint_fish.js
   render_icons.py   renders icons/ and Edge's store logo from src/app-icon.svg
   icons/            16/32/48/128 px

@@ -1,14 +1,16 @@
 // Koi Pond's own page on Cloudflare: a Worker that only serves the files in
-// src/ (static assets, no script), at koi-pond.chengmarc.com. Deploy with
-// `npx wrangler deploy`; connected to Workers Builds (no build command, deploy
-// command `npx wrangler deploy`, root /) it deploys on every push to main.
-// The page is a live demo: it runs the extension's own shared/koi.js and
-// shared/fish/, so those are served with site/. src/.assetsignore keeps
-// extension/ and the raw pond photo off the web.
+// dist/site/ (static assets, no script), at koi-pond.chengmarc.com.
+// packaging/build_site.py builds dist/site/ from src/: the page in each
+// language, the sitemap, and only the files the site uses (the page is a live
+// demo, so it has the extension's own shared/koi.js and shared/fish/, but not
+// extension/ or the raw pond photo). Not kept in git. Workers Builds deploys on
+// every push to main (build command `python3 packaging/build_site.py`, deploy
+// command `npx wrangler deploy`, root /); running those two by hand does the
+// same.
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "koi-pond",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "src" },
+  "assets": { "directory": "dist/site" },
   "routes": [{ "pattern": "koi-pond.chengmarc.com", "custom_domain": true }]
 }

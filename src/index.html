@@ -36,13 +36,16 @@
 	<div class="frame" aria-hidden="true"></div>
 	<header class="top">
 		<a class="mark" href="/"><img src="app-icon.svg" alt="" width="28" height="28"><span>Koi Pond</span></a>
-		<p class="copy">© 2026 <a href="https://chengmarc.com/">chengmarc</a>. All rights reserved.</p>
+		<p class="copy">© 2026 <a href="https://chengmarc.com/">chengmarc</a>. <span data-i18n="site.rights">All rights reserved.</span></p>
 		<!-- What a footer would hold, up in the band: the copyright beside the name, the links on the right. Where there's
-		     no room, the footer at the end has them. -->
-		<nav class="meta" aria-label="About this site">
-			<a href="https://github.com/chengmarc/koi-pond/blob/main/promo/listing/PRIVACY.md">Privacy policy</a>
-			<a href="https://github.com/chengmarc/koi-pond/issues">Report a problem</a>
-			<a href="https://commons.wikimedia.org/">Photo: Wikimedia Commons</a>
+		     no room, the footer at the end has them.
+		     Every English word a visitor reads names its key: data-i18n (text), data-i18n-html (text with markup),
+		     data-i18n-<attribute> (that attribute, aria for aria-label). packaging/build_site.py fills them in for each
+		     language's page, from src/site/i18n.json and the extension's src/extension/i18n.js. -->
+		<nav class="meta" aria-label="About this site" data-i18n-aria="site.nav">
+			<a href="https://github.com/chengmarc/koi-pond/blob/main/promo/listing/PRIVACY.md" data-i18n="site.privacy">Privacy policy</a>
+			<a href="https://github.com/chengmarc/koi-pond/issues" data-i18n="site.report">Report a problem</a>
+			<a href="https://commons.wikimedia.org/" data-i18n="site.photo">Photo: Wikimedia Commons</a>
 		</nav>
 	</header>
 	<div class="rail" aria-hidden="true"><p lang="ja">鯉の池</p><span class="seal" lang="ja">鯉</span></div>
@@ -52,54 +55,57 @@
 			<section class="hero">
 				<p class="v" lang="ja">どのページにも、鯉の池を。</p>
 				<div class="words">
-					<h1><span class="acc">Koi</span> that swim over every page you open.</h1>
-					<p class="lede">They’re here now. <span class="acc">Click anywhere</span> empty to feed them.</p>
+					<h1 data-i18n-html="hero.title"><span class="acc">Koi</span> that swim over every page you open.</h1>
+					<p class="lede not-phone" data-i18n-html="hero.lede">They’re here now. <span class="acc">Click anywhere</span> empty to feed them.</p>
+					<!-- A phone gets a page about the extension, not a pond to play with: the koi swim, but a tap doesn't feed
+					     them (site.js) and the panel below is hidden (site.css). -->
+					<p class="lede phone" data-i18n="hero.lede.phone">They’re here now. Koi Pond is for Chrome and Edge on a computer, where a click feeds them.</p>
 					<div class="act">
 						<a class="store" href="https://chromewebstore.google.com/detail/koi-pond-fish-on-your-web/kappohdhbponbogmmkgndedgkjjgecen"><img src="site/badges/badge-chrome.svg" alt="Available in the Chrome Web Store" width="214" height="50"></a>
 						<a class="store" href="https://microsoftedge.microsoft.com/addons/detail/koi-pond-fish-on-your-we/kdamcemflkbgcafknokilleofcfldndj"><img src="site/badges/badge-edge.svg" alt="Available on Microsoft Edge Add-ons" width="176" height="50"></a>
 					</div>
-					<p class="ask">Chrome will say Koi Pond can “read and change all your data on all websites”. That is only so the fish can swim over any page and follow you from tab to tab. It never reads those pages, and sends nothing anywhere.</p>
+					<p class="ask" data-i18n="hero.ask">Chrome will say Koi Pond can “read and change all your data on all websites”. That is only so the fish can swim over any page and follow you from tab to tab. It never reads those pages, and sends nothing anywhere.</p>
 				</div>
 			</section>
 
 			<section class="tune" aria-labelledby="tune-title">
 				<p class="v" lang="ja">数と、大きさ。</p>
 				<div class="words">
-					<h2 id="tune-title">As many as you like.</h2>
-					<p class="lede">Three fish or twenty, very small or very big. If you have a cat, try very big.</p>
+					<h2 id="tune-title" data-i18n="tune.title">As many as you like.</h2>
+					<p class="lede" data-i18n="tune.lede">Three fish or twenty, very small or very big. If you have a cat, try very big.</p>
 					<!-- The extension's popup, working on this page's fish. -->
-					<div class="popup panel" aria-label="The koi on this page">
-						<div class="row" role="group" aria-label="Number of fish">
-							<span class="label">Fish <span lang="ja">数</span></span>
-							<button class="stone" id="fewer" aria-label="Fewer fish">−</button>
+					<div class="popup panel" aria-label="The koi on this page" data-i18n-aria="tune.panel">
+						<div class="row" role="group" aria-label="Number of fish" data-i18n-aria="fish.group">
+							<span class="label"><span data-i18n="fish">Fish</span> <span lang="ja">数</span></span>
+							<button class="stone" id="fewer" aria-label="Fewer fish" data-i18n-aria="fish.fewer">−</button>
 							<output id="count">–</output>
-							<button class="stone" id="more" aria-label="More fish">+</button>
+							<button class="stone" id="more" aria-label="More fish" data-i18n-aria="fish.more">+</button>
 						</div>
-						<div class="row" role="radiogroup" aria-label="Size of the fish">
-							<span class="label">Size <span lang="ja">大きさ</span></span>
+						<div class="row" role="radiogroup" aria-label="Size of the fish" data-i18n-aria="size.group">
+							<span class="label"><span data-i18n="size">Size</span> <span lang="ja">大きさ</span></span>
 							<span class="dots" id="sizes">
-								<button role="radio" aria-label="Very small" style="--d: 6px"></button>
-								<button role="radio" aria-label="Small" style="--d: 9px"></button>
-								<button role="radio" aria-label="Medium" style="--d: 12px"></button>
-								<button role="radio" aria-label="Big" style="--d: 16px"></button>
-								<button role="radio" aria-label="Very big" style="--d: 21px"></button>
+								<button role="radio" aria-label="Very small" data-i18n-aria="size.0" style="--d: 6px"></button>
+								<button role="radio" aria-label="Small" data-i18n-aria="size.1" style="--d: 9px"></button>
+								<button role="radio" aria-label="Medium" data-i18n-aria="size.2" style="--d: 12px"></button>
+								<button role="radio" aria-label="Big" data-i18n-aria="size.3" style="--d: 16px"></button>
+								<button role="radio" aria-label="Very big" data-i18n-aria="size.4" style="--d: 21px"></button>
 							</span>
 						</div>
 						<div class="row">
-							<label class="label" for="toggle" id="state">On</label>
+							<label class="label" for="toggle" id="state" data-on="On" data-off="Off" data-i18n-data-on="on" data-i18n-data-off="off">On</label>
 							<button class="iri" id="toggle" role="switch" aria-checked="true" aria-labelledby="state"><span lang="ja" aria-hidden="true">入</span><span lang="ja" aria-hidden="true">切</span></button>
 						</div>
 					</div>
-					<p class="ask">This is the panel from the toolbar, and the fish here follow it. <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> sends them away and calls them back.</p>
-					<p class="dragon"><b lang="ja">登竜門</b>In the old story, a koi that climbs the waterfall becomes a dragon. Now and then, on one computer in twenty, a dragon koi comes too.</p>
+					<p class="ask" data-i18n-html="tune.ask">This is the panel from the toolbar, and the fish here follow it. <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> sends them away and calls them back.</p>
+					<p class="dragon" data-i18n-html="tune.dragon"><b lang="ja">登竜門</b>In the old story, a koi that climbs the waterfall becomes a dragon. Now and then, on one computer in twenty, a dragon koi comes too.</p>
 				</div>
 
 			</section>
 		</main>
 
 		<footer class="small-screens">
-			<p>© 2026 <a href="https://chengmarc.com/">chengmarc</a>. All rights reserved.</p>
-			<p><a href="https://github.com/chengmarc/koi-pond/blob/main/promo/listing/PRIVACY.md">Privacy policy</a> <a href="https://github.com/chengmarc/koi-pond/issues">Report a problem</a> <a href="https://commons.wikimedia.org/">Photo: Wikimedia Commons</a></p>
+			<p>© 2026 <a href="https://chengmarc.com/">chengmarc</a>. <span data-i18n="site.rights">All rights reserved.</span></p>
+			<p><a href="https://github.com/chengmarc/koi-pond/blob/main/promo/listing/PRIVACY.md" data-i18n="site.privacy">Privacy policy</a> <a href="https://github.com/chengmarc/koi-pond/issues" data-i18n="site.report">Report a problem</a> <a href="https://commons.wikimedia.org/" data-i18n="site.photo">Photo: Wikimedia Commons</a></p>
 		</footer>
 	</div>
 

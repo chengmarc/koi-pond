@@ -25,7 +25,7 @@
     $('fewer').disabled = now.count <= COUNT.min;
     $('more').disabled = now.count >= COUNT.max;
     $('toggle').setAttribute('aria-checked', now.on);
-    $('state').textContent = now.on ? 'On' : 'Off';
+    $('state').textContent = now.on ? $('state').dataset.on : $('state').dataset.off;   // in the page's language
   }
 
   function keep() {

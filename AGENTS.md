@@ -46,9 +46,22 @@ fixed checklist.
   unpacked… rather than a store release", because the README opened with developer instructions: AI answers read
   READMEs, so keep the README's first screen about installing from the stores.
 
+### Language pages and the phone page (2026-12-21)
+
+- `packaging/build_site.py` builds `dist/site/` (not in git), which the Worker serves: `/`, `/zh-CN/`, `/es/`,
+  `/ja/`, `/de/`, `/fr/`, `/pt-BR/`, `/ru/`, each with its words, title, description, canonical and `hreflang` in the
+  HTML, plus `sitemap.xml`, and only the files the site uses (this replaced `src/.assetsignore`). Workers Builds runs
+  it before deploying (build command `python3 packaging/build_site.py`).
+- `src/index.html` is the one page, in English. Each word a visitor reads names its key (`data-i18n`,
+  `data-i18n-html`, `data-i18n-<attribute>`). The site's own words in the other languages are in
+  `src/site/i18n.json`; the fish panel's are the extension's (`src/extension/i18n.js`). A key missing for a language
+  stops the build. The Japanese written into the design (the vertical lines, the rail, the 登竜門 seal) stays
+  Japanese in every language. On `/ja/`, `word-break: auto-phrase` keeps Japanese lines from breaking inside words.
+- **On a phone the site is a page about the extension, by the user's decision:** the koi swim, but a tap doesn't feed
+  them (`site.js` stops it before `koi.js`), the panel is hidden, and the hero says it's for Chrome and Edge on a
+  computer.
+
 ### Open
 
-- **Language pages**, as Home Page OS has (its `packaging/build_site.py`). The user wants to try. Unlike Home Page
-  OS, the site's words aren't in an i18n table yet; the extension's are (`src/extension/i18n.js`).
-- The site says "Click anywhere" on phones too, and doesn't tell phone visitors the extension is for computers.
+- The dragon koi's banner on the site stays in English: the site doesn't load the extension's `i18n.js`.
 - No Firefox build yet (also in docs/RELEASING.md, "To fill in").

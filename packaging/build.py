@@ -65,8 +65,10 @@ def pack(folder: Path, zip_path: Path) -> None:
 
 
 def main() -> None:
-    shutil.rmtree(DIST, ignore_errors=True)
-    DIST.mkdir()
+    # Only this script's own packages: dist/site/ is the website (build_site.py).
+    DIST.mkdir(exist_ok=True)
+    for old in DIST.glob('koi-pond-*.zip'):
+        old.unlink()
     base = json.loads((PACKAGING / 'manifest.json').read_text(encoding='utf-8'))
     version = base['version']
     # Firefox would be a second target: its manifest needs background.scripts
