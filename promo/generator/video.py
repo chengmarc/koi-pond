@@ -34,11 +34,11 @@ GENERATOR = Path(__file__).resolve().parent
 ROOT = GENERATOR.parents[1]
 OUT = ROOT / 'promo' / 'out' / 'video'
 
-VIEW = (1280, 720)   # the page's size; at SCALE, the video's 1920x1080
-SCALE = 1.5
+VIEW = (1536, 864)   # the page's size; at SCALE, the video's 1920x1080
+SCALE = 1.25         # the page at 125%: at 1.5 (1280x720) it looked a little big
 FPS = 60
 SEED = 7             # tried: the fish swim in from the right and cross the page
-POSTER = 8.6         # seconds in: the fish at the food
+POSTER = 2.7          # seconds in: the fish at the first food
 AHEAD = 2.5          # seconds the fish swim before the first frame, so they're already on the page ("They're here now.")
 
 # Before the page's scripts: render.py's clock and dice; the dragon luck of a computer without one (site.js asks
@@ -76,22 +76,26 @@ CURSOR = """() => {
 # Where things are, in the page's pixels, when a scene starts: a point, or the middle of an element.
 WHERE = """(selector) => { const b = document.querySelector(selector).getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; }"""
 
-FEED = (860, 420)        # open water to the right of the headline
-AWAY = (1180, 690)       # where the cursor comes from and goes back to
-SCROLL = 666             # the page's end, which brings the panel up to the middle
+FEED = (1032, 504)       # open water to the right of the headline
+FEED2 = (840, 300)       # up and to the left of the first, where the fish are once they've eaten it
+AWAY = (1416, 828)       # where the cursor comes from and goes back to
+SCROLL = 758             # the page's end, which brings the panel up to the middle
 
 # The video, scene by scene: (seconds, what happens). glide: the cursor to a point or element; click: a real click
 # where the cursor is; scroll: the page, to a position; wait: nothing but the fish.
 SCRIPT = [
-    (3.2, ('wait',)),
+    (1.0, ('wait',)),
     (1.3, ('glide', FEED)),
     (0.2, ('click',)),
-    (4.3, ('wait',)),
+    (0.8, ('wait',)),
+    (0.8, ('glide', FEED2)),
+    (0.2, ('click',)),
+    (3.4, ('wait',)),
     (1.9, ('scroll', SCROLL, AWAY)),
     (1.0, ('glide', '#more')),
     (0.45, ('click',)), (0.45, ('click',)), (0.45, ('click',)),
     (1.2, ('wait',)),
-    (0.8, ('glide', '#sizes button:last-child')),
+    (0.8, ('glide', '#sizes button:nth-child(4)')),   # Big, not Very big
     (0.2, ('click',)),
     (3.2, ('wait',)),
     (0.8, ('glide', '#toggle')),
@@ -120,6 +124,12 @@ def frames(browser, url, seconds=None):
     """Every frame of the video, as PNG bytes, for `seconds` or the whole SCRIPT."""
     page = browser.new_page(viewport={'width': VIEW[0], 'height': VIEW[1]}, device_scale_factor=SCALE, locale='en-US',
                             reduced_motion='no-preference')
+    # Chromium's own capture (below) comes back at the viewport's size, in CSS pixels, unless the device scale is set here
+    # too; and a capture with a scaled clip instead sets the page's devicePixelRatio back to 1 after the first frame,
+    # which draws the fish at two thirds of their places.
+    cdp = page.context.new_cdp_session(page)
+    cdp.send('Emulation.setDeviceMetricsOverride', {'width': VIEW[0], 'height': VIEW[1], 'deviceScaleFactor': SCALE,
+                                                    'mobile': False})
     page.add_init_script(SETUP)
     page.goto(url)
     page.evaluate('document.fonts.ready')
@@ -129,7 +139,6 @@ def frames(browser, url, seconds=None):
     page.evaluate('swim(%s)' % AHEAD)
     # Chromium's own capture, lossless but quickly compressed: about five times faster than page.screenshot(), which
     # waits on the page before each one.
-    cdp = page.context.new_cdp_session(page)
     shoot = lambda: base64.b64decode(cdp.send('Page.captureScreenshot', {'format': 'png', 'optimizeForSpeed': True})['data'])
     cursor, scroll, n, limit = list(AWAY), 0, 0, round((seconds or 1e9) * FPS)
     for length, (kind, *args) in SCRIPT:

@@ -13,6 +13,3 @@ Chrome Web Store and Edge Add-ons. See `docs/RELEASING.md` for the release steps
 - **Outreach.** Find YouTubers and other content creators who might cover Koi Pond, and draft a message to each. The
   agent drafts the contact list and the messages; the user reviews and sends them. Nothing goes out without the
   user's approval.
-- **A video of the site.** `promo/generator/video.py` records it: the real site frame by frame on render.py's clock,
-  1920x1080 at 60 fps, the same frames every run (`--check` proves it). Still to do: record it with the 2.5 s head
-  start (`AHEAD`, added after the last recording) and check that the fish are on the page from the first frame.
