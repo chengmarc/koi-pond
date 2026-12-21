@@ -97,6 +97,12 @@ promo/out/store/promo-440x280.png
 
 promo/out/store/promo-1400x560.png
 
+## Promo video
+
+Chrome's Global promo video; Edge's YouTube video URL, under Store listings. From `python promo/generator/video.py`.
+
+https://www.youtube.com/watch?v=BfvEPJHBFoA
+
 ## Single purpose description
 
 Shows animated koi swimming over the web pages the user visits.

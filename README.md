@@ -7,7 +7,8 @@
 
   <h1>Koi Pond - Fish on Your Webpages</h1>
 
-  <img src="src/site/social-preview.png">
+  <a href="https://www.youtube.com/watch?v=BfvEPJHBFoA"><img src="src/site/social-preview.png"></a><br>
+  <a href="https://www.youtube.com/watch?v=BfvEPJHBFoA">Watch it in a 26-second video</a>
 
 </div>
 
