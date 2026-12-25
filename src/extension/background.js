@@ -131,7 +131,15 @@ async function firstMeeting() {
 }
 
 // A page may not play sound before it's clicked, and a worker can't at all: a hidden page of our own does.
+// In Firefox this script already runs on one, so the sound's page goes in a frame there.
 async function playFound() {
+  if (!chrome.offscreen) {
+    const frame = document.createElement('iframe');
+    frame.src = chrome.runtime.getURL('src/extension/sound.html');
+    document.body.append(frame);
+    setTimeout(() => frame.remove(), 5000);
+    return;
+  }
   await chrome.offscreen.createDocument({ url: 'src/extension/sound.html', reasons: ['AUDIO_PLAYBACK'], justification: 'Plays a short chime when the rare koi appears.' });
   setTimeout(() => chrome.offscreen.closeDocument().catch(() => {}), 5000);
 }

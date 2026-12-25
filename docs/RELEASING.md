@@ -10,7 +10,7 @@ src/
   shared/           used by both the extension and the site: panel.css, koi.js, sound.js, fish/, fonts/
   extension/        the extension's own: background.js, popup.html, popup.css, popup.js, i18n.js (its words, in eight languages), sound.html
 packaging/
-  manifest.json     MV3 manifest (Chrome/Edge)
+  manifest.json     MV3 manifest (Chrome/Edge); build.py turns it into Firefox's
   _locales/         the name, description and shortcut in each language src/extension/i18n.js has; the stores list languages from it
   build.py          stages src/extension/ and src/shared/ in build/ and zips it into dist/
   build_site.py     builds the website into dist/site/ (koi-pond.chengmarc.com): a page per language, the
@@ -50,11 +50,15 @@ git status packaging/icons
 python packaging/build.py
 ```
 
-Produces `dist/koi-pond-chrome-<version>.zip` (Chrome Web Store and Edge Add-ons). Bump `version` in `packaging/manifest.json` before each store upload.
+Produces `dist/koi-pond-chrome-<version>.zip` (Chrome Web Store and Edge Add-ons) and `dist/koi-pond-firefox-<version>.zip` (Firefox Add-ons). Bump `version` in `packaging/manifest.json` before each store upload.
+
+The Firefox package is the same code with another manifest: a background page instead of a service worker, no `offscreen` permission (the background page plays the chime), and the add-on ID `koi-pond@chengmarc.com`, which can never change once it's on addons.mozilla.org. Check it with Mozilla's linter: `npx addons-linter build/firefox`. Three warnings are expected: two for `offscreen`, which `background.js` only uses where it exists, and one about Firefox for Android, which we don't offer it for.
 
 ## Test locally
 
-Open `chrome://extensions` (or `edge://extensions`), turn on Developer mode, click **Load unpacked** and pick `build/chrome/`. After a change, run `build.py` again and reload the extension there.
+**Firefox:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and pick `build/firefox/manifest.json`. It's gone when Firefox closes. Its **Inspect** button opens the console for the dragon koi, below.
+
+**Chrome / Edge:** open `chrome://extensions` (or `edge://extensions`), turn on Developer mode, click **Load unpacked** and pick `build/chrome/`. After a change, run `build.py` again and reload the extension there.
 
 After a change to how the koi look, refresh the images with `python promo/generator/render.py` and check them.
 
@@ -66,4 +70,4 @@ Try the toolbar popup, Alt+Shift+K, Chrome's permission prompt and switching tab
 
 - [ ] Store listing: the translations
 - [ ] README header: store badges in `src/site/badges/`, once it is in the stores
-- [ ] Firefox build
+- [ ] Firefox Add-ons: once it's listed, its badge and link in the README and on the site (`src/index.html`: the badges, the phone line, the structured data; `src/site/i18n.json`), which still say Chrome and Edge

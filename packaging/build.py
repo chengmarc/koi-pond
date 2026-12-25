@@ -3,9 +3,10 @@ add the manifest, its translations (_locales/) and icons, then zip. src/index.ht
 website's own (koi-pond.chengmarc.com) and are not packaged.
 
     dist/koi-pond-chrome-<ver>.zip      Chrome Web Store + Edge Add-ons
+    dist/koi-pond-firefox-<ver>.zip     Firefox Add-ons (AMO)
 
-The package is staged unpacked in build/chrome/ and kept there for "Load
-unpacked" testing.
+Each package is staged unpacked in build/<target>/ and kept there for "Load
+unpacked" / about:debugging testing.
 
 Run from anywhere:  python packaging/build.py
 """
@@ -24,6 +25,15 @@ BUILD = ROOT / 'build'
 LOCALES = PACKAGING / '_locales'
 LIMITS = {'appName': 75, 'appShortName': 12, 'appDescription': 132}   # Chrome's, which the stores enforce
 
+# Firefox needs a stable add-on ID, which can never change once it's on AMO, and, for new
+# listings, a declaration of what data leaves the browser: none does. 140 is the first
+# version that reads the declaration.
+GECKO = {
+    'id': 'koi-pond@chengmarc.com',
+    'strict_min_version': '140.0',
+    'data_collection_permissions': {'required': ['none']},
+}
+
 
 def check_locales() -> None:
     """Every language in i18n.js has its _locales/ entry, with every message, each within its limit."""
@@ -41,6 +51,17 @@ def check_locales() -> None:
         for key, limit in LIMITS.items():
             if len(messages[key]['message']) > limit:
                 raise SystemExit(f'_locales/{folder.name}: {key} is over {limit} characters')
+
+
+def firefox(base: dict) -> dict:
+    """Firefox runs background.js on a hidden page, not in a service worker. That page plays the chime itself, so
+    there's no offscreen permission, which Firefox doesn't have."""
+    return {
+        **base,
+        'permissions': [p for p in base['permissions'] if p != 'offscreen'],
+        'background': {'scripts': [base['background']['service_worker']]},
+        'browser_specific_settings': {'gecko': GECKO},
+    }
 
 
 def stage(target: str, manifest: dict) -> Path:
@@ -71,10 +92,8 @@ def main() -> None:
         old.unlink()
     base = json.loads((PACKAGING / 'manifest.json').read_text(encoding='utf-8'))
     version = base['version']
-    # Firefox would be a second target: its manifest needs background.scripts
-    # in place of service_worker, and a gecko ID.
     check_locales()
-    targets = {'chrome': base}
+    targets = {'chrome': base, 'firefox': firefox(base)}
     for target, manifest in targets.items():
         folder = stage(target, manifest)
         zip_path = DIST / f'koi-pond-{target}-{version}.zip'

@@ -1,6 +1,6 @@
 # Koi Pond — Privacy Policy
 
-_Last updated: 2026-12-14_
+_Last updated: 2026-12-25_
 
 Koi Pond draws fish over the webpage you're on. It has no account, no analytics, no ads, and no server. The developer never receives any of your data.
 
@@ -20,7 +20,7 @@ Nothing. It makes no network requests.
 |---|---|
 | `activeTab` | Puts the fish on the page where you open Koi Pond, even if you've limited its site access |
 | `scripting` | Adds the script that draws the fish to the page |
-| `offscreen` | Plays a short sound when a rare koi appears |
+| `offscreen` | Plays a short sound when a rare koi appears (Chrome and Edge only; Firefox doesn't need it) |
 | `storage` | Remembers the number and size of the fish, whether they're on, and where they are between tabs |
 | Access to all websites | Lets the same fish follow you to other tabs and pages |
 

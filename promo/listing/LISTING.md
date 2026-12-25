@@ -1,17 +1,17 @@
 # Koi Pond's store listings
 
-One listing for both stores: the same description, the same pictures, in the same words. Each store's own fields
+One listing for every store: the same description, the same pictures, in the same words. Each store's own fields
 follow it.
 
-The name and summary aren't fields in either store: they take them, in each language, from packaging/_locales/
+The name and summary aren't fields to fill in: the stores take them, in each language, from packaging/_locales/
 (`appName` and `appDescription`), which packaging/manifest.json points to. That folder is also how the stores know
 which languages the extension supports.
 
-# Both stores
+# Every store
 
 ## Description
 
-The Chrome Web Store's Description; Edge Add-ons' Description, under Store listings. Paste each language into its own
+The Chrome Web Store's Description; Edge Add-ons' Description, under Store listings; Firefox Add-ons' Description. Paste each language into its own
 listing.
 
 #### English
@@ -158,3 +158,31 @@ promo/out/store/logo-300x300.png, from `python packaging/render_icons.py`
 ## Search terms
 
 fish · koi · koi pond · aquarium · virtual pet · fish for cats · desktop pet
+
+# Firefox Add-ons only
+
+## Package
+
+dist/koi-pond-firefox-<version>.zip, listed on this site, for Firefox on desktop only (leave Android unticked).
+
+## Add-on URL
+
+koi-pond (addons.mozilla.org/firefox/addon/koi-pond/)
+
+## Category
+
+Games & Entertainment
+
+## License
+
+All Rights Reserved
+
+## Do you use a minifier, bundler or other code generator?
+
+No. The code in the package is the code in the repository.
+
+## Notes to reviewer
+
+No account or setup is needed. Open any ordinary web page: seven koi swim in. Click an empty spot to feed them, switch tabs and the same fish follow. The toolbar button sets how many and how big, and turns them off.
+
+Access to all sites is needed because the fish are drawn over whichever page is in front and follow the user from tab to tab. The page is never read or changed, and the extension makes no network requests. `offscreen` appears in background.js for Chrome only; in Firefox that branch never runs. The code is the same as in the public repository: https://github.com/chengmarc/koi-pond
