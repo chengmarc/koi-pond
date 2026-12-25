@@ -12,7 +12,7 @@ which languages the extension supports.
 ## Description
 
 The Chrome Web Store's Description; Edge Add-ons' Description, under Store listings; Firefox Add-ons' Description. Paste each language into its own
-listing.
+listing. Edge wants at least 250 characters in each, so Chinese and Japanese, which say the same in fewer, say a little more.
 
 #### English
 
@@ -24,11 +24,13 @@ listing.
 
 #### 简体中文
 
-• 锦鲤在你打开的网页上游动。
-• 点一下空白处，给它们喂食。
+• 锦鲤在你打开的网页上游动，像一方安静的日式锦鲤池。安装后打开任意普通网页，它们就会游出来。
+• 点一下空白处，给它们喂食，鱼儿会游过来抢着吃。
 • 切换标签页或打开链接，同一群鱼会跟着你走。
 • 选择鱼的数量，从 3 条到 20 条；选择大小，从很小到很大。家里有猫的话，试试很大。
-• 不用账号，没有广告。鱼只是浮在上面的一层：Koi Pond 不读取你访问的网页。
+• 不妨碍浏览：鱼在网页上方游动，链接和按钮照常可以点击。
+• 想专心的时候，按 Alt+Shift+K 就能让它们离开，再按一次又会回来。也可以点击工具栏上的图标来开关。
+• 不用账号，没有广告。鱼只是浮在上面的一层：Koi Pond 不读取你访问的网页，也不向任何地方发送任何数据。
 
 #### Español
 
@@ -43,6 +45,8 @@ listing.
 • 開いているページの上を鯉が泳ぎます。
 • 何もないところをクリックすると、えさをあげられます。
 • タブを切り替えても、リンクを開いても、同じ鯉がついてきます。
+• ページの操作はそのまま。鯉が泳いでいても、リンクやボタンはいつもどおりクリックできます。
+• Alt+Shift+K を押すと鯉は去り、もう一度押すと戻ってきます。
 • 鯉の数は 3 匹から 20 匹まで、大きさはとても小さいからとても大きいまで選べます。猫を飼っているなら、とても大きいをどうぞ。
 • アカウントも広告もありません。鯉はページの上に重なっているだけで、Koi Pond は閲覧中のページを読み取りません。
 
@@ -157,7 +161,39 @@ promo/out/store/logo-300x300.png, from `python packaging/render_icons.py`
 
 ## Search terms
 
+Each language has its own, in its store listing: at most 7 terms, 30 characters each, 21 words in all.
+
+#### English
+
 fish · koi · koi pond · aquarium · virtual pet · fish for cats · desktop pet
+
+#### 简体中文
+
+锦鲤 · 鱼 · 养鱼 · 鱼缸 · 水族馆 · 桌面宠物 · 给猫看的鱼
+
+#### Español
+
+peces · koi · pez koi · estanque koi · acuario · mascota virtual · peces para gatos
+
+#### 日本語
+
+鯉 · 錦鯉 · 鯉の池 · 魚 · アクアリウム · デスクトップペット · 猫が見る魚
+
+#### Deutsch
+
+Fische · Koi · Koiteich · Aquarium · virtuelles Haustier · Desktop-Haustier · Fische für Katzen
+
+#### Français
+
+poissons · koï · carpe koï · bassin koï · aquarium · animal virtuel · poissons pour chat
+
+#### Português
+
+peixes · koi · carpa koi · lago de carpas · aquário · bichinho virtual · peixes para gatos
+
+#### Русский
+
+рыбки · кои · карпы кои · пруд с кои · аквариум · виртуальный питомец · рыбки для кошек
 
 # Firefox Add-ons only
 
