@@ -27,7 +27,9 @@ promo/
                     video.py records the site in use, the same frames every run
 
   listing/
-    LISTING.md      every store dashboard field, per store
+    chrome.md, edge.md, firefox.md
+                    every field of that store, by its dashboard's own pages
+    description.md  the description in each language, the same in all three
     PRIVACY.md      privacy policy (linked from the store listings)
   out/              generated images; not in git
     store/          both stores' screenshots and tiles: koi on page.html, ours, with no browser around it; and
