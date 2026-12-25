@@ -9,6 +9,9 @@ See `docs/RELEASING.md` for the release steps.
 
 ## To do
 
+- **License, for the next release** (put off by the user on 2026-12-25). All rights reserved, and every place agrees.
+  Gaps: `LICENSE` allows installing from the Chrome and Edge stores but doesn't name Firefox Add-ons; the pond photo
+  is credited only to "Wikimedia Commons", so find its author and license; the README doesn't name the license.
 - **Awesome lists.** Listed: scriptex/awesome-useless-websites (#79, merged on 2026-12-25). Opened on 2026-12-25,
   waiting for review: xyNNN/awesome-chrome #381 (Fun). No Claude attribution in these commits or PRs, by the user's decision.
   Skipped: gendotnew/chrome-extensions and themeselection/best-chrome-extensions (over 100 open PRs each, nothing
