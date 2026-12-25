@@ -9,7 +9,10 @@ See `docs/RELEASING.md` for the release steps.
 
 ## To do
 
-- **Awesome lists.** Open PRs adding Koi Pond to relevant awesome lists.
+- **Awesome lists.** Opened on 2026-12-25, waiting for review: xyNNN/awesome-chrome #381 (Fun) and
+  scriptex/awesome-useless-websites #79. No Claude attribution in these commits or PRs, by the user's decision.
+  Skipped: gendotnew/chrome-extensions and themeselection/best-chrome-extensions (over 100 open PRs each, nothing
+  merged since March 2026). Lists that only take open source don't fit: Koi Pond is all rights reserved.
 - **SEO.** Aim for organic discovery without outreach. Direction agreed with the user on 2026-12-21: see "SEO
   direction" below.
 - **Outreach.** Find YouTubers and other content creators who might cover Koi Pond, and draft a message to each. The
