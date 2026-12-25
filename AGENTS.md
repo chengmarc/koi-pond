@@ -2,9 +2,9 @@
 
 ## Release status
 
-1.1.0 is unreleased: `packaging/manifest.json` says 1.1.0, but it hasn't been
-zipped, tagged or uploaded to the stores yet. 1.0.0 is the version on the
-Chrome Web Store and Edge Add-ons. 1.1.0 is also the first version for Firefox Add-ons: built and tested, not submitted.
+On 2026-12-25 the Chrome Web Store and Edge Add-ons still served 1.0.0. 1.1.0 is the first version for Firefox
+Add-ons: submitted, and not public yet that day. The site and README already link to its listing, by the user's
+decision. 1.1.0 isn't tagged, also the user's decision.
 See `docs/RELEASING.md` for the release steps.
 
 ## To do
@@ -65,4 +65,3 @@ fixed checklist.
 ### Open
 
 - The dragon koi's banner on the site stays in English: the site doesn't load the extension's `i18n.js`.
-- The site and README don't mention Firefox until its listing is live (docs/RELEASING.md, "To fill in").

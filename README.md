@@ -3,6 +3,7 @@
   <img src="src/app-icon.svg" width="180"><br>
 
   <a href="https://chromewebstore.google.com/detail/koi-pond-fish-on-your-web/kappohdhbponbogmmkgndedgkjjgecen"><img src="src/site/badges/badge-chrome.svg" height="50"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/koi-pond/"><img src="src/site/badges/badge-firefox.svg" height="50"></a>
   <a href="https://microsoftedge.microsoft.com/addons/detail/koi-pond-fish-on-your-we/kdamcemflkbgcafknokilleofcfldndj"><img src="src/site/badges/badge-edge.svg" height="50"></a>
 
   <h1>Koi Pond - Fish on Your Webpages</h1>
@@ -24,7 +25,8 @@ from tab to tab.
 
 ## Install
 
-Koi Pond is on the [Chrome Web Store](https://chromewebstore.google.com/detail/koi-pond-fish-on-your-web/kappohdhbponbogmmkgndedgkjjgecen)
+Koi Pond is on the [Chrome Web Store](https://chromewebstore.google.com/detail/koi-pond-fish-on-your-web/kappohdhbponbogmmkgndedgkjjgecen),
+[Firefox Add-ons](https://addons.mozilla.org/firefox/addon/koi-pond/)
 and [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/koi-pond-fish-on-your-we/kdamcemflkbgcafknokilleofcfldndj).
 To see the fish before installing anything, open [koi-pond.chengmarc.com](https://koi-pond.chengmarc.com/): they
 swim on the page itself.

@@ -70,4 +70,4 @@ Try the toolbar popup, Alt+Shift+K, Chrome's permission prompt and switching tab
 
 - [ ] Store listing: the translations
 - [ ] README header: store badges in `src/site/badges/`, once it is in the stores
-- [ ] Firefox Add-ons: once it's listed, its badge and link in the README and on the site (`src/index.html`: the badges, the phone line, the structured data; `src/site/i18n.json`), which still say Chrome and Edge
+- [ ] Firefox Add-ons: check that the listing the README and the site link to is public
