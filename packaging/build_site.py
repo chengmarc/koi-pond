@@ -16,7 +16,7 @@ so the panel on the page says what the one in the toolbar says. The Japanese wri
 lines, the rail, the 登竜門 seal) stays as it is in every language.
 
 Each page also gets a head of its own: <title> and description (meta.title and meta.description), canonical,
-hreflang links to every language, og:locale. The language pages find the files at the root through <base href="../">,
+hreflang links to every language, og:locale, and the language menu's links. The language pages find the files at the root through <base href="../">,
 so dist/site/ works opened from disk too.
 
 Only what the site uses is copied: not src/extension/, the raw pond photo, or i18n.json. dist/ is not kept in git.
@@ -42,6 +42,9 @@ LEAVE_OUT = {'pond.webp', 'i18n.json'}   # the photo pond-*.webp are made from; 
 # Open Graph wants a territory with each language.
 OG_LOCALE = {'en': 'en_US', 'zh-CN': 'zh_CN', 'es': 'es_ES', 'ja': 'ja_JP', 'de': 'de_DE',
              'fr': 'fr_FR', 'pt-BR': 'pt_BR', 'ru': 'ru_RU'}
+# Each language in its own name, for the language menu.
+NAMES = {'en': 'English', 'zh-CN': '简体中文', 'es': 'Español', 'ja': '日本語', 'de': 'Deutsch',
+         'fr': 'Français', 'pt-BR': 'Português', 'ru': 'Русский'}
 
 
 def extension_strings() -> dict:
@@ -90,6 +93,15 @@ def translate(html: str, table: dict, lang: str) -> str:
     return re.sub(r'<[^>]*\sdata-i18n-[\w-]+="[^"]*"[^>]*>', attrs, html)
 
 
+def language_menu(langs: list, lang: str) -> str:
+    """What goes in the page's <details class="langs">: this page's language, then a link to every one. Real links, so
+    search engines follow them; relative to the root, where every page's links start (<base>)."""
+    links = ''.join(
+        f'<li><a href="{"./" if code == "en" else code + "/"}" hreflang="{code}" lang="{code}"'
+        + (' aria-current="page"' if code == lang else '') + f'>{NAMES[code]}</a></li>' for code in langs)
+    return f'<span lang="{lang}">{NAMES[lang]}</span></summary><ul>{links}</ul></details>'
+
+
 def page(src_html: str, langs: list, table: dict, lang: str) -> str:
     html = src_html if lang == 'en' else translate(src_html, table, lang)
 
@@ -118,6 +130,7 @@ def page(src_html: str, langs: list, table: dict, lang: str) -> str:
     locales = f'\n\t<meta property="og:locale" content="{OG_LOCALE[lang]}">' + ''.join(
         f'\n\t<meta property="og:locale:alternate" content="{OG_LOCALE[code]}">' for code in langs if code != lang)
     sub(r'(<meta property="og:type" content="website">)', '<meta property="og:type" content="website">' + locales)
+    sub(r'<!-- languages --></summary></details>', language_menu(langs, lang))
     return html
 
 

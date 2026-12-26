@@ -60,9 +60,21 @@ kbd { font: 500 12px/1 var(--sans); padding: 3px 6px; border: 1px solid var(--li
 .meta { display: flex; align-items: center; gap: 24px; margin-left: auto; padding-right: 28px; font-size: 13px; color: var(--mist); }
 .meta a { text-decoration: none; }
 .meta a:hover { color: var(--paper); text-decoration: underline; text-decoration-color: var(--line); }
+/* The language menu, at every width: a slip of dark water under the band. */
+.langs { position: relative; padding-right: 28px; font-size: 13px; color: var(--mist); }
+.langs summary { display: flex; align-items: center; gap: 7px; padding: 8px 0; white-space: nowrap; cursor: pointer; list-style: none; }
+.langs summary::-webkit-details-marker { display: none; }
+.langs summary:hover, .langs[open] summary { color: var(--paper); }
+.langs summary:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+.langs svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.langs ul { position: absolute; top: 100%; right: 20px; min-width: 140px; margin: 6px 0 0; padding: 6px 0; list-style: none; border: 1px solid var(--line);
+            border-radius: 3px; background: rgba(15, 28, 26, .96); text-shadow: none; }
+.langs a { display: block; padding: 6px 18px; font-size: 14px; white-space: nowrap; text-decoration: none; }
+.langs a:hover { color: var(--paper); background: rgba(236, 238, 230, .1); }
+.langs a[aria-current] { color: var(--paper); font-weight: 500; box-shadow: inset 2px 0 0 var(--koi); }
 .copy { margin: 0 0 0 22px; padding-left: 22px; border-left: 1px solid var(--line); font-size: 13px; color: var(--mist); }
-.copy a { text-decoration: none; }
-.copy a:hover { color: var(--paper); text-decoration: underline; text-decoration-color: var(--line); }
+.copy a, footer p:first-child a { text-decoration-color: currentColor; }
+.copy a:hover, footer p:first-child a:hover { color: var(--paper); }
 
 .rail { position: fixed; top: calc(var(--inset) + var(--band)); right: var(--inset); width: var(--rail); display: grid; justify-items: center;
         gap: 22px; padding-top: 28px; pointer-events: none; }
@@ -114,8 +126,9 @@ footer p:last-child { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 
 /* ---------- smaller windows ---------- */
 /* The band can't hold the footer's lines beside the name: back to a footer at the end of the page. */
-@media (max-width: 1100px) {
+@media (max-width: 1240px) {
   .meta, .copy { display: none; }
+  .langs { margin-left: auto; }
   footer { display: flex; }
 }
 /* A phone gets a page about the extension, not a pond to play with: its own line in the hero, and no panel. */
