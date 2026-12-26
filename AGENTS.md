@@ -7,7 +7,7 @@ A version moves from left to right. Checked on 2026-12-26; update the table at e
 | Store            | 📁 In this folder | 📤 Submitted     | 🌍 Public |
 | ---------------- | ----------------- | ---------------- | --------- |
 | Chrome Web Store | 1.1.0             | 1.1.0            | 1.1.0     |
-| Edge Add-ons     | 1.1.0             | unknown (1.1.0?) | 1.0.0     |
+| Edge Add-ons     | 1.1.0             | 1.1.0            | 1.0.0     |
 | Firefox Add-ons  | 1.1.0             | 1.1.0            | not yet   |
 
 - The site and README already link to the Firefox listing, by the user's decision. 1.1.0 isn't tagged, also the user's
@@ -26,21 +26,26 @@ If the current version is already marked unreleased, don't bump again; add the c
 website, not a release: a change only there needs no bump. Never rebuild a released version's package from changed code
 under the same number.
 
-## License
-
-Settled by the user on 2026-12-26: `LICENSE` and `README.md` are final. Don't raise licensing or credits again.
-
 ## To do
 
-- **Awesome lists.** Listed: scriptex/awesome-useless-websites (#79, merged on 2026-12-25). Opened on 2026-12-25,
-  waiting for review: xyNNN/awesome-chrome #381 (Fun). No Claude attribution in these commits or PRs, by the user's decision.
-  Skipped: gendotnew/chrome-extensions and themeselection/best-chrome-extensions (over 100 open PRs each, nothing
-  merged since March 2026). Lists that only take open source don't fit: Koi Pond is all rights reserved.
 - **SEO.** Aim for organic discovery without outreach. Direction agreed with the user on 2026-12-21: see "SEO
   direction" below.
 - **Outreach.** Find YouTubers and other content creators who might cover Koi Pond, and draft a message to each. The
   agent drafts the contact list and the messages; the user reviews and sends them. Nothing goes out without the
   user's approval.
+
+## PRs
+
+To awesome lists. Checked on 2026-12-26; update the table when one changes. Nothing is submitted without the user's
+approval, and commits, PRs and issues there carry no Claude attribution, by the user's decision.
+
+| List | PR | Status |
+|---|---|---|
+| scriptex/awesome-useless-websites | #79 | ✅ Merged 2026-12-25 |
+| xyNNN/awesome-chrome (Fun) | #381 | ⏳ Open since 2026-12-25 |
+
+- Skipped: gendotnew/chrome-extensions and themeselection/best-chrome-extensions (over 100 open PRs each, nothing
+  merged since March 2026), and lists that only take open source.
 
 ## SEO direction
 
