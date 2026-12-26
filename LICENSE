@@ -4,13 +4,16 @@ Koi Pond, its code, its pictures of the koi and their food, its icon, and its we
 property of the copyright holder. No part of it may be copied, modified, published, distributed, sublicensed or sold,
 in whole or in part, without the copyright holder's written permission.
 
-You may install Koi Pond from the Chrome Web Store or Microsoft Edge Add-ons and use it for yourself, and read its
-source here.
+You may install Koi Pond from the Chrome Web Store, Firefox Add-ons or Microsoft Edge Add-ons and use it for yourself,
+and read its source here.
 
 Not covered by this notice, and under their own terms:
 - the fonts in src/shared/fonts/, Shippori Mincho and DM Sans, under the SIL Open Font License 1.1: see
   src/shared/fonts/OFL-ShipporiMincho.txt and src/shared/fonts/OFL-DMSans.txt;
-- the photograph of a koi pond in src/site/ (pond.webp and the pond-*.webp made from it), from Wikimedia Commons.
+- the photograph of a koi pond, "Japanese Friendship Garden Path koi pond 4" by Captain-tucker, under the Creative
+  Commons Attribution-ShareAlike 3.0 license (https://creativecommons.org/licenses/by-sa/3.0/), from
+  https://commons.wikimedia.org/wiki/File:Japanese_Friendship_Garden_Path_koi_pond_4.JPG
+  (src/site/pond.webp, and the pond-*.webp made from it).
 
 Versions of Koi Pond published before this notice were dedicated to the public domain under CC0 1.0; that dedication
 still applies to those versions as they were published.

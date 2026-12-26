@@ -16,8 +16,7 @@
   "site.language": "语言",
   "site.rights": "保留所有权利。",
   "site.privacy": "隐私政策",
-  "site.report": "报告问题",
-  "site.photo": "照片：Wikimedia Commons"
+  "site.report": "报告问题"
  },
  "es": {
   "meta.title": "Koi Pond: kois japoneses que nadan sobre tus páginas web",
@@ -35,8 +34,7 @@
   "site.language": "Idioma",
   "site.rights": "Todos los derechos reservados.",
   "site.privacy": "Política de privacidad",
-  "site.report": "Informar de un problema",
-  "site.photo": "Foto: Wikimedia Commons"
+  "site.report": "Informar de un problema"
  },
  "ja": {
   "meta.title": "Koi Pond：どのページにも、鯉の池を",
@@ -54,8 +52,7 @@
   "site.language": "言語",
   "site.rights": "All rights reserved.",
   "site.privacy": "プライバシーポリシー",
-  "site.report": "問題を報告",
-  "site.photo": "写真：Wikimedia Commons"
+  "site.report": "問題を報告"
  },
  "de": {
   "meta.title": "Koi Pond: Japanische Kois, die über deine Webseiten schwimmen",
@@ -73,8 +70,7 @@
   "site.language": "Sprache",
   "site.rights": "Alle Rechte vorbehalten.",
   "site.privacy": "Datenschutzerklärung",
-  "site.report": "Problem melden",
-  "site.photo": "Foto: Wikimedia Commons"
+  "site.report": "Problem melden"
  },
  "fr": {
   "meta.title": "Koi Pond : des koïs japonais qui nagent sur vos pages web",
@@ -92,8 +88,7 @@
   "site.language": "Langue",
   "site.rights": "Tous droits réservés.",
   "site.privacy": "Politique de confidentialité",
-  "site.report": "Signaler un problème",
-  "site.photo": "Photo : Wikimedia Commons"
+  "site.report": "Signaler un problème"
  },
  "pt-BR": {
   "meta.title": "Koi Pond: carpas japonesas que nadam sobre suas páginas",
@@ -111,8 +106,7 @@
   "site.language": "Idioma",
   "site.rights": "Todos os direitos reservados.",
   "site.privacy": "Política de privacidade",
-  "site.report": "Relatar um problema",
-  "site.photo": "Foto: Wikimedia Commons"
+  "site.report": "Relatar um problema"
  },
  "ru": {
   "meta.title": "Koi Pond: японские карпы кои поверх ваших страниц",
@@ -130,7 +124,6 @@
   "site.language": "Язык",
   "site.rights": "Все права защищены.",
   "site.privacy": "Политика конфиденциальности",
-  "site.report": "Сообщить о проблеме",
-  "site.photo": "Фото: Wikimedia Commons"
+  "site.report": "Сообщить о проблеме"
  }
 }

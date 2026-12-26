@@ -8,7 +8,7 @@ wide windows, the small one on phones. They are mirrored, left for right, for th
 show the photo as it is); they keep its 3:2 and are compressed hard, since the page darkens and covers them. Run it
 again after changing pond.webp.
 
-pond.webp itself is a koi pond in a Japanese garden, from Wikimedia Commons: 2400 x 1600, kept at a quality good enough
+pond.webp itself is a koi pond in a Japanese garden: 2400 x 1600, kept at a quality good enough
 for the promo images, which show it barely veiled.
 
 Run from anywhere.

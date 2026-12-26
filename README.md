@@ -8,10 +8,16 @@
 
   <h1>Koi Pond - Fish on Your Webpages</h1>
 
-  <a href="https://www.youtube.com/watch?v=BfvEPJHBFoA"><img src="src/site/social-preview.png"></a><br>
-  <a href="https://www.youtube.com/watch?v=BfvEPJHBFoA">Watch it in a 26-second video</a>
+  <a href="https://www.youtube.com/watch?v=BfvEPJHBFoA"><img src="src/site/social-preview.png"></a>
 
 </div>
+
+## Demo
+
+- **Try it live:** at [koi-pond.chengmarc.com](https://koi-pond.chengmarc.com/), the koi swim on the page itself.
+- **Watch the video:** [Koi Pond in 26 seconds](https://www.youtube.com/watch?v=BfvEPJHBFoA), on YouTube.
+
+## Description
 
 A quiet Japanese koi pond on every page you open. Koi swim over the webpage you're on, and the same fish follow you
 from tab to tab.
@@ -23,15 +29,10 @@ from tab to tab.
 - **Private.** No account, no ads. Koi Pond doesn't read the pages you visit and sends nothing anywhere.
 - **In eight languages:** English, 简体中文, Español, 日本語, Deutsch, Français, Português, Русский.
 
-## Install
+## License
 
-Koi Pond is on the [Chrome Web Store](https://chromewebstore.google.com/detail/koi-pond-fish-on-your-web/kappohdhbponbogmmkgndedgkjjgecen),
-[Firefox Add-ons](https://addons.mozilla.org/firefox/addon/koi-pond/)
-and [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/koi-pond-fish-on-your-we/kdamcemflkbgcafknokilleofcfldndj).
-To see the fish before installing anything, open [koi-pond.chengmarc.com](https://koi-pond.chengmarc.com/): they
-swim on the page itself.
+© 2026 [chengmarc](https://chengmarc.com/). All rights reserved.
 
-## Build from source
-
-Clone the repository and run `python packaging/build.py`. Open `chrome://extensions`, turn on Developer mode, click
-**Load unpacked** and pick `build/chrome/`. [docs/RELEASING.md](docs/RELEASING.md) covers the rest.
+The fonts are under the SIL Open Font License. The pond in the pictures is
+[a photo by Captain-tucker](https://commons.wikimedia.org/wiki/File:Japanese_Friendship_Garden_Path_koi_pond_4.JPG),
+[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), edited.
