@@ -2,10 +2,29 @@
 
 ## Release status
 
-On 2026-12-25 the Chrome Web Store and Edge Add-ons still served 1.0.0. 1.1.0 is the first version for Firefox
-Add-ons: submitted, and not public yet that day. The site and README already link to its listing, by the user's
-decision. 1.1.0 isn't tagged, also the user's decision.
-See `docs/RELEASING.md` for the release steps.
+A version moves from left to right. Checked on 2026-12-26; update the table at every step.
+
+| Store            | 📁 In this folder | 📤 Submitted     | 🌍 Public |
+| ---------------- | ----------------- | ---------------- | --------- |
+| Chrome Web Store | 1.1.0             | 1.1.0            | 1.1.0     |
+| Edge Add-ons     | 1.1.0             | unknown (1.1.0?) | 1.0.0     |
+| Firefox Add-ons  | 1.1.0             | 1.1.0            | not yet   |
+
+- The site and README already link to the Firefox listing, by the user's decision. 1.1.0 isn't tagged, also the user's
+  decision.
+- See `docs/RELEASING.md` for the release steps.
+
+## When the release package changes
+
+If a change alters what ships in `dist/` (the extension zips) and the current version has already been
+released or submitted to a store:
+
+1. Bump the version, in `packaging/manifest.json`.
+2. Mark the new version as unreleased, in the table above.
+
+If the current version is already marked unreleased, don't bump again; add the change to its notes. `dist/site/` is the
+website, not a release: a change only there needs no bump. Never rebuild a released version's package from changed code
+under the same number.
 
 ## To do
 
