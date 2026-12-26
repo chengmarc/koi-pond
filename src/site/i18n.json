@@ -1,5 +1,5 @@
 {
- "_about": "The website's own words, in each language but English, whose words are src/index.html's. The fish panel's words come from the extension (src/extension/i18n.js). packaging/build_site.py writes a page per language from both. Words the page fills with data-i18n-html hold the same markup as the English: class=\"acc\" for koi red, <kbd>, the 登竜門 seal.",
+ "_about": "The website's own words, in each language but English, whose words are src/site/index.html's. The fish panel's words come from the extension (src/extension/i18n.js). packaging/build_site.py writes a page per language from both. Words the page fills with data-i18n-html hold the same markup as the English: class=\"acc\" for koi red, <kbd>, the 登竜門 seal.",
  "zh-CN": {
   "meta.title": "Koi Pond：在你的网页上游动的日本锦鲤",
   "meta.description": "每个打开的网页上都有一方宁静的日本锦鲤池：锦鲤在你正在看的网页上游动，点一下就会游过来吃食，还会跟着你从一个标签页到另一个标签页。",

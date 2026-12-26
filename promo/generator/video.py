@@ -117,7 +117,7 @@ def serve():
                                 directory=ROOT / 'src')
     server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    return f'http://127.0.0.1:{server.server_port}/index.html'
+    return f'http://127.0.0.1:{server.server_port}/site/index.html'
 
 
 def frames(browser, url, seconds=None):

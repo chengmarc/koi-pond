@@ -2,12 +2,12 @@
 
 ```
 src/
-  index.html        the website's page, in English; packaging/build_site.py writes it in every language
-  app-icon.svg      the koi icon, shared by the site, README, promo and icon renderer
-  robots.txt        the website's
-  site/             the website's own: site.css, site.js, popup.js, i18n.json (its words in the other languages),
+  site/             the website's own: index.html (its page, in English; packaging/build_site.py writes it in every
+                    language), site.css, site.js, popup.js, i18n.json (its words in the other languages), robots.txt,
                     pond photos, badges, social preview
-  shared/           used by both the extension and the site: panel.css, koi.js, sound.js, fish/, fonts/
+  shared/           used by both the extension and the site: panel.css, koi.js, sound.js, fish/, fonts/, and
+                    app-icon.svg, the koi icon (also the README's and promo's; the extension gets it as
+                    packaging/icons/, so build.py leaves the SVG out)
   extension/        the extension's own: background.js, popup.html, popup.css, popup.js, i18n.js (its words, in eight languages), sound.html
 packaging/
   manifest.json     MV3 manifest (Chrome/Edge); build.py turns it into Firefox's
@@ -16,7 +16,7 @@ packaging/
   build_site.py     builds the website into dist/site/ (koi-pond.chengmarc.com): a page per language, the
                     sitemap, and only the files the site uses; Workers Builds runs it before each deploy
   paint_fish.py     paints src/shared/fish/, the koi and their food, with paint_fish.js
-  render_icons.py   renders icons/ and Edge's store logo from src/app-icon.svg
+  render_icons.py   renders icons/ and Edge's store logo from src/shared/app-icon.svg
   icons/            16/32/48/128 px
 promo/
   generator/        render.py renders every image below: the real koi.js on

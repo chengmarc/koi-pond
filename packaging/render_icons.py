@@ -1,4 +1,4 @@
-"""Render the extension's icons from src/app-icon.svg.
+"""Render the extension's icons from src/shared/app-icon.svg.
 
     pip install playwright && playwright install chromium
     python packaging/render_icons.py
@@ -19,7 +19,7 @@ from playwright.sync_api import sync_playwright
 
 PACKAGING = Path(__file__).resolve().parent
 ROOT = PACKAGING.parent
-SVG = ROOT / 'src' / 'app-icon.svg'
+SVG = ROOT / 'src' / 'shared' / 'app-icon.svg'
 ICONS = PACKAGING / 'icons'
 SIZES = [16, 32, 48, 128]
 STORE_LOGO = (ROOT / 'promo' / 'out' / 'store' / 'logo-300x300.png', 300)

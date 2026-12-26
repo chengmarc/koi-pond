@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="src/app-icon.svg" width="180"><br>
+  <img src="src/shared/app-icon.svg" width="180"><br>
 
   <a href="https://chromewebstore.google.com/detail/koi-pond-fish-on-your-web/kappohdhbponbogmmkgndedgkjjgecen"><img src="src/site/badges/badge-chrome.svg" height="50"></a>
   <a href="https://addons.mozilla.org/firefox/addon/koi-pond/"><img src="src/site/badges/badge-firefox.svg" height="50"></a>

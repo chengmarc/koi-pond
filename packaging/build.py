@@ -1,6 +1,6 @@
 """Package the extension (src/extension/ and src/shared/) as a browser extension:
-add the manifest, its translations (_locales/) and icons, then zip. src/index.html and src/site/ are the
-website's own (koi-pond.chengmarc.com) and are not packaged.
+add the manifest, its translations (_locales/) and icons, then zip. src/site/ is the
+website's own (koi-pond.chengmarc.com) and is not packaged, nor is shared/app-icon.svg, which the icons are made from.
 
     dist/koi-pond-chrome-<ver>.zip      Chrome Web Store + Edge Add-ons
     dist/koi-pond-firefox-<ver>.zip     Firefox Add-ons (AMO)
@@ -69,7 +69,7 @@ def stage(target: str, manifest: dict) -> Path:
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     (out / 'src').mkdir()
-    shutil.copytree(ROOT / 'src' / 'shared', out / 'src' / 'shared')
+    shutil.copytree(ROOT / 'src' / 'shared', out / 'src' / 'shared', ignore=shutil.ignore_patterns('app-icon.svg'))
     shutil.copytree(ROOT / 'src' / 'extension', out / 'src' / 'extension')
     shutil.copytree(PACKAGING / 'icons', out / 'icons')
     shutil.copytree(LOCALES, out / '_locales')

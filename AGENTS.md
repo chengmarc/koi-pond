@@ -73,7 +73,7 @@ fixed checklist.
 ### Done on 2026-12-21
 
 - Title and description led by the Japanese koi pond; `og:site_name`, `alternateName`, the author's profiles in the
-  structured data; keywords tag removed; `src/robots.txt` with a `Sitemap:` line and `src/sitemap.xml`.
+  structured data; keywords tag removed; `src/site/robots.txt` with a `Sitemap:` line and `src/sitemap.xml`.
 - README rewritten to lead with the stores. An AI search summary had described Koi Pond as something you "load
   unpacked… rather than a store release", because the README opened with developer instructions: AI answers read
   READMEs, so keep the README's first screen about installing from the stores.
@@ -84,7 +84,7 @@ fixed checklist.
   `/ja/`, `/de/`, `/fr/`, `/pt-BR/`, `/ru/`, each with its words, title, description, canonical and `hreflang` in the
   HTML, plus `sitemap.xml`, and only the files the site uses (this replaced `src/.assetsignore`). Workers Builds runs
   it before deploying (build command `python3 packaging/build_site.py`).
-- `src/index.html` is the one page, in English. Each word a visitor reads names its key (`data-i18n`,
+- `src/site/index.html` is the one page, in English. Each word a visitor reads names its key (`data-i18n`,
   `data-i18n-html`, `data-i18n-<attribute>`). The site's own words in the other languages are in
   `src/site/i18n.json`; the fish panel's are the extension's (`src/extension/i18n.js`). A key missing for a language
   stops the build. The Japanese written into the design (the vertical lines, the rail, the 登竜門 seal) stays
@@ -95,4 +95,6 @@ fixed checklist.
 
 ### Open
 
+- `src/shared/panel.css`'s first comment still says `src/index.html` (now `src/site/index.html`): it ships in the
+  extension, so fix it with the next version rather than bump for it.
 - The dragon koi's banner on the site stays in English: the site doesn't load the extension's `i18n.js`.

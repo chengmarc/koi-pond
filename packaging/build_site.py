@@ -1,15 +1,16 @@
 """Build the website into dist/site/, which koi-pond.chengmarc.com serves (wrangler.jsonc).
 
-src/index.html stays the one page, in English. This writes it again for every other language the extension speaks,
+src/site/index.html stays the one page, in English. This writes it again for every other language the extension speaks,
 so each has its own address that search engines can index, with its words already in the HTML:
 
     dist/site/
         index.html          /: English, and the page for every other language (x-default)
         zh-CN/  es/  ja/  de/  fr/  pt-BR/  ru/
         robots.txt  sitemap.xml
-        app-icon.svg  site/  shared/     the files the pages use, as in src/
+        site/  shared/      the files the pages use, as in src/
+        app-icon.svg        the icon again, at the address it had before it moved into shared/
 
-The words: every element of src/index.html a visitor reads names its key, in data-i18n (its text), data-i18n-html
+The words: every element of src/site/index.html a visitor reads names its key, in data-i18n (its text), data-i18n-html
 (its text with markup, such as the koi-red accent) or data-i18n-<attribute> (that attribute; aria is aria-label).
 The site's own words are in src/site/i18n.json; the fish panel's are the extension's own, in src/extension/i18n.js,
 so the panel on the page says what the one in the toolbar says. The Japanese written into the design (the vertical
@@ -17,7 +18,8 @@ lines, the rail, the 登竜門 seal) stays as it is in every language.
 
 Each page also gets a head of its own: <title> and description (meta.title and meta.description), canonical,
 hreflang links to every language, og:locale, and the language menu's links. The language pages find the files at the root through <base href="../">,
-so dist/site/ works opened from disk too.
+so dist/site/ works opened from disk too. src/site/index.html has the same <base>, one folder down in src/; the
+English page, at the root, drops it.
 
 Only what the site uses is copied: not src/extension/, the raw pond photo, or i18n.json. dist/ is not kept in git.
 
@@ -35,9 +37,11 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 SITE = ROOT / 'dist' / 'site'
 ORIGIN = 'https://koi-pond.chengmarc.com'
-# What the site serves from src/, beside the pages; and what it leaves out of site/.
-COPY = ['app-icon.svg', 'robots.txt', 'site', 'shared']
-LEAVE_OUT = {'pond.webp', 'i18n.json'}   # the photo pond-*.webp are made from; the words, already in the pages
+# What the site serves from src/, beside the pages: folders, and files that go at the root.
+FOLDERS = ['site', 'shared']
+AT_ROOT = ['site/robots.txt', 'shared/app-icon.svg']
+# Left out of site/: what goes at the root; the photo pond-*.webp are made from; the words, already in the pages.
+LEAVE_OUT = {'index.html', 'robots.txt', 'pond.webp', 'i18n.json'}
 
 # Open Graph wants a territory with each language.
 OG_LOCALE = {'en': 'en_US', 'zh-CN': 'zh_CN', 'es': 'es_ES', 'ja': 'ja_JP', 'de': 'de_DE',
@@ -88,7 +92,7 @@ def translate(html: str, table: dict, lang: str) -> str:
             value = escape(word(key), quote=True)
             tag, n = re.subn(rf'(\s{attr}=")[^"]*(")', lambda a: a.group(1) + value + a.group(2), tag, count=1)
             if not n:
-                raise SystemExit(f'build_site.py: src/index.html names {attr} for {key!r} but has no {attr}=')
+                raise SystemExit(f'build_site.py: src/site/index.html names {attr} for {key!r} but has no {attr}=')
         return tag
     return re.sub(r'<[^>]*\sdata-i18n-[\w-]+="[^"]*"[^>]*>', attrs, html)
 
@@ -109,14 +113,15 @@ def page(src_html: str, langs: list, table: dict, lang: str) -> str:
         nonlocal html
         html, n = re.subn(pattern, lambda m: repl, html, count=1)
         if n != 1:
-            raise SystemExit(f'build_site.py: src/index.html has no {pattern!r}')
+            raise SystemExit(f'build_site.py: src/site/index.html has no {pattern!r}')
 
     canonical = url(lang)
     sub(r'<html lang="[^"]*">', f'<html lang="{lang}">')
-    if lang != 'en':
+    if lang == 'en':
+        sub(r'\n\t<base href="\.\./">', '')
+    else:
         title = escape(table['meta.title'], quote=True)
         description = escape(table['meta.description'], quote=True)
-        sub(r'<meta charset="UTF-8">', '<meta charset="UTF-8">\n\t<base href="../">')
         sub(r'<title>.*?</title>', f'<title>{title}</title>')
         sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{description}">')
         sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{title}">')
@@ -151,16 +156,14 @@ def main() -> None:
     missing = [code for code in langs if code != 'en' and code not in site]
     if missing:
         raise SystemExit(f'build_site.py: src/site/i18n.json has no words for {missing}')
-    src_html = (SRC / 'index.html').read_text(encoding='utf-8')
+    src_html = (SRC / 'site' / 'index.html').read_text(encoding='utf-8')
 
     shutil.rmtree(SITE, ignore_errors=True)
     SITE.mkdir(parents=True)
-    for name in COPY:
-        path = SRC / name
-        if path.is_dir():
-            shutil.copytree(path, SITE / name, ignore=lambda folder, names: LEAVE_OUT & set(names))
-        else:
-            shutil.copy2(path, SITE / name)
+    for name in FOLDERS:
+        shutil.copytree(SRC / name, SITE / name, ignore=lambda folder, names: LEAVE_OUT & set(names))
+    for name in AT_ROOT:
+        shutil.copy2(SRC / name, SITE)
     for lang in langs:
         out = SITE / ('' if lang == 'en' else lang) / 'index.html'
         out.parent.mkdir(exist_ok=True)
