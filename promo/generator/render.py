@@ -1,6 +1,6 @@
 """Render every designed image of the extension into promo/out/, by where each goes.
 
-    pip install playwright && playwright install chromium
+    pip install playwright pillow && playwright install chromium
     python promo/generator/render.py
 
 Writes the stores' images (not in git) into promo/out/store/, one set for both the Chrome Web Store and Edge Add-ons:
@@ -16,7 +16,10 @@ one set to keep. (packaging/render_icons.py adds logo-300x300.png beside them, f
 And
     promo/out/social-preview.png             GitHub's preview of the repository, uploaded in its Settings
     promo/out/portfolio.png                  1080x1080, a tile for a job profile's portfolio
-and copies the social preview into src/site/, which git keeps: the README shows it, and the site as its link preview.
+and, into src/site/, which git keeps, what the README, the website and posts elsewhere show:
+    social-preview.png                       the same, as the README's picture and the site's link preview
+    screenshots/1-feed.jpg…                  the screenshots
+    app-icon.png, badges/*.png               the icon and the store badges, for places that can't show SVG
 
 The fish are real: src/shared/koi.js runs on the page. Everything here is on this machine, so no network is needed.
 Its clock and its dice are this script's, so a render gives the same fish
@@ -34,14 +37,17 @@ import base64
 import json
 import os
 import sys
+from io import BytesIO
 from pathlib import Path
 
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 GENERATOR = Path(__file__).resolve().parent
 ROOT = GENERATOR.parents[1]
 KOI = (ROOT / 'src' / 'shared' / 'koi.js').read_text(encoding='utf-8')
-SOCIAL_IMAGE = ROOT / 'src' / 'site' / 'social-preview.png'   # the README's picture, and the site's link preview (og:image)
+SITE = ROOT / 'src' / 'site'
+SOCIAL_IMAGE = SITE / 'social-preview.png'   # the README's picture, and the site's link preview (og:image)
 
 PAGE = (GENERATOR / 'page.html').as_uri()   # the page the koi swim over: our own
 
@@ -161,6 +167,28 @@ def lay_out(browser, shots, layout, size, *outs, photo=None):
         print('wrote ' + out.relative_to(ROOT).as_posix())
 
 
+def site_screenshot(name, png):
+    """A screenshot as a JPEG in src/site/screenshots/: screenshot-1-feed.png is 1-feed.jpg."""
+    out = SITE / 'screenshots' / (Path(name).stem.removeprefix('screenshot-') + '.jpg')
+    Image.open(BytesIO(png)).convert('RGB').save(out, quality=82, optimize=True, progressive=True)
+    print('wrote ' + out.relative_to(ROOT).as_posix())
+
+
+def site_png(browser, svg, out, height):
+    """An SVG as a PNG at `out`, `height` pixels tall."""
+    page = browser.new_page()
+    page.goto(svg.as_uri())
+    ratio = page.evaluate('(b => b.width / b.height)(document.documentElement.viewBox.baseVal)')
+    width = round(height * ratio)
+    page.set_viewport_size({'width': width, 'height': height})
+    source = 'data:image/svg+xml;base64,' + base64.b64encode(svg.read_bytes()).decode()
+    page.goto('about:blank')
+    page.set_content(f'<body style="margin:0"><img src="{source}" width="{width}" height="{height}" style="display:block"></body>')
+    page.screenshot(path=str(out), omit_background=True)
+    page.close()
+    print('wrote ' + out.relative_to(ROOT).as_posix())
+
+
 def main():
     photo = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else None
     out = ROOT / 'promo' / 'out' / (photo.stem if photo else '')
@@ -168,11 +196,18 @@ def main():
         browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None)
         shots = captures(browser)
         for n, name in enumerate(('feed', 'pond', 'tune'), 1):
-            lay_out(browser, shots, f'shots.html?{name}', (1280, 800), out / 'store' / f'screenshot-{n}-{name}.png', photo=photo)
+            shot = out / 'store' / f'screenshot-{n}-{name}.png'
+            lay_out(browser, shots, f'shots.html?{name}', (1280, 800), shot, photo=photo)
+            if not photo:
+                site_screenshot(shot.name, shot.read_bytes())
         lay_out(browser, shots, 'promo.html?small', (440, 280), out / 'store' / 'promo-440x280.png', photo=photo)
         lay_out(browser, shots, 'promo.html?marquee', (1400, 560), out / 'store' / 'promo-1400x560.png', photo=photo)
         lay_out(browser, shots, 'promo.html?social', (1280, 640), out / 'social-preview.png', *(() if photo else (SOCIAL_IMAGE,)), photo=photo)
         lay_out(browser, shots, 'portfolio.html', (1080, 1080), out / 'portfolio.png', photo=photo)
+        if not photo:
+            site_png(browser, ROOT / 'src' / 'shared' / 'app-icon.svg', SITE / 'app-icon.png', 180)
+            for badge in ('chrome', 'firefox', 'edge'):
+                site_png(browser, SITE / 'badges' / f'{badge}.svg', SITE / 'badges' / f'{badge}.png', 50)
         browser.close()
 
 

@@ -2,9 +2,9 @@
 
   <img src="src/shared/app-icon.svg" width="180"><br>
 
-  <a href="https://chromewebstore.google.com/detail/koi-pond-fish-on-your-web/kappohdhbponbogmmkgndedgkjjgecen"><img src="src/site/badges/badge-chrome.svg" height="50"></a>
-  <a href="https://addons.mozilla.org/firefox/addon/koi-pond/"><img src="src/site/badges/badge-firefox.svg" height="50"></a>
-  <a href="https://microsoftedge.microsoft.com/addons/detail/koi-pond-fish-on-your-we/kdamcemflkbgcafknokilleofcfldndj"><img src="src/site/badges/badge-edge.svg" height="50"></a>
+  <a href="https://chromewebstore.google.com/detail/koi-pond-fish-on-your-web/kappohdhbponbogmmkgndedgkjjgecen"><img src="src/site/badges/chrome.svg" height="50"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/koi-pond/"><img src="src/site/badges/firefox.svg" height="50"></a>
+  <a href="https://microsoftedge.microsoft.com/addons/detail/koi-pond-fish-on-your-we/kdamcemflkbgcafknokilleofcfldndj"><img src="src/site/badges/edge.svg" height="50"></a>
 
   <h1>Koi Pond - Fish on Your Webpages</h1>
 

@@ -12,7 +12,7 @@ A version moves from left to right. Checked on 2026-12-26; update the table at e
 
 - The site and README already link to the Firefox listing, by the user's decision. 1.1.0 isn't tagged, also the user's
   decision.
-- See `docs/RELEASING.md` for the release steps.
+- See `releasing/README.md` for the release steps.
 
 ## When the release package changes
 
@@ -73,7 +73,7 @@ fixed checklist.
 ### Done on 2026-12-21
 
 - Title and description led by the Japanese koi pond; `og:site_name`, `alternateName`, the author's profiles in the
-  structured data; keywords tag removed; `src/site/robots.txt` with a `Sitemap:` line and `src/sitemap.xml`.
+  structured data; keywords tag removed; `src/site/robots.txt` with a `Sitemap:` line and a sitemap.
 - README rewritten to lead with the stores. An AI search summary had described Koi Pond as something you "load
   unpacked… rather than a store release", because the README opened with developer instructions: AI answers read
   READMEs, so keep the README's first screen about installing from the stores.
@@ -97,4 +97,5 @@ fixed checklist.
 
 - `src/shared/panel.css`'s first comment still says `src/index.html` (now `src/site/index.html`): it ships in the
   extension, so fix it with the next version rather than bump for it.
+- `src/extension/background.js` still points to `docs/RELEASING.md` in a comment (now `releasing/README.md`): the same.
 - The dragon koi's banner on the site stays in English: the site doesn't load the extension's `i18n.js`.
