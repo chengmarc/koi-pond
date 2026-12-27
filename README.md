@@ -8,7 +8,9 @@
 
   <h1>Koi Pond - Fish on Your Webpages</h1>
 
-  <a href="https://www.youtube.com/watch?v=BfvEPJHBFoA"><img src="src/site/social-preview.png"></a>
+  <a href="https://www.youtube.com/watch?v=BfvEPJHBFoA"><img src="src/site/screenshots/1-feed.jpg"></a>
+  <img src="src/site/screenshots/2-pond.jpg">
+  <img src="src/site/screenshots/3-tune.jpg">
 
 </div>
 

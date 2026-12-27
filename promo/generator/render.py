@@ -17,8 +17,8 @@ And
     promo/out/social-preview.png             GitHub's preview of the repository, uploaded in its Settings
     promo/out/portfolio.png                  1080x1080, a tile for a job profile's portfolio
 and, into src/site/, which git keeps, what the README, the website and posts elsewhere show:
-    social-preview.png                       the same, as the README's picture and the site's link preview
-    screenshots/1-feed.jpg…                  the screenshots
+    social-preview.png                       the same, as the site's link preview
+    screenshots/1-feed.jpg…                  the screenshots, in the README
 
 The fish are real: src/shared/koi.js runs on the page. Everything here is on this machine, so no network is needed.
 Its clock and its dice are this script's, so a render gives the same fish
@@ -46,7 +46,7 @@ GENERATOR = Path(__file__).resolve().parent
 ROOT = GENERATOR.parents[1]
 KOI = (ROOT / 'src' / 'shared' / 'koi.js').read_text(encoding='utf-8')
 SITE = ROOT / 'src' / 'site'
-SOCIAL_IMAGE = SITE / 'social-preview.png'   # the README's picture, and the site's link preview (og:image)
+SOCIAL_IMAGE = SITE / 'social-preview.png'   # the site's link preview (og:image)
 
 PAGE = (GENERATOR / 'page.html').as_uri()   # the page the koi swim over: our own
 
