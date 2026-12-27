@@ -1,5 +1,5 @@
 /* The look shared by the designed images (shots.html, promo.html, portfolio.html), as on the site: the koi pond
-   (src/site/pond.webp) a little blurred and shaded on the left where the words are; the words
+   (src/site/pond/photo.webp) a little blurred and shaded on the left where the words are; the words
    in paper white, a line of Japanese written down beside them with a hairline between; the name with the 鯉 seal;
    and a browser window, in paper and stone, to put a captured page in. Shippori Mincho for what is read slowly,
    DM Sans for the rest; koi red only for the seal. */
@@ -15,11 +15,11 @@ html, body { height: 100%; overflow: hidden; }
 /* The photo is on the body, for render.py to wait for; ::before lays it again on top, blurred and shaded. */
 body {
   position: relative; font-family: 'DM Sans', sans-serif; color: var(--paper);
-  background: #0f1c1a var(--photo, url('../../src/site/pond.webp')) center / cover;
+  background: #0f1c1a var(--photo, url('../../src/site/pond/photo.webp')) center / cover;
   text-shadow: 0 1px 12px rgba(5, 14, 12, .6);
 }
 body::before { content: ''; position: absolute; inset: -16px; z-index: -1;
-  background: linear-gradient(90deg, rgba(8, 18, 16, .6), rgba(8, 18, 16, .28) 55%, rgba(8, 18, 16, .16)), var(--photo, url('../../src/site/pond.webp')) center / cover;
+  background: linear-gradient(90deg, rgba(8, 18, 16, .6), rgba(8, 18, 16, .28) 55%, rgba(8, 18, 16, .16)), var(--photo, url('../../src/site/pond/photo.webp')) center / cover;
   filter: blur(3px); }
 body > * { position: relative; }
 h1 { font: 500 52px/1.16 var(--serif); letter-spacing: -.005em; text-wrap: balance; }

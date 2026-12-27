@@ -40,8 +40,8 @@ ORIGIN = 'https://koi-pond.chengmarc.com'
 # What the site serves from src/, beside the pages: folders, and files that go at the root.
 FOLDERS = ['site', 'shared']
 AT_ROOT = ['site/robots.txt', 'shared/app-icon.svg']
-# Left out of site/: what goes at the root; the photo pond-*.webp are made from; the words, already in the pages.
-LEAVE_OUT = {'index.html', 'robots.txt', 'pond.webp', 'i18n.json'}
+# Left out of site/: what goes at the root; the photo photo-*.webp are made from; the words, already in the pages.
+LEAVE_OUT = {'index.html', 'robots.txt', 'photo.webp', 'i18n.json'}
 
 # Open Graph wants a territory with each language.
 OG_LOCALE = {'en': 'en_US', 'zh-CN': 'zh_CN', 'es': 'es_ES', 'ja': 'ja_JP', 'de': 'de_DE',
