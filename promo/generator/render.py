@@ -19,7 +19,6 @@ And
 and, into src/site/, which git keeps, what the README, the website and posts elsewhere show:
     social-preview.png                       the same, as the README's picture and the site's link preview
     screenshots/1-feed.jpg…                  the screenshots
-    app-icon.png, badges/*.png               the icon and the store badges, for places that can't show SVG
 
 The fish are real: src/shared/koi.js runs on the page. Everything here is on this machine, so no network is needed.
 Its clock and its dice are this script's, so a render gives the same fish
@@ -174,21 +173,6 @@ def site_screenshot(name, png):
     print('wrote ' + out.relative_to(ROOT).as_posix())
 
 
-def site_png(browser, svg, out, height):
-    """An SVG as a PNG at `out`, `height` pixels tall."""
-    page = browser.new_page()
-    page.goto(svg.as_uri())
-    ratio = page.evaluate('(b => b.width / b.height)(document.documentElement.viewBox.baseVal)')
-    width = round(height * ratio)
-    page.set_viewport_size({'width': width, 'height': height})
-    source = 'data:image/svg+xml;base64,' + base64.b64encode(svg.read_bytes()).decode()
-    page.goto('about:blank')
-    page.set_content(f'<body style="margin:0"><img src="{source}" width="{width}" height="{height}" style="display:block"></body>')
-    page.screenshot(path=str(out), omit_background=True)
-    page.close()
-    print('wrote ' + out.relative_to(ROOT).as_posix())
-
-
 def main():
     photo = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else None
     out = ROOT / 'promo' / 'out' / (photo.stem if photo else '')
@@ -204,10 +188,6 @@ def main():
         lay_out(browser, shots, 'promo.html?marquee', (1400, 560), out / 'store' / 'promo-1400x560.png', photo=photo)
         lay_out(browser, shots, 'promo.html?social', (1280, 640), out / 'social-preview.png', *(() if photo else (SOCIAL_IMAGE,)), photo=photo)
         lay_out(browser, shots, 'portfolio.html', (1080, 1080), out / 'portfolio.png', photo=photo)
-        if not photo:
-            site_png(browser, ROOT / 'src' / 'shared' / 'app-icon.svg', SITE / 'app-icon.png', 180)
-            for badge in ('chrome', 'firefox', 'edge'):
-                site_png(browser, SITE / 'badges' / f'{badge}.svg', SITE / 'badges' / f'{badge}.png', 50)
         browser.close()
 
 

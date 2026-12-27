@@ -7,7 +7,6 @@ packaging/icons/*.png linguist-generated
 
 # promo/generator/render.py: the pictures the README, the site and posts elsewhere show
 src/site/*.png linguist-generated
-src/site/badges/*.png linguist-generated
 src/site/screenshots/*.jpg linguist-generated
 
 # packaging/paint_fish.py, with paint_fish.js
