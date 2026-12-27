@@ -12,7 +12,24 @@ A version moves from left to right. Checked on 2026-12-26; update the table at e
 
 - The site and README already link to the Firefox listing, by the user's decision. 1.1.0 isn't tagged, also the user's
   decision.
-- See `releasing/README.md` for the release steps.
+
+## To release
+
+1. Set the version in `packaging/manifest.json`, then run `python packaging/build.py`.
+2. Check the Firefox package with `npx addons-linter build/firefox`. Three warnings are expected: two for `offscreen`, one
+   for Firefox for Android.
+3. Try `build/chrome/` (Load unpacked) and `build/firefox/` (`about:debugging`, Load Temporary Add-on): the popup,
+   Alt+Shift+K, the permission prompt, switching tabs, and the dragon koi.
+4. If the look changed, run `python promo/generator/render.py`, and commit what it changes in `src/site/`.
+5. Upload the zips in `dist/`: the Chrome one to Chrome and Edge, the Firefox one to Firefox. Each store's fields are in
+   `promo/listing/`, the images in `promo/out/store/`.
+6. Update the table above.
+
+The dragon koi is rare. To see it every time, run `chrome.storage.local.set({ dragon: 'always' })` in the extension's
+console; `chrome.storage.local.remove('dragon')` puts the luck back.
+
+A push to main publishes the website. Everything in `src/site/` is then at `https://koi-pond.chengmarc.com/site/`, for posts
+elsewhere.
 
 ## When the release package changes
 
@@ -97,5 +114,5 @@ fixed checklist.
 
 - `src/shared/panel.css`'s first comment still says `src/index.html` (now `src/site/index.html`): it ships in the
   extension, so fix it with the next version rather than bump for it.
-- `src/extension/background.js` still points to `docs/RELEASING.md` in a comment (now `releasing/README.md`): the same.
+- `src/extension/background.js` still points to `docs/RELEASING.md` in a comment (now "To release" above): the same.
 - The dragon koi's banner on the site stays in English: the site doesn't load the extension's `i18n.js`.
