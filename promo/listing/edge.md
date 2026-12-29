@@ -49,14 +49,14 @@ promo/out/store/promo-440x280.png
 ### Screenshots (1280x800)
 
 ```text
-promo/out/store/en/screenshot-1-feed.png
-promo/out/store/en/screenshot-2-tune.png
+promo/out/store/en/screenshot-1-en.png
+promo/out/store/en/screenshot-2-en.png
 ```
 
 Those are for English. Each other language has its own two, in its store listing. At most 6.
 
 ```text
-promo/out/store/<language>/screenshot-1-feed.png, screenshot-2-tune.png
+promo/out/store/<language>/screenshot-1-<language>.png, screenshot-2-<language>.png
 <language>: es, fr, pt-BR, de, ru, zh-CN, ja
 ```
 

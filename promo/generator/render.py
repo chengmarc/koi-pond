@@ -5,8 +5,8 @@
 
 Writes the stores' images (not in git) into promo/out/store/, one set for both the Chrome Web Store and Edge Add-ons:
     <language>/              the screenshots in each language (en, es, fr, pt-BR…), for its listing on Chrome and Edge:
-        screenshot-1-feed.png    1280x800, koi coming for food
-        screenshot-2-tune.png    1280x800, the popup
+        screenshot-1-<language>.png    1280x800, koi coming for food
+        screenshot-2-<language>.png    1280x800, the popup
     promo-440x280.png        the stores' small tile
     promo-1400x560.png       the marquee (Chrome), the large tile (Edge)
 They show the koi on page.html, an article of our own, with no browser around it. That is what Edge Add-ons asks
@@ -195,14 +195,19 @@ def lay_out(browser, shots, layout, size, *outs, photo=None, lang='en'):
 
 
 def site_screenshot(name, png):
-    """A screenshot as a JPEG in src/site/screenshots/: screenshot-1-feed.png is 1-feed.jpg."""
-    out = SITE / 'screenshots' / (Path(name).stem.removeprefix('screenshot-') + '.jpg')
+    """A screenshot as a JPEG in src/site/screenshots/, without a language: 1-feed.jpg."""
+    out = SITE / 'screenshots' / name
     Image.open(BytesIO(png)).convert('RGB').save(out, quality=82, optimize=True, progressive=True)
     print('wrote ' + out.relative_to(ROOT).as_posix())
 
 
 def launch(p):
     return p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None)
+
+
+def store_file(out, n, lang):
+    """Where a screenshot goes: its name says its language, so no two are alike once out of their folders."""
+    return out / 'store' / lang / f'screenshot-{n}-{lang}.png'
 
 
 def screenshots(lang):
@@ -212,7 +217,7 @@ def screenshots(lang):
         shots = captures(browser, names=SCREENSHOTS, lang=lang)
         for n, name in enumerate(SCREENSHOTS, 1):
             lay_out(browser, shots, f'shots.html?{name}', (1280, 800),
-                    ROOT / 'promo' / 'out' / 'store' / lang / f'screenshot-{n}-{name}.png', lang=lang)
+                    store_file(ROOT / 'promo' / 'out', n, lang), lang=lang)
         browser.close()
 
 
@@ -232,10 +237,10 @@ def english(out, photo):
         browser = launch(p)
         shots = captures(browser)
         for n, name in enumerate(SCREENSHOTS, 1):
-            shot = out / 'store' / 'en' / f'screenshot-{n}-{name}.png'
+            shot = store_file(out, n, 'en')
             lay_out(browser, shots, f'shots.html?{name}', (1280, 800), shot, photo=photo)
             if not photo:
-                site_screenshot(shot.name, shot.read_bytes())
+                site_screenshot(f'{n}-{name}.jpg', shot.read_bytes())
         lay_out(browser, shots, 'promo.html?small', (440, 280), out / 'store' / 'promo-440x280.png', photo=photo)
         lay_out(browser, shots, 'promo.html?marquee', (1400, 560), out / 'store' / 'promo-1400x560.png', photo=photo)
         lay_out(browser, shots, 'promo.html?social', (1280, 640), out / 'social-preview.png', *(() if photo else (SOCIAL_IMAGE,)), photo=photo)

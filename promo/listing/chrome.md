@@ -25,15 +25,15 @@ packaging/icons/icon-128.png
 ### Screenshots (1280x800)
 
 ```text
-promo/out/store/en/screenshot-1-feed.png
-promo/out/store/en/screenshot-2-tune.png
+promo/out/store/en/screenshot-1-en.png
+promo/out/store/en/screenshot-2-en.png
 ```
 
 Those are the global ones, in English. Each other language has its own two, under Localized screenshots, with the language picked
 there; the store shows them before the global ones. At most 5.
 
 ```text
-promo/out/store/<language>/screenshot-1-feed.png, screenshot-2-tune.png
+promo/out/store/<language>/screenshot-1-<language>.png, screenshot-2-<language>.png
 <language>: es, fr, pt-BR, de, ru, zh-CN, ja
 ```
 

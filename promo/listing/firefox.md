@@ -54,8 +54,8 @@ Access to all sites is needed because the fish are drawn over whichever page is 
 ### Screenshots (1280x800)
 
 ```text
-promo/out/store/en/screenshot-1-feed.png
-promo/out/store/en/screenshot-2-tune.png
+promo/out/store/en/screenshot-1-en.png
+promo/out/store/en/screenshot-2-en.png
 ```
 
 One set for every language: Firefox can't localize the pictures, only their captions.
