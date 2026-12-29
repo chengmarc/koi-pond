@@ -21,6 +21,9 @@ hreflang links to every language, og:locale, and the language menu's links. The 
 so dist/site/ works opened from disk too. src/site/index.html has the same <base>, one folder down in src/; the
 English page, at the root, drops it.
 
+The English page also starts with a short script, ROUTE below: a visitor whose browser asks for another of these languages goes
+to that page.
+
 Only what the site uses is copied: not src/extension/, the raw pond photo, or i18n.json. dist/ is not kept in git.
 
 Workers Builds runs this before each deploy (build command `python3 packaging/build_site.py`).
@@ -49,6 +52,28 @@ OG_LOCALE = {'en': 'en_US', 'es': 'es_ES', 'fr': 'fr_FR', 'pt-BR': 'pt_BR',
 # Each language in its own name, for the language menu.
 NAMES = {'en': 'English', 'es': 'Español', 'fr': 'Français', 'pt-BR': 'Português',
          'de': 'Deutsch', 'ru': 'Русский', 'zh-CN': '简体中文', 'ja': '日本語'}
+
+# On / only, before anything is drawn: go to the visitor's language. That's the one they last chose in the language menu
+# (site.js keeps it), else the first of the browser's languages there's a page for, by the extension's rule
+# (src/extension/i18n.js). Whoever comes to / from this site asked for English, so they stay. A language's own address
+# never sends anyone elsewhere, so a shared link opens as it was sent. LANGS is filled in from the languages there are.
+ROUTE = '''
+	<script>
+		(() => {
+			if (!location.protocol.startsWith('http') || document.referrer.startsWith(location.origin + '/')) return;
+			const langs = LANGS;
+			let lang = null;
+			try { lang = localStorage.getItem('koi-pond-language'); } catch { /* no storage: nothing was kept */ }
+			if (!langs.includes(lang)) {
+				const page = (tag) => {
+					const base = tag.toLowerCase().split('-')[0];
+					return langs.find((code) => code.toLowerCase().split('-')[0] === base);
+				};
+				lang = (navigator.languages || [navigator.language || 'en']).map(page).find(Boolean);
+			}
+			if (lang && lang !== 'en') location.replace('/' + lang + '/' + location.search + location.hash);
+		})();
+	</script>'''
 
 
 def extension_strings() -> dict:
@@ -118,7 +143,7 @@ def page(src_html: str, langs: list, table: dict, lang: str) -> str:
     canonical = url(lang)
     sub(r'<html lang="[^"]*">', f'<html lang="{lang}">')
     if lang == 'en':
-        sub(r'\n\t<base href="\.\./">', '')
+        sub(r'\n\t<base href="\.\./">', ROUTE.replace('LANGS', json.dumps(langs)))
     else:
         title = escape(table['meta.title'], quote=True)
         description = escape(table['meta.description'], quote=True)

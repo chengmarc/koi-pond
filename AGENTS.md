@@ -113,6 +113,10 @@ fixed checklist.
   `src/site/i18n.json`; the fish panel's are the extension's (`src/extension/i18n.js`). A key missing for a language
   stops the build. The Japanese written into the design (the vertical lines, the rail, the 登竜門 seal) stays
   Japanese in every language. On `/ja/`, `word-break: auto-phrase` keeps Japanese lines from breaking inside words.
+- **`/` goes to the visitor's language, by the user's decision (2026-12-29):** a short script at the top of the English
+  page (`ROUTE` in `packaging/build_site.py`) follows the language last chosen in the menu, else the browser's. The
+  other addresses never redirect, and choosing English in the menu stays English. Google's crawler asks in English, so
+  it still sees `/` in English, and `hreflang` leads it to the rest.
 - **On a phone the site is a page about the extension, by the user's decision:** the koi swim, but a tap doesn't feed
   them (`site.js` stops it before `koi.js`), the panel is hidden, and the hero says it's for Chrome and Edge on a
   computer.

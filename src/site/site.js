@@ -67,6 +67,13 @@
     },
   };
 
+  // A language chosen in the menu is kept: / goes to it from then on (ROUTE in packaging/build_site.py). Before the phone's
+  // listener below, which stops every click after it.
+  addEventListener('click', (e) => {
+    const link = e.target.closest?.('.langs a');
+    if (link) kept('language', link.hreflang);
+  }, true);
+
   // A phone gets a page about the extension, not a pond to play with (site.css): the koi swim, but a tap doesn't
   // feed them. This runs before koi.js puts its own listener on the window, so it can stop the tap reaching it.
   const phone = matchMedia('(max-width: 760px)');
