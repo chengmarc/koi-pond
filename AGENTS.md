@@ -8,7 +8,7 @@ A version moves from left to right. Checked on 2026-12-29; update the table at e
 | ---------------- | ----------------- | ------------ | --------- |
 | Chrome Web Store | 1.1.1             | 1.1.1        | 1.1.0     |
 | Edge Add-ons     | 1.1.1             | 1.1.1        | 1.0.0     |
-| Firefox Add-ons  | 1.1.1             | 1.1.1        | 1.1.0     |
+| Firefox Add-ons  | 1.1.1             | 1.1.1        | 1.1.1     |
 
 - 1.1.1: the store name and summary, the popup's notes and the dragon koi's banner in each language rewritten to read as
   native, not as translated English.

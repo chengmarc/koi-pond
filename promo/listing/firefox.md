@@ -16,6 +16,11 @@ No. The code in the package is the code in the repository.
 
 koi-pond (addons.mozilla.org/firefox/addon/koi-pond/)
 
+### Name and summary
+
+`appName` and `appDescription` in `packaging/_locales/<language>/messages.json`, each language into its own listing. A new
+version doesn't change them here (seen with 1.1.1), so paste them again when they change.
+
 ### Description
 
 [description.md](description.md), each language into its own listing.
