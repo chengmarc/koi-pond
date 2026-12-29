@@ -19,7 +19,8 @@ koi-pond (addons.mozilla.org/firefox/addon/koi-pond/)
 ### Name and summary
 
 `appName` and `appDescription` in `packaging/_locales/<language>/messages.json`, each language into its own listing. A new
-version doesn't change them here (seen with 1.1.1), so paste them again when they change.
+version doesn't change them here (seen with 1.1.1). `python3 promo/firefox_listing.py` shows what would change in the
+name, summary, description and captions, in every language; with `--send` it fills them in.
 
 ### Description
 
