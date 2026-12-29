@@ -49,9 +49,15 @@ promo/out/store/promo-440x280.png
 ### Screenshots (1280x800)
 
 ```text
-promo/out/store/screenshot-1-feed.png
-promo/out/store/screenshot-2-pond.png
-promo/out/store/screenshot-3-tune.png
+promo/out/store/en/screenshot-1-feed.png
+promo/out/store/en/screenshot-2-tune.png
+```
+
+Those are for English. Each other language has its own two, in its store listing. At most 6.
+
+```text
+promo/out/store/<language>/screenshot-1-feed.png, screenshot-2-tune.png
+<language>: es, fr, pt-BR, de, ru, zh-CN, ja
 ```
 
 ### Large promotional tile (1400x560)
@@ -74,28 +80,10 @@ Each language has its own, in its store listing: at most 7 terms, 30 characters 
 fish · koi · koi pond · aquarium · virtual pet · fish for cats · desktop pet
 ```
 
-#### 简体中文
-
-```text
-锦鲤 · 鱼 · 养鱼 · 鱼缸 · 水族馆 · 桌面宠物 · 给猫看的鱼
-```
-
 #### Español
 
 ```text
 peces · koi · pez koi · estanque koi · acuario · mascota virtual · peces para gatos
-```
-
-#### 日本語
-
-```text
-鯉 · 錦鯉 · 鯉の池 · 魚 · アクアリウム · デスクトップペット · 猫が見る魚
-```
-
-#### Deutsch
-
-```text
-Fische · Koi · Koiteich · Aquarium · virtuelles Haustier · Desktop-Haustier · Fische für Katzen
 ```
 
 #### Français
@@ -110,8 +98,26 @@ poissons · koï · carpe koï · bassin koï · aquarium · animal virtuel · p
 peixes · koi · carpa koi · lago de carpas · aquário · bichinho virtual · peixes para gatos
 ```
 
+#### Deutsch
+
+```text
+Fische · Koi · Koiteich · Aquarium · virtuelles Haustier · Desktop-Haustier · Fische für Katzen
+```
+
 #### Русский
 
 ```text
 рыбки · кои · карпы кои · пруд с кои · аквариум · виртуальный питомец · рыбки для кошек
+```
+
+#### 简体中文
+
+```text
+锦鲤 · 鱼 · 养鱼 · 鱼缸 · 水族馆 · 桌面宠物 · 给猫看的鱼
+```
+
+#### 日本語
+
+```text
+鯉 · 錦鯉 · 鯉の池 · 魚 · アクアリウム · デスクトップペット · 猫が見る魚
 ```

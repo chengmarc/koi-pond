@@ -9,8 +9,7 @@
   <h1>Koi Pond - Fish on Your Webpages</h1>
 
   <a href="https://www.youtube.com/watch?v=BfvEPJHBFoA"><img src="src/site/screenshots/1-feed.jpg"></a>
-  <img src="src/site/screenshots/2-pond.jpg">
-  <img src="src/site/screenshots/3-tune.jpg">
+  <img src="src/site/screenshots/2-tune.jpg">
 
 </div>
 
@@ -29,7 +28,7 @@ from tab to tab.
 - **Out of the way.** They swim on top of the page without blocking it. Alt+Shift+K sends them away and calls them
   back.
 - **Private.** No account, no ads. Koi Pond doesn't read the pages you visit and sends nothing anywhere.
-- **In eight languages:** English, 简体中文, Español, 日本語, Deutsch, Français, Português, Русский.
+- **In eight languages:** English, Español, Français, Português, Deutsch, Русский, 简体中文, 日本語.
 
 ## License
 

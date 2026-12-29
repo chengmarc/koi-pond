@@ -1,6 +1,7 @@
 <!doctype html>
 <!-- The stores' screenshots: render.py loads this page at 1280 x 800, once per shot, named by the query string, and puts
-     its captures of page.html (and popup.html) into the <img>s by their data-capture. -->
+     its captures of page.html (and popup.html) into the <img>s by their data-capture. For a language other than English,
+     its words are i18n.json's, by data-i18n. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -13,20 +14,25 @@
   .col p { margin-top: 8px; font-size: 20px; }
   .window { --w: 1072px; left: 136px; top: 214px; }   /* clear of the Japanese and its hairline */
   .popup { position: absolute; right: 96px; top: 266px; width: 380px; border-radius: 6px; box-shadow: 0 0 0 1px rgba(3, 32, 44, .16), 0 18px 48px rgba(2, 24, 34, .42); }
+  /* The words in the scripts Shippori Mincho lacks, or has only some characters of: a serif the system has. */
+  .words:lang(zh-CN) h1 { font-family: 'Songti SC', 'STSong', 'SimSun', 'Noto Serif SC', serif; }
+  .words:lang(ja) h1 { font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif; }
+  .words:lang(ru) h1 { font-family: Georgia, 'Times New Roman', serif; }
+  .words:lang(zh-CN) p { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
+  .words:lang(ja) p { font-family: 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif; }
 </style>
 </head>
 <body>
 <script src="browser.js"></script>
 <script>
 const SHOTS = {
-  pond: ['どのページにも、鯉の池を。', 'Koi fish on your webpages', 'They swim over the page you have open, and leave it just as it is.', sheet('pond')],
   feed: ['餌を、ひとつまみ。', 'Click to feed them', 'Click an empty spot to drop a pinch of food, and they come for it.', sheet('feed')],
   tune: ['数と、大きさ。', 'Choose how many and how big', 'From 3 fish to 20, and from very small to very big.', sheet('tune') + '<img class="popup" data-capture="popup">'],
 };
-const name = layoutName('pond'), [jp, title, line, stage] = SHOTS[name];
+const name = layoutName('feed'), [jp, title, line, stage] = SHOTS[name];
 document.body.insertAdjacentHTML('afterbegin', `${stage}
   <div class="name"><img src="../../src/shared/app-icon.svg"><span>Koi Pond</span><span class="seal" lang="ja">鯉</span></div>
-  <div class="col"><p class="jp" lang="ja">${jp}</p><div class="words"><h1>${title}</h1><p>${line}</p></div></div>`);
+  <div class="col"><p class="jp" lang="ja">${jp}</p><div class="words"><h1 data-i18n="${name}.title">${title}</h1><p data-i18n="${name}.line">${line}</p></div></div>`);
 </script>
 </body>
 </html>

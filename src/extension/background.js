@@ -117,7 +117,7 @@ function share(text) {
 
 async function dragonComes() {
   let { luck, dragon } = await chrome.storage.local.get(['luck', 'dragon']);
-  if (dragon === 'always') return true;   // for filming: see docs/RELEASING.md
+  if (dragon === 'always') return true;   // for filming: see "To release" in AGENTS.md
   if (!luck) await chrome.storage.local.set({ luck: (luck = crypto.randomUUID()) });
   return share(`dragon ${luck}`) < DRAGON_COMPUTERS && Math.random() < DRAGON_RELEASES;
 }

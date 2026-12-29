@@ -5,7 +5,7 @@ so each has its own address that search engines can index, with its words alread
 
     dist/site/
         index.html          /: English, and the page for every other language (x-default)
-        zh-CN/  es/  ja/  de/  fr/  pt-BR/  ru/
+        es/  fr/  pt-BR/  de/  ru/  zh-CN/  ja/
         robots.txt  sitemap.xml
         site/  shared/      the files the pages use, as in src/
         app-icon.svg        the icon again, at the address it had before it moved into shared/
@@ -44,11 +44,11 @@ AT_ROOT = ['site/robots.txt', 'shared/app-icon.svg']
 LEAVE_OUT = {'index.html', 'robots.txt', 'photo.webp', 'i18n.json'}
 
 # Open Graph wants a territory with each language.
-OG_LOCALE = {'en': 'en_US', 'zh-CN': 'zh_CN', 'es': 'es_ES', 'ja': 'ja_JP', 'de': 'de_DE',
-             'fr': 'fr_FR', 'pt-BR': 'pt_BR', 'ru': 'ru_RU'}
+OG_LOCALE = {'en': 'en_US', 'es': 'es_ES', 'fr': 'fr_FR', 'pt-BR': 'pt_BR',
+             'de': 'de_DE', 'ru': 'ru_RU', 'zh-CN': 'zh_CN', 'ja': 'ja_JP'}
 # Each language in its own name, for the language menu.
-NAMES = {'en': 'English', 'zh-CN': '简体中文', 'es': 'Español', 'ja': '日本語', 'de': 'Deutsch',
-         'fr': 'Français', 'pt-BR': 'Português', 'ru': 'Русский'}
+NAMES = {'en': 'English', 'es': 'Español', 'fr': 'Français', 'pt-BR': 'Português',
+         'de': 'Deutsch', 'ru': 'Русский', 'zh-CN': '简体中文', 'ja': '日本語'}
 
 
 def extension_strings() -> dict:

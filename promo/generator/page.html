@@ -1,6 +1,7 @@
 <!doctype html>
 <!-- A page of our own for the koi to swim over in the stores' images (render.py): an ordinary article, nobody's
-     brand, written for this. render.py opens it at each scene's size. -->
+     brand, written for this. render.py opens it at each scene's size, and for the screenshots in each language puts
+     i18n.json's words in place of the English, by data-i18n. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -19,27 +20,32 @@
   .by { margin: 0 0 30px; font: 400 15px/1.4 'DM Sans', sans-serif; color: #6c7378; }
   h2 { margin: 34px 0 6px; font: 400 26px/1.25 Georgia, serif; }
   p { margin: 0 0 18px; }
+  /* The scripts Georgia and DM Sans lack: the system's sans, as Chinese and Japanese sites are set. */
+  :lang(zh-CN) :is(body, h1, h2) { font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
+  :lang(ja) :is(body, h1, h2) { font-family: 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif; word-break: auto-phrase; }
+  :is(:lang(zh-CN), :lang(ja)) :is(h1, h2) { font-weight: 600; letter-spacing: 0; }
+  :is(:lang(zh-CN), :lang(ja)) h1 { font-size: 38px; }
 </style>
 </head>
 <body>
-<header><b>Garden notes</b><span>Ponds</span><span>Planting</span><span>Seasons</span><span>About</span></header>
+<header><b data-i18n="page.site">Garden notes</b><span data-i18n="page.ponds">Ponds</span><span data-i18n="page.planting">Planting</span><span data-i18n="page.seasons">Seasons</span><span data-i18n="page.about">About</span></header>
 <main>
-  <p class="kicker">Ponds · 6 min read</p>
-  <h1>A small pond, kept well</h1>
-  <p class="by">On shade, still water and the slow work of keeping fish</p>
-  <p>A pond does not need to be large to be calm. A few square metres of water, a little shade in the afternoon and a
+  <p class="kicker" data-i18n="page.kicker">Ponds · 6 min read</p>
+  <h1 data-i18n="page.title">A small pond, kept well</h1>
+  <p class="by" data-i18n="page.by">On shade, still water and the slow work of keeping fish</p>
+  <p data-i18n="page.intro">A pond does not need to be large to be calm. A few square metres of water, a little shade in the afternoon and a
      place to sit beside it are enough to change how a garden feels. What matters is that the water stays clear and cool,
      and that whatever lives in it has room to move.</p>
-  <h2>Shade and depth</h2>
-  <p>Water that sits in full sun all day warms quickly, and warm water holds less oxygen. Planting on the south side, or a
+  <h2 data-i18n="page.shade">Shade and depth</h2>
+  <p data-i18n="page.shade.text">Water that sits in full sun all day warms quickly, and warm water holds less oxygen. Planting on the south side, or a
      simple screen, keeps the surface cooler through summer. Depth helps too: a deeper middle gives fish somewhere to rest
      when the shallows are warm, and somewhere to stay still through the cold months.</p>
-  <h2>Keeping the water clear</h2>
-  <p>Clear water is mostly a matter of balance. Plants along the edge take up what the fish leave behind, a gentle pump
+  <h2 data-i18n="page.clear">Keeping the water clear</h2>
+  <p data-i18n="page.clear.text">Clear water is mostly a matter of balance. Plants along the edge take up what the fish leave behind, a gentle pump
      keeps the water moving, and a filter sized for the pond does the rest. Change a little of the water often rather than
      a lot at once, and let new water stand before it goes in.</p>
-  <h2>Feeding</h2>
-  <p>Feed a little at a time, only as much as is eaten in a few minutes, and less as the water cools. Food left floating
+  <h2 data-i18n="page.feeding">Feeding</h2>
+  <p data-i18n="page.feeding.text">Feed a little at a time, only as much as is eaten in a few minutes, and less as the water cools. Food left floating
      clouds the water. The fish will come to the same corner at the same hour; it is one of the quieter pleasures of a
      pond, watching them rise for it.</p>
 </main>

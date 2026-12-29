@@ -4,12 +4,14 @@
 
 A version moves from left to right. Checked on 2026-12-26; update the table at every step.
 
-| Store            | 📁 In this folder | 📤 Submitted     | 🌍 Public |
-| ---------------- | ----------------- | ---------------- | --------- |
-| Chrome Web Store | 1.1.0             | 1.1.0            | 1.1.0     |
-| Edge Add-ons     | 1.1.0             | 1.1.0            | 1.0.0     |
-| Firefox Add-ons  | 1.1.0             | 1.1.0            | not yet   |
+| Store            | 📁 In this folder  | 📤 Submitted     | 🌍 Public |
+| ---------------- | ------------------ | ---------------- | --------- |
+| Chrome Web Store | 1.1.1 (unreleased) | 1.1.0            | 1.1.0     |
+| Edge Add-ons     | 1.1.1 (unreleased) | 1.1.0            | 1.0.0     |
+| Firefox Add-ons  | 1.1.1 (unreleased) | 1.1.0            | not yet   |
 
+- 1.1.1: the store name and summary, the popup's notes and the dragon koi's banner in each language rewritten to read as
+  native, not as translated English.
 - The site and README already link to the Firefox listing, by the user's decision. 1.1.0 isn't tagged, also the user's
   decision.
 
@@ -22,7 +24,8 @@ A version moves from left to right. Checked on 2026-12-26; update the table at e
    Alt+Shift+K, the permission prompt, switching tabs, and the dragon koi.
 4. If the look changed, run `python promo/generator/render.py`, and commit what it changes in `src/site/`.
 5. Upload the zips in `dist/`: the Chrome one to Chrome and Edge, the Firefox one to Firefox. Each store's fields are in
-   `promo/listing/`, the images in `promo/out/store/`.
+   `promo/listing/`, the images in `promo/out/store/`. Chrome and Edge take screenshots per language
+   (`promo/out/store/<language>/`, words in `promo/generator/i18n.json`); Firefox takes one set, with captions per language.
 6. Update the table above.
 
 The dragon koi is rare. To see it every time, run `chrome.storage.local.set({ dragon: 'always' })` in the extension's
@@ -42,6 +45,11 @@ released or submitted to a store:
 If the current version is already marked unreleased, don't bump again; add the change to its notes. `dist/site/` is the
 website, not a release: a change only there needs no bump. Never rebuild a released version's package from changed code
 under the same number.
+
+## Order of languages
+
+Wherever they are listed: English, Spanish, French, Portuguese, German, Russian, Chinese, Japanese (the user's order).
+The site's language menu and sitemap follow `src/extension/i18n.js`.
 
 ## To do
 
@@ -97,8 +105,8 @@ fixed checklist.
 
 ### Language pages and the phone page (2026-12-21)
 
-- `packaging/build_site.py` builds `dist/site/` (not in git), which the Worker serves: `/`, `/zh-CN/`, `/es/`,
-  `/ja/`, `/de/`, `/fr/`, `/pt-BR/`, `/ru/`, each with its words, title, description, canonical and `hreflang` in the
+- `packaging/build_site.py` builds `dist/site/` (not in git), which the Worker serves: `/`, `/es/`, `/fr/`,
+  `/pt-BR/`, `/de/`, `/ru/`, `/zh-CN/`, `/ja/`, each with its words, title, description, canonical and `hreflang` in the
   HTML, plus `sitemap.xml`, and only the files the site uses (this replaced `src/.assetsignore`). Workers Builds runs
   it before deploying (build command `python3 packaging/build_site.py`).
 - `src/site/index.html` is the one page, in English. Each word a visitor reads names its key (`data-i18n`,
@@ -112,7 +120,4 @@ fixed checklist.
 
 ### Open
 
-- `src/shared/panel.css`'s first comment still says `src/index.html` (now `src/site/index.html`): it ships in the
-  extension, so fix it with the next version rather than bump for it.
-- `src/extension/background.js` still points to `docs/RELEASING.md` in a comment (now "To release" above): the same.
 - The dragon koi's banner on the site stays in English: the site doesn't load the extension's `i18n.js`.

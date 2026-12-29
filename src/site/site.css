@@ -32,6 +32,10 @@ body { margin: 0; background: var(--deep); color: var(--paper); font: 300 17px/1
 h1, h2 { font-family: var(--serif); font-weight: 500; margin: 0; text-wrap: balance; }
 /* Japanese breaks lines between phrases, not inside a word (the /ja/ page; Chrome and Edge). */
 :lang(ja) { word-break: auto-phrase; }
+/* Shippori Mincho has no Cyrillic and only some Chinese: the headings and the panel's words take a serif the system has for
+   those, as in the popup (src/extension/popup.css), or a Mac sets Russian in a Japanese font's wide letters. */
+:root:lang(zh-CN) :is(h1, h2, .label > span:not([lang]), #state) { font-family: 'Songti SC', 'STSong', 'SimSun', 'Noto Serif SC', serif; }
+:root:lang(ru) :is(h1, h2, .label > span:not([lang]), #state) { font-family: Georgia, 'Times New Roman', serif; }
 p { margin: 0; text-wrap: pretty; }
 a { color: inherit; text-decoration-color: var(--line); text-underline-offset: .22em; }
 a:hover { text-decoration-color: currentColor; }

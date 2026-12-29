@@ -1,6 +1,6 @@
 {
   "appName": {
-    "message": "Koi Pond：在网页上游动的锦鲤",
+    "message": "Koi Pond：在网页上养一池锦鲤",
     "description": "The extension's name: the brand, then what it is. At most 75 characters."
   },
   "appShortName": {
@@ -8,7 +8,7 @@
     "description": "Where the name has to be short; the brand alone, the same in every language."
   },
   "appDescription": {
-    "message": "在你打开的网页上游动的锦鲤。可以喂它们，选择数量和大小，还能带着它们从一个标签页游到另一个。",
+    "message": "锦鲤在你浏览的网页上慢悠悠地游。点一下就能喂鱼，养几条、养多大都随你，换了标签页它们也跟着来。",
     "description": "The store summary and the extensions page's description; at most 132 characters."
   },
   "toggleCommand": {

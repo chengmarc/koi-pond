@@ -12,76 +12,76 @@ The same in all three stores. Edge wants at least 250 characters in each, so Chi
 • No account, no ads. The fish are only a layer on top: Koi Pond doesn't read the pages you visit.
 ```
 
-## 简体中文
-
-```text
-• 锦鲤在你打开的网页上游动，像一方安静的日式锦鲤池。安装后打开任意普通网页，它们就会游出来。
-• 点一下空白处，给它们喂食，鱼儿会游过来抢着吃。
-• 切换标签页或打开链接，同一群鱼会跟着你走。
-• 选择鱼的数量，从 3 条到 20 条；选择大小，从很小到很大。家里有猫的话，试试很大。
-• 不妨碍浏览：鱼在网页上方游动，链接和按钮照常可以点击。
-• 想专心的时候，按 Alt+Shift+K 就能让它们离开，再按一次又会回来。也可以点击工具栏上的图标来开关。
-• 不用账号，没有广告。鱼只是浮在上面的一层：Koi Pond 不读取你访问的网页，也不向任何地方发送任何数据。
-```
-
 ## Español
 
 ```text
-• Peces koi nadan sobre la página que tienes abierta.
-• Haz clic en un hueco vacío para darles de comer.
-• Cambia de pestaña o abre un enlace y los mismos peces vienen contigo.
-• Elige cuántos peces, de 3 a 20, y de qué tamaño, de muy pequeños a muy grandes. Si tienes gato, prueba con muy grandes.
-• Sin cuenta ni anuncios. Los peces son solo una capa por encima: Koi Pond no lee las páginas que visitas.
-```
-
-## 日本語
-
-```text
-• 開いているページの上を鯉が泳ぎます。
-• 何もないところをクリックすると、えさをあげられます。
-• タブを切り替えても、リンクを開いても、同じ鯉がついてきます。
-• ページの操作はそのまま。鯉が泳いでいても、リンクやボタンはいつもどおりクリックできます。
-• Alt+Shift+K を押すと鯉は去り、もう一度押すと戻ってきます。
-• 鯉の数は 3 匹から 20 匹まで、大きさはとても小さいからとても大きいまで選べます。猫を飼っているなら、とても大きいをどうぞ。
-• アカウントも広告もありません。鯉はページの上に重なっているだけで、Koi Pond は閲覧中のページを読み取りません。
-```
-
-## Deutsch
-
-```text
-• Kois schwimmen über die Seite, die du gerade offen hast.
-• Klick auf eine leere Stelle, um sie zu füttern.
-• Wechsle den Tab oder öffne einen Link, und dieselben Fische kommen mit.
-• Wähle, wie viele Fische, von 3 bis 20, und wie groß, von sehr klein bis sehr groß. Wenn du eine Katze hast, versuch sehr groß.
-• Kein Konto, keine Werbung. Die Fische liegen nur als Ebene darüber: Koi Pond liest die Seiten nicht, die du besuchst.
+• Unos peces koi nadan tranquilamente por la página que estás leyendo.
+• Haz clic en un espacio vacío: es la hora de comer, y vienen enseguida.
+• Cambia de pestaña o abre un enlace: los mismos peces te acompañan.
+• De 3 a 20 peces, de muy pequeños a muy grandes: tú decides. ¿Tienes gato? Prueba con «Muy grandes».
+• Sin cuentas ni anuncios. Koi Pond no lee las páginas que visitas ni envía ningún dato.
 ```
 
 ## Français
 
 ```text
-• Des koïs nagent sur la page que vous avez ouverte.
-• Cliquez sur un espace vide pour les nourrir.
-• Changez d’onglet ou ouvrez un lien, et les mêmes poissons vous suivent.
-• Choisissez combien de poissons, de 3 à 20, et leur taille, de très petits à très grands. Si vous avez un chat, essayez très grands.
-• Pas de compte, pas de publicité. Les poissons ne sont qu’une couche par-dessus : Koi Pond ne lit pas les pages que vous visitez.
+• Des carpes koï nagent tranquillement sur la page que vous êtes en train de lire.
+• Cliquez dans un espace vide : c’est l’heure du repas, et elles accourent.
+• Changez d’onglet, suivez un lien : les mêmes poissons vous accompagnent.
+• De 3 à 20 poissons, de très petits à très grands : à vous de choisir. Vous avez un chat ? Essayez « très grands ».
+• Ni compte, ni publicité. Koi Pond ne lit pas les pages que vous visitez et n’envoie aucune donnée.
 ```
 
 ## Português
 
 ```text
-• Carpas koi nadam sobre a página que você tem aberta.
-• Clique num espaço vazio para alimentá-las.
-• Troque de aba ou abra um link, e as mesmas carpas vão junto com você.
-• Escolha quantos peixes, de 3 a 20, e de que tamanho, de muito pequenos a muito grandes. Se você tem gato, experimente muito grandes.
-• Sem conta, sem anúncios. Os peixes são só uma camada por cima: o Koi Pond não lê as páginas que você visita.
+• Carpas koi nadam tranquilas pela página que você está lendo.
+• Clique num espaço vazio: é hora de comer, e elas logo aparecem.
+• Trocou de aba? Abriu um link? As mesmas carpas vão com você.
+• De 3 a 20 peixes, de muito pequenos a muito grandes: você escolhe. Tem gato em casa? Experimente “Muito grandes”.
+• Sem cadastro, sem anúncios. O Koi Pond não lê as páginas que você visita nem envia nenhum dado.
+```
+
+## Deutsch
+
+```text
+• Kois ziehen in aller Ruhe über die Seite, die du gerade liest.
+• Klick auf eine freie Stelle: Fütterungszeit! Schon kommen sie angeschwommen.
+• Ob neuer Tab oder neuer Link: Dieselben Fische bleiben bei dir.
+• 3 bis 20 Fische, von sehr klein bis sehr groß, ganz wie du magst. Du hast eine Katze? Dann probier „Sehr groß“.
+• Kein Konto, keine Werbung. Koi Pond liest die Seiten, die du besuchst, nicht mit und verschickt keinerlei Daten.
 ```
 
 ## Русский
 
 ```text
-• Карпы кои плавают поверх открытой страницы.
-• Нажмите на пустое место, чтобы покормить их.
-• Переключите вкладку или откройте ссылку — те же рыбы поплывут за вами.
-• Выберите, сколько рыб, от 3 до 20, и какого размера, от очень маленьких до очень больших. Если у вас есть кошка, попробуйте очень больших.
-• Без аккаунта и рекламы. Рыбы — лишь слой поверх страницы: Koi Pond не читает страницы, которые вы открываете.
+• Карпы кои неторопливо плавают прямо по странице, которую вы читаете.
+• Щёлкните по пустому месту — время обеда! Рыбы тут же приплывут.
+• Переключили вкладку, перешли по ссылке — с вами всё те же рыбы.
+• От 3 до 20 рыб, от очень маленьких до очень больших — как вам нравится. Есть кошка? Попробуйте «Очень большие».
+• Ни регистрации, ни рекламы. Koi Pond не читает страницы, которые вы открываете, и никуда не отправляет данные.
+```
+
+## 简体中文
+
+```text
+• 装好后打开一个普通网页，几条锦鲤就会慢悠悠地游出来，像在屏幕上养了一池鱼。
+• 想喂鱼，就点一下网页上空白的地方，撒点鱼食，它们很快就围过来了。
+• 换标签页也好，点开新链接也好，还是原来那几条鱼，一路跟着你。
+• 养几条、养多大，都随你：少则 3 条，多则 20 条，个头从很小到很大。家里有猫的话，一定要试试“很大”。
+• 不耽误正事：鱼游鱼的，链接和按钮照常点。
+• 想专心的时候，按 Alt+Shift+K 让它们先退下，再按一次就回来。点工具栏上的图标也能开关。
+• 不用注册，没有广告。Koi Pond 不会读取你浏览的网页，也不会往外发送任何数据。
+```
+
+## 日本語
+
+```text
+• ウェブページを開くと、鯉がゆったりと泳ぎはじめます。画面の上に、小さな池ができたような眺めです。
+• 余白をクリックすると、えさをまけます。鯉たちがすぐに集まってきます。
+• タブを切り替えても、リンク先に移っても、同じ鯉がそのままついてきます。
+• 数は 3 匹から 20 匹、大きさは 5 段階。猫のいるお宅では、ぜひ「とても大きい」をお試しください。
+• 鯉が泳いでいても、リンクやボタンはふだんどおり使えます。
+• 集中したいときは、Alt+Shift+K でひと休み。もう一度押せば戻ってきます。
+• アカウント登録は不要、広告もありません。閲覧中のページの内容を読み取ることも、データを外部に送信することもありません。
 ```
