@@ -22,6 +22,10 @@
   .marquee .window { --w: 884px; left: 492px; top: 76px; }
   .social .name { top: 60px; } .social .pitch { top: 138px; }
   .social .words { width: 330px; }
+  /* The README's badges, in its order, on the social preview only: the stores' tiles can't name other browsers. */
+  .badges { display: none; }
+  .social .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .social .badges img { display: block; height: 36px; }
   .social .window { --w: 740px; left: 484px; top: 62px; }   /* inside the 56px GitHub may crop */
 </style>
 </head>
@@ -35,6 +39,7 @@
   <div class="words">
     <h1>Koi fish on your webpages</h1>
     <p>Feed them, choose how many and how big, and take them with you from tab to tab.</p>
+    <div class="badges"><img src="../../src/site/badges/chrome.svg" alt=""><img src="../../src/site/badges/firefox.svg" alt=""><img src="../../src/site/badges/edge.svg" alt=""></div>
   </div>
 </div>
 <script>document.body.className = layoutName('marquee');</script>
