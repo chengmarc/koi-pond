@@ -2,11 +2,11 @@
 
 ## Release status
 
-A version moves from left to right. Checked on 2026-12-29; update the table at every step.
+A version moves from left to right. Checked on 2026-12-31; update the table at every step.
 
 | Store            | 📁 In this folder | 📤 Submitted | 🌍 Public |
 | ---------------- | ----------------- | ------------ | --------- |
-| Chrome Web Store | 1.1.1             | 1.1.1        | 1.1.0     |
+| Chrome Web Store | 1.1.1             | 1.1.1        | 1.1.1     |
 | Edge Add-ons     | 1.1.1             | 1.1.1        | 1.0.0     |
 | Firefox Add-ons  | 1.1.1             | 1.1.1        | 1.1.1     |
 
@@ -60,13 +60,13 @@ The site's language menu and sitemap follow `src/extension/i18n.js`.
 
 ## PRs
 
-To awesome lists. Checked on 2026-12-29; update the table when one changes. Nothing is submitted without the user's
+To awesome lists. Checked on 2026-12-31; update the table when one changes. Nothing is submitted without the user's
 approval, and commits, PRs and issues there carry no Claude attribution, by the user's decision.
 
 | List | PR | Status |
 |---|---|---|
 | scriptex/awesome-useless-websites | #79 | ✅ Merged 2026-12-25 |
-| xyNNN/awesome-chrome (Fun) | #381 | ⏳ Open since 2026-12-25; the maintainer will merge it once its conflict is resolved (asked 2026-12-26) |
+| xyNNN/awesome-chrome (Fun) | #381 | ⏳ Open since 2026-12-25; rebased 2026-12-29, no conflict, waiting for the maintainer to merge |
 
 - Skipped: gendotnew/chrome-extensions and themeselection/best-chrome-extensions (over 100 open PRs each, nothing
   merged since March 2026), and lists that only take open source.
